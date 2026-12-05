@@ -9,14 +9,15 @@ export const user = {
     signIn: 'Sign in',
     signUp: 'Create your account',
     forgotPassword: 'Reset your password',
-    overview: 'User area',
+    appSignIn: 'Signing in',
+    overview: 'Account',
     billing: 'Billing',
     security: 'Security',
     description: 'Manage your Power Interview AI plan, payments and password.',
   },
   menu: {
     signIn: 'Sign in',
-    userArea: 'User area',
+    userArea: 'Account',
     openMenu: 'Open user menu',
     overview: 'Overview',
     billing: 'Billing',
@@ -55,6 +56,7 @@ export const user = {
     forgot: 'Forgot password?',
     noAccount: "Don't have an account?",
     createAccount: 'Create one',
+    fromAppExpired: 'That link from the app has expired. Sign in to continue.',
   },
   signUp: {
     title: 'Create your account',
@@ -96,15 +98,19 @@ export const user = {
     done: 'Your password has been updated.',
     backToSignIn: 'Back to sign in',
   },
+  appSignIn: {
+    signingIn: 'Signing you in...',
+  },
   nav: {
-    label: 'User area',
+    label: 'Account',
     overview: 'Overview',
     billing: 'Billing',
     security: 'Security',
   },
   overview: {
     title: 'Overview',
-    greeting: 'Hi, {name}',
+    description: 'Your plan, the desktop app and your account details.',
+    accountName: 'Account name',
     planTitle: 'Your plan',
     active: 'Active',
     trial: 'Free hour',
@@ -153,7 +159,8 @@ export const user = {
     description: 'Passes are paid once in crypto and never renew on their own.',
     plansTitle: 'Choose a pass',
     current: 'Current plan',
-    buy: 'Get {plan}',
+    buy: 'Choose {plan}',
+    extendCurrent: 'Extend',
     extends: 'Buying while a pass is active adds the time to the end of it.',
     pendingTitle: 'You have a payment in progress',
     pendingBody: '{plan} pass, {amount}, started {date}.',
@@ -230,6 +237,7 @@ export const user = {
   },
   security: {
     title: 'Security',
+    description: 'Change your password or sign out of this browser.',
     passwordTitle: 'Change password',
     passwordBody: 'Other devices will be signed out. This one stays signed in.',
     save: 'Update password',
@@ -240,7 +248,7 @@ export const user = {
     signOut: 'Sign out',
     signingOut: 'Signing out...',
   },
-  footerLink: 'User area',
+  footerLink: 'Account',
 };
 
 export type User = typeof user;

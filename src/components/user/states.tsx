@@ -44,6 +44,17 @@ export const LoadError: React.FC<{
   );
 };
 
+/** The title of every account page, and an optional line under it saying what the page is for. */
+export const PageHeader: React.FC<{ title: React.ReactNode; description?: React.ReactNode }> = ({
+  title,
+  description,
+}) => (
+  <div className="flex flex-col gap-1.5">
+    <h1 className="text-2xl font-semibold tracking-tight sm:text-3xl">{title}</h1>
+    {description && <p className="text-sm text-muted-foreground">{description}</p>}
+  </div>
+);
+
 /** The card every user-area panel sits in. */
 export const Panel: React.FC<{
   title?: React.ReactNode;

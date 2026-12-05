@@ -12,13 +12,13 @@ import { ApiError, api } from '@/lib/api/client';
 
 import { errorMessage } from './errors';
 import { FormAlert, PasswordField, SubmitButton } from './form';
-import { Panel } from './states';
+import { PageHeader, Panel } from './states';
 
 export const SecurityView: React.FC = () => {
   const t = useUserMessages();
   return (
     <div className="flex flex-col gap-6">
-      <h1 className="text-2xl font-semibold tracking-tight sm:text-3xl">{t.security.title}</h1>
+      <PageHeader title={t.security.title} description={t.security.description} />
       <ChangePassword />
       <SignOutPanel />
     </div>

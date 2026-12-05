@@ -5,6 +5,7 @@ export const user: User = {
     signIn: 'Вход',
     signUp: 'Создание аккаунта',
     forgotPassword: 'Сброс пароля',
+    appSignIn: 'Вход',
     overview: 'Личный кабинет',
     billing: 'Оплата',
     security: 'Безопасность',
@@ -51,6 +52,7 @@ export const user: User = {
     forgot: 'Забыли пароль?',
     noAccount: 'Нет аккаунта?',
     createAccount: 'Создать',
+    fromAppExpired: 'Ссылка из приложения устарела. Войдите, чтобы продолжить.',
   },
   signUp: {
     title: 'Создание аккаунта',
@@ -92,6 +94,9 @@ export const user: User = {
     done: 'Пароль обновлён.',
     backToSignIn: 'Вернуться ко входу',
   },
+  appSignIn: {
+    signingIn: 'Выполняем вход...',
+  },
   nav: {
     label: 'Личный кабинет',
     overview: 'Обзор',
@@ -100,7 +105,8 @@ export const user: User = {
   },
   overview: {
     title: 'Обзор',
-    greeting: 'Здравствуйте, {name}',
+    description: 'Ваш тариф, приложение для компьютера и данные аккаунта.',
+    accountName: 'Имя аккаунта',
     planTitle: 'Ваш тариф',
     active: 'Активен',
     trial: 'Бесплатный час',
@@ -165,7 +171,8 @@ export const user: User = {
     description: 'Пропуска оплачиваются один раз в криптовалюте и не продлеваются сами.',
     plansTitle: 'Выберите пропуск',
     current: 'Текущий тариф',
-    buy: 'Купить «{plan}»',
+    buy: 'Выбрать «{plan}»',
+    extendCurrent: 'Продлить',
     extends: 'Если пропуск уже активен, новое время добавится к его концу.',
     pendingTitle: 'У вас есть незавершённый платёж',
     pendingBody: 'Пропуск «{plan}», {amount}, начат {date}.',
@@ -248,6 +255,7 @@ export const user: User = {
   },
   security: {
     title: 'Безопасность',
+    description: 'Смените пароль или выйдите из аккаунта в этом браузере.',
     passwordTitle: 'Смена пароля',
     passwordBody: 'На других устройствах произойдёт выход. На этом вы останетесь в аккаунте.',
     save: 'Обновить пароль',

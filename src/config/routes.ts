@@ -27,9 +27,9 @@ export const ROUTES = {
   signIn: '/sign-in',
   signUp: '/sign-up',
   forgotPassword: '/forgot-password',
-  user: '/user',
-  userBilling: '/user/billing',
-  userSecurity: '/user/security',
+  user: '/account',
+  userBilling: '/account/billing',
+  userSecurity: '/account/security',
 } as const;
 
 /**

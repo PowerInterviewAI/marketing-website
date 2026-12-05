@@ -28,7 +28,9 @@ export const UserNav: React.FC = () => {
   return (
     <nav
       aria-label={t.label}
-      className="-mx-4 overflow-x-auto px-4 lg:mx-0 lg:overflow-visible lg:px-0"
+      // Bleeds to the screen edge on a phone so a scrolled tab is not clipped mid-word: the
+      // margins match Container's padding at each width.
+      className="-mx-4 overflow-x-auto px-4 sm:-mx-6 sm:px-6 lg:mx-0 lg:overflow-visible lg:px-0"
     >
       <ul className="flex gap-1 border-b border-border lg:flex-col lg:border-b-0">
         {ITEMS.map(({ key, href, icon: Icon }) => {

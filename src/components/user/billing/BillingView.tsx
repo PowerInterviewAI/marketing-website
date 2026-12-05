@@ -21,8 +21,9 @@ import {
 } from '@/lib/api/types';
 import { cn } from '@/lib/utils';
 
+import { PlanCard } from '../PlanCard';
 import { formatCrypto, formatDate, formatMoney, planName, planState, statusLabel } from '../format';
-import { LoadError, Panel, Skeleton } from '../states';
+import { LoadError, PageHeader, Panel, Skeleton } from '../states';
 import { CheckoutDialog, type CheckoutTarget } from './CheckoutDialog';
 
 /** An unfinished order older than this is not offered for resuming: its address has expired. */
@@ -84,10 +85,7 @@ export const BillingView: React.FC<{
 
   return (
     <div className="flex flex-col gap-6">
-      <div className="flex flex-col gap-1.5">
-        <h1 className="text-2xl font-semibold tracking-tight sm:text-3xl">{t.billing.title}</h1>
-        <p className="text-sm text-muted-foreground">{t.billing.description}</p>
-      </div>
+      <PageHeader title={t.billing.title} description={t.billing.description} />
 
       {pending && (
         <PendingBanner
@@ -98,18 +96,25 @@ export const BillingView: React.FC<{
         />
       )}
 
+      {/* What the account has, before what it could buy. */}
+      {credits.error ? (
+        <LoadError error={credits.error} onRetry={credits.reload} />
+      ) : credits.data ? (
+        <PlanCard credits={credits.data} />
+      ) : (
+        <Skeleton className="h-36 rounded-2xl" />
+      )}
+
+      {/* Shown whatever happened to the credits request: the offers are the page's own data,
+          and the credits only decide which card is marked current. */}
       <Panel title={t.billing.plansTitle} description={t.billing.extends}>
-        {credits.error ? (
-          <LoadError error={credits.error} onRetry={credits.reload} />
-        ) : (
-          <PlanGrid
-            offers={offers}
-            perks={perks}
-            labels={labels}
-            credits={credits.data}
-            onBuy={(plan) => setTarget({ kind: 'new', plan })}
-          />
-        )}
+        <PlanGrid
+          offers={offers}
+          perks={perks}
+          labels={labels}
+          credits={credits.data}
+          onBuy={(plan) => setTarget({ kind: 'new', plan })}
+        />
       </Panel>
 
       <Panel title={t.billing.historyTitle}>
@@ -180,7 +185,9 @@ const PlanGrid: React.FC<{
 
   return (
     <div className="flex flex-col gap-5">
-      <ul className="grid gap-4 pt-2 md:grid-cols-3">
+      {/* Three across only from xl: below that the content column, beside the 13rem nav from
+          lg, leaves each card too narrow for the price line. */}
+      <ul className="grid gap-4 pt-2 xl:grid-cols-3">
         {offers.map((offer) => {
           const isCurrent = current === offer.plan;
           return (
@@ -230,7 +237,7 @@ const PlanGrid: React.FC<{
                 variant={offer.popular ? 'default' : 'outline'}
                 onClick={() => onBuy(offer.plan)}
               >
-                {format(t.billing.buy, { plan: offer.name })}
+                {isCurrent ? t.billing.extendCurrent : format(t.billing.buy, { plan: offer.name })}
               </Button>
             </li>
           );
@@ -295,7 +302,7 @@ const History: React.FC<{ entries: PaymentHistoryEntry[] }> = ({ entries }) => {
               <th scope="col" className="py-2.5 pr-4 font-medium">
                 {cols.plan}
               </th>
-              <th scope="col" className="py-2.5 pr-4 font-medium">
+              <th scope="col" className="py-2.5 pr-4 text-right font-medium">
                 {cols.amount}
               </th>
               <th scope="col" className="py-2.5 pr-4 font-medium">
@@ -311,8 +318,8 @@ const History: React.FC<{ entries: PaymentHistoryEntry[] }> = ({ entries }) => {
               <tr key={p.order_id} className="border-b border-border last:border-0">
                 <td className="whitespace-nowrap py-3 pr-4">{formatDate(locale, p.created_at)}</td>
                 <td className="py-3 pr-4">{planName(t, p.plan)}</td>
-                <td className="py-3 pr-4">
-                  <div className="flex flex-col">
+                <td className="py-3 pr-4 text-right tabular-nums">
+                  <div className="flex flex-col items-end">
                     <span>{formatMoney(locale, p.price_amount)}</span>
                     <span className="text-xs text-muted-foreground">
                       {formatCrypto(p.pay_amount, p.pay_currency)}
@@ -341,7 +348,10 @@ const History: React.FC<{ entries: PaymentHistoryEntry[] }> = ({ entries }) => {
             </div>
             <div className="flex items-center justify-between gap-3 text-sm text-muted-foreground">
               <span>{formatDate(locale, p.created_at)}</span>
-              <span className="text-foreground">{formatMoney(locale, p.price_amount)}</span>
+              <span className="flex flex-col items-end tabular-nums">
+                <span className="text-foreground">{formatMoney(locale, p.price_amount)}</span>
+                <span className="text-xs">{formatCrypto(p.pay_amount, p.pay_currency)}</span>
+              </span>
             </div>
             <OrderId id={p.order_id} />
           </li>

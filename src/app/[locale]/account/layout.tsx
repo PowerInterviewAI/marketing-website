@@ -4,7 +4,7 @@ import Container from '@/components/Container';
 import { PageChrome } from '@/components/PageChrome';
 import { UserNav } from '@/components/user/UserNav';
 import { UserMessagesProvider } from '@/i18n/UserMessagesProvider';
-import { getMessages, getUserMessages } from '@/i18n/messages';
+import { getUserMessages } from '@/i18n/messages';
 import { type LocaleParams, getLocale } from '@/i18n/server';
 
 /**
@@ -17,13 +17,11 @@ export default async function UserLayout({
   params,
 }: LocaleParams & { children: React.ReactNode }) {
   const locale = await getLocale({ params });
-  const t = getMessages(locale).user;
 
   return (
     <UserMessagesProvider messages={getUserMessages(locale)}>
       <PageChrome showFooterCta={false} showStickyBar={false}>
         <Container className="py-8 md:py-12">
-          <p className="mb-6 text-sm font-medium text-muted-foreground">{t.nav.label}</p>
           <div className="grid gap-6 lg:grid-cols-[13rem_1fr] lg:gap-10">
             <aside className="lg:sticky lg:top-24 lg:self-start">
               <UserNav />
