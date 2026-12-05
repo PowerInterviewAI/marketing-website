@@ -114,8 +114,8 @@ export const user: User = {
     activeLine: "Pass {plan}, actif jusqu'au {date}",
     daysLeft: { one: '{count} jour restant', other: '{count} jours restants' },
     trialLine: "Il vous reste {time} d'entretiens gratuits",
-    trialEmpty: 'Votre heure gratuite est épuisée.',
-    expiredLine: 'Votre pass a pris fin le {date}.',
+    trialEmpty: 'Votre heure gratuite est épuisée',
+    expiredLine: 'Votre pass a pris fin le {date}',
     extend: 'Prolonger votre pass',
     getPass: 'Passer en illimité',
     renew: 'Renouveler votre pass',
@@ -147,6 +147,7 @@ export const user: User = {
     quarterly: 'trimestriel',
     yearly: 'annuel',
     other: "d'abonnement",
+    creditPack: 'Pack de crédits',
   },
   duration: {
     hours: { one: '{count} heure', other: '{count} heures' },
@@ -164,6 +165,12 @@ export const user: User = {
     pendingTitle: 'Un paiement est en cours',
     pendingBody: 'Pass {plan}, {amount}, commencé le {date}.',
     resume: 'Reprendre',
+    pendingManyTitle: {
+      one: '{count} paiement est en cours',
+      other: '{count} paiements sont en cours',
+    },
+    pendingManyBody:
+      "Reprenez-en un depuis l'historique des paiements ci-dessous. Un paiement non terminé expire de lui-même.",
     historyTitle: 'Historique des paiements',
     historyEmpty: 'Aucun paiement pour le moment.',
     historyEmptyHint: 'Vos pass apparaîtront ici après votre premier achat.',
@@ -173,8 +180,11 @@ export const user: User = {
       amount: 'Montant',
       status: 'Statut',
       order: 'Commande',
+      action: 'Action',
     },
     copyOrder: 'Copier le numéro de commande',
+    orderHint:
+      'Une question sur un paiement ? Écrivez à {email} en indiquant son numéro de commande.',
   },
   status: {
     waiting: 'En attente de paiement',
@@ -245,7 +255,7 @@ export const user: User = {
     saving: 'Mise à jour...',
     saved: 'Votre mot de passe a été mis à jour.',
     signOutTitle: 'Déconnexion',
-    signOutBody: "Se déconnecter de l'espace utilisateur sur ce navigateur.",
+    signOutBody: 'Se déconnecter de votre compte sur ce navigateur.',
     signOut: 'Se déconnecter',
     signingOut: 'Déconnexion...',
   },

@@ -119,8 +119,8 @@ export const user: User = {
       other: 'Осталось {count} дня',
     },
     trialLine: 'Осталось бесплатных интервью: {time}',
-    trialEmpty: 'Бесплатный час израсходован.',
-    expiredLine: 'Пропуск закончился {date}.',
+    trialEmpty: 'Бесплатный час израсходован',
+    expiredLine: 'Пропуск закончился {date}',
     extend: 'Продлить пропуск',
     getPass: 'Без ограничений',
     renew: 'Возобновить пропуск',
@@ -150,6 +150,7 @@ export const user: User = {
     quarterly: 'Квартал',
     yearly: 'Год',
     other: 'Подписка',
+    creditPack: 'Пакет кредитов',
   },
   duration: {
     hours: {
@@ -177,6 +178,14 @@ export const user: User = {
     pendingTitle: 'У вас есть незавершённый платёж',
     pendingBody: 'Пропуск «{plan}», {amount}, начат {date}.',
     resume: 'Продолжить',
+    pendingManyTitle: {
+      one: 'У вас {count} незавершённый платёж',
+      few: 'У вас {count} незавершённых платежа',
+      many: 'У вас {count} незавершённых платежей',
+      other: 'У вас {count} незавершённых платежа',
+    },
+    pendingManyBody:
+      'Продолжите любой из них в истории платежей ниже. Незавершённый платёж истекает сам.',
     historyTitle: 'История платежей',
     historyEmpty: 'Платежей пока нет.',
     historyEmptyHint: 'Купленные пропуска появятся здесь.',
@@ -186,8 +195,10 @@ export const user: User = {
       amount: 'Сумма',
       status: 'Статус',
       order: 'Заказ',
+      action: 'Действие',
     },
     copyOrder: 'Скопировать номер заказа',
+    orderHint: 'Вопрос по платежу? Напишите на {email} и укажите номер заказа.',
   },
   status: {
     waiting: 'Ожидает оплаты',
@@ -262,7 +273,7 @@ export const user: User = {
     saving: 'Обновление...',
     saved: 'Пароль обновлён.',
     signOutTitle: 'Выход',
-    signOutBody: 'Выйти из личного кабинета в этом браузере.',
+    signOutBody: 'Выйти из учётной записи в этом браузере.',
     signOut: 'Выйти',
     signingOut: 'Выход...',
   },

@@ -33,13 +33,27 @@ export function formatMoney(locale: string, amount: number, currency = 'USD'): s
 }
 
 /** A crypto amount: every digit the provider gave, since a rounded amount underpays. */
+/**
+ * NOWPayments codes fuse the token and its network (`usdttrc20`); wallets and exchanges
+ * write them apart, as `USDT (TRC20)`.
+ */
+const NETWORK_SUFFIX = /^(usdt|usdc|dai|busd)(trc20|erc20|bsc|sol|matic|polygon|arb|op|ton|base)$/;
+
+export function cryptoTicker(currency: string | null): string {
+  const code = (currency ?? '').toLowerCase();
+  const m = NETWORK_SUFFIX.exec(code);
+  return m ? `${m[1].toUpperCase()} (${m[2].toUpperCase()})` : code.toUpperCase();
+}
+
 export function formatCrypto(amount: number | null | undefined, currency: string | null): string {
   if (amount === null || amount === undefined) return '';
-  return `${amount} ${(currency ?? '').toUpperCase()}`.trim();
+  return `${amount} ${cryptoTicker(currency)}`.trim();
 }
 
 export function planName(t: UserCopy, plan: PaymentPlan | string | null | undefined): string {
   if (plan === 'monthly' || plan === 'quarterly' || plan === 'yearly') return t.plans[plan];
+  // Orders from before subscriptions bought credits, not time.
+  if (plan === 'starter' || plan === 'pro' || plan === 'enterprise') return t.plans.creditPack;
   return t.plans.other;
 }
 

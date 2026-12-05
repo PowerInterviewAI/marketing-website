@@ -7,10 +7,11 @@ import { usePathname, useRouter, useSearchParams } from 'next/navigation';
 
 import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
+import { SUPPORT_EMAIL } from '@/config/site';
 import { useApi } from '@/hooks/user/useApi';
 import { useLocale } from '@/i18n/LocaleProvider';
 import { useUserMessages } from '@/i18n/UserMessagesProvider';
-import { format } from '@/i18n/format';
+import { format, pluralize } from '@/i18n/format';
 import { api } from '@/lib/api/client';
 import {
   type Credits,
@@ -74,7 +75,9 @@ export const BillingView: React.FC<{
     reloadHistory();
   }, [reloadCredits, reloadHistory]);
 
-  const pending = history.data?.find(
+  // Every unfinished order can be continued, from its own row: starting a second checkout
+  // before paying the first is ordinary, and only offering the newest hid the rest.
+  const resumable = (history.data ?? []).filter(
     (p) =>
       p.payment_id &&
       !p.credits_applied &&
@@ -82,19 +85,14 @@ export const BillingView: React.FC<{
       p.created_at !== null &&
       Date.now() - p.created_at < RESUMABLE_FOR_MS
   );
+  const resume = (entry: PaymentHistoryEntry) =>
+    setTarget({ kind: 'resume', paymentId: entry.payment_id!, plan: entry.plan });
 
   return (
     <div className="flex flex-col gap-6">
       <PageHeader title={t.billing.title} description={t.billing.description} />
 
-      {pending && (
-        <PendingBanner
-          entry={pending}
-          onResume={() =>
-            setTarget({ kind: 'resume', paymentId: pending.payment_id!, plan: pending.plan })
-          }
-        />
-      )}
+      {resumable.length > 0 && <PendingBanner entries={resumable} onResume={resume} />}
 
       {/* What the account has, before what it could buy. */}
       {credits.error ? (
@@ -107,7 +105,10 @@ export const BillingView: React.FC<{
 
       {/* Shown whatever happened to the credits request: the offers are the page's own data,
           and the credits only decide which card is marked current. */}
-      <Panel title={t.billing.plansTitle} description={t.billing.extends}>
+      <Panel
+        title={t.billing.plansTitle}
+        description={credits.data?.subscribed ? t.billing.extends : undefined}
+      >
         <PlanGrid
           offers={offers}
           perks={perks}
@@ -121,7 +122,11 @@ export const BillingView: React.FC<{
         {history.error ? (
           <LoadError error={history.error} onRetry={history.reload} />
         ) : history.data ? (
-          <History entries={history.data} />
+          <History
+            entries={history.data}
+            resumable={new Set(resumable.map((p) => p.order_id))}
+            onResume={resume}
+          />
         ) : (
           <div className="flex flex-col gap-2">
             {Array.from({ length: 3 }, (_, i) => (
@@ -144,30 +149,42 @@ export const BillingView: React.FC<{
   );
 };
 
-const PendingBanner: React.FC<{ entry: PaymentHistoryEntry; onResume: () => void }> = ({
-  entry,
-  onResume,
-}) => {
+const PendingBanner: React.FC<{
+  entries: PaymentHistoryEntry[];
+  onResume: (entry: PaymentHistoryEntry) => void;
+}> = ({ entries, onResume }) => {
   const t = useUserMessages();
   const locale = useLocale();
+  const [entry] = entries;
+  const single = entries.length === 1;
   return (
     <div
       role="status"
       className="flex flex-col gap-3 rounded-2xl border border-warning/40 bg-warning/10 p-4 sm:flex-row sm:items-center sm:justify-between sm:p-5"
     >
       <div className="flex flex-col gap-0.5">
-        <p className="text-sm font-semibold">{t.billing.pendingTitle}</p>
+        <p className="text-sm font-semibold">
+          {single
+            ? t.billing.pendingTitle
+            : format(pluralize(locale, entries.length, t.billing.pendingManyTitle), {
+                count: entries.length,
+              })}
+        </p>
         <p className="text-sm text-muted-foreground">
-          {format(t.billing.pendingBody, {
-            plan: planName(t, entry.plan),
-            amount: formatMoney(locale, entry.price_amount),
-            date: formatDate(locale, entry.created_at),
-          })}
+          {single
+            ? format(t.billing.pendingBody, {
+                plan: planName(t, entry.plan),
+                amount: formatMoney(locale, entry.price_amount),
+                date: formatDate(locale, entry.created_at),
+              })
+            : t.billing.pendingManyBody}
         </p>
       </div>
-      <Button onClick={onResume} className="shrink-0">
-        {t.billing.resume}
-      </Button>
+      {single && (
+        <Button onClick={() => onResume(entry)} className="shrink-0">
+          {t.billing.resume}
+        </Button>
+      )}
     </div>
   );
 };
@@ -275,7 +292,11 @@ const StatusBadge: React.FC<{ status: string }> = ({ status }) => {
   );
 };
 
-const History: React.FC<{ entries: PaymentHistoryEntry[] }> = ({ entries }) => {
+const History: React.FC<{
+  entries: PaymentHistoryEntry[];
+  resumable: ReadonlySet<string>;
+  onResume: (entry: PaymentHistoryEntry) => void;
+}> = ({ entries, resumable, onResume }) => {
   const t = useUserMessages();
   const locale = useLocale();
 
@@ -308,8 +329,11 @@ const History: React.FC<{ entries: PaymentHistoryEntry[] }> = ({ entries }) => {
               <th scope="col" className="py-2.5 pr-4 font-medium">
                 {cols.status}
               </th>
-              <th scope="col" className="py-2.5 font-medium">
+              <th scope="col" className="py-2.5 pr-4 font-medium">
                 {cols.order}
+              </th>
+              <th scope="col" className="py-2.5 text-right font-medium">
+                <span className="sr-only">{cols.action}</span>
               </th>
             </tr>
           </thead>
@@ -329,8 +353,15 @@ const History: React.FC<{ entries: PaymentHistoryEntry[] }> = ({ entries }) => {
                 <td className="py-3 pr-4">
                   <StatusBadge status={p.status} />
                 </td>
-                <td className="py-3">
+                <td className="py-3 pr-4">
                   <OrderId id={p.order_id} />
+                </td>
+                <td className="py-3 text-right">
+                  {resumable.has(p.order_id) && (
+                    <Button size="sm" variant="outline" onClick={() => onResume(p)}>
+                      {t.billing.resume}
+                    </Button>
+                  )}
                 </td>
               </tr>
             ))}
@@ -353,11 +384,38 @@ const History: React.FC<{ entries: PaymentHistoryEntry[] }> = ({ entries }) => {
                 <span className="text-xs">{formatCrypto(p.pay_amount, p.pay_currency)}</span>
               </span>
             </div>
-            <OrderId id={p.order_id} />
+            <div className="flex items-center justify-between gap-3">
+              <OrderId id={p.order_id} />
+              {resumable.has(p.order_id) && (
+                <Button size="sm" variant="outline" onClick={() => onResume(p)}>
+                  {t.billing.resume}
+                </Button>
+              )}
+            </div>
           </li>
         ))}
       </ul>
+
+      <OrderHint />
     </>
+  );
+};
+
+/** The order ID's only use is quoting it to support, so the page says so. */
+const OrderHint: React.FC = () => {
+  const t = useUserMessages().billing;
+  const [before, after = ''] = t.orderHint.split('{email}');
+  return (
+    <p className="mt-4 text-xs text-muted-foreground">
+      {before}
+      <a
+        href={`mailto:${SUPPORT_EMAIL}`}
+        className="font-medium text-foreground underline-offset-4 hover:underline"
+      >
+        {SUPPORT_EMAIL}
+      </a>
+      {after}
+    </p>
   );
 };
 
@@ -383,7 +441,7 @@ const OrderId: React.FC<{ id: string }> = ({ id }) => {
       aria-label={`${t.copyOrder}: ${id}`}
       className="group inline-flex max-w-full items-center gap-1.5 rounded font-mono text-xs text-muted-foreground transition-colors hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
     >
-      <span className="truncate">{id}</span>
+      <span className="break-all text-left">{id}</span>
       {copied ? (
         <Check className="size-3.5 shrink-0 text-success" />
       ) : (

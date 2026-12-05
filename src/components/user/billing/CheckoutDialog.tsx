@@ -35,7 +35,14 @@ import { cn } from '@/lib/utils';
 
 import { errorMessage } from '../errors';
 import { FormAlert, SubmitButton } from '../form';
-import { formatCountdown, formatDate, formatMoney, planName, statusLabel } from '../format';
+import {
+  cryptoTicker,
+  formatCountdown,
+  formatDate,
+  formatMoney,
+  planName,
+  statusLabel,
+} from '../format';
 import { Skeleton } from '../states';
 
 const POLL_MS = 10_000;
@@ -350,7 +357,7 @@ const CurrencyGroup: React.FC<{
             ) : (
               <span className="size-6 rounded-full bg-muted" aria-hidden="true" />
             )}
-            <span className="font-medium uppercase">{c.code}</span>
+            <span className="font-medium">{cryptoTicker(c.code)}</span>
             <span className="min-w-0 flex-1 truncate text-muted-foreground">{c.name}</span>
             {checked && <Check className="size-4 shrink-0 text-primary" aria-hidden="true" />}
           </label>
@@ -449,7 +456,7 @@ const PayStep: React.FC<{
 
   const received = FUNDS_RECEIVED_STATUSES.includes(status);
   const partial = status === 'partially_paid';
-  const currency = payment.pay_currency.toUpperCase();
+  const currency = cryptoTicker(payment.pay_currency);
   const uri = `${payment.pay_currency.toLowerCase()}:${payment.pay_address}?amount=${payment.pay_amount}`;
 
   return (
