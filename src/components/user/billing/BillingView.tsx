@@ -14,11 +14,11 @@ import { format } from '@/i18n/format';
 import { api } from '@/lib/api/client';
 import {
   type Credits,
+  type PassPlan,
   type PaymentHistoryEntry,
   TERMINAL_STATUSES,
   isPassPlan,
 } from '@/lib/api/types';
-import { getPaidPlans, savingPercent } from '@/lib/plans';
 import { cn } from '@/lib/utils';
 
 import { formatCrypto, formatDate, formatMoney, planName, planState, statusLabel } from '../format';
@@ -28,7 +28,27 @@ import { CheckoutDialog, type CheckoutTarget } from './CheckoutDialog';
 /** An unfinished order older than this is not offered for resuming: its address has expired. */
 const RESUMABLE_FOR_MS = 24 * 60 * 60 * 1000;
 
-export const BillingView: React.FC = () => {
+/** One pass card, already in the reader's language (see the billing page). */
+export interface PlanOffer {
+  plan: PassPlan;
+  name: string;
+  tagline: string;
+  perMonth: string;
+  billedAs: string;
+  save: string | null;
+  popular: boolean;
+}
+
+interface PlanLabels {
+  perMonth: string;
+  popular: string;
+}
+
+export const BillingView: React.FC<{
+  offers: PlanOffer[];
+  perks: string[];
+  labels: PlanLabels;
+}> = ({ offers, perks, labels }) => {
   const t = useUserMessages();
   const credits = useApi(api.credits);
   const history = useApi(api.history);
@@ -82,7 +102,13 @@ export const BillingView: React.FC = () => {
         {credits.error ? (
           <LoadError error={credits.error} onRetry={credits.reload} />
         ) : (
-          <PlanGrid credits={credits.data} onBuy={(plan) => setTarget({ kind: 'new', plan })} />
+          <PlanGrid
+            offers={offers}
+            perks={perks}
+            labels={labels}
+            credits={credits.data}
+            onBuy={(plan) => setTarget({ kind: 'new', plan })}
+          />
         )}
       </Panel>
 
@@ -142,58 +168,83 @@ const PendingBanner: React.FC<{ entry: PaymentHistoryEntry; onResume: () => void
 };
 
 const PlanGrid: React.FC<{
+  offers: PlanOffer[];
+  perks: string[];
+  labels: PlanLabels;
   credits: Credits | undefined;
-  onBuy: (plan: 'monthly' | 'quarterly' | 'yearly') => void;
-}> = ({ credits, onBuy }) => {
+  onBuy: (plan: PassPlan) => void;
+}> = ({ offers, perks, labels, credits, onBuy }) => {
   const t = useUserMessages();
-  const locale = useLocale();
   const current =
     credits && planState(credits, Date.now()) === 'active' ? credits.subscription_plan : null;
 
   return (
-    <ul className="grid gap-3 md:grid-cols-3">
-      {getPaidPlans().map((plan) => {
-        if (plan.plan === 'free') return null;
-        const id = plan.plan;
-        const saving = savingPercent(plan);
-        const isCurrent = current === id;
-        return (
-          <li
-            key={id}
-            className={cn(
-              'relative flex flex-col gap-4 rounded-xl border p-5',
-              plan.popular ? 'border-primary/50 bg-primary/[0.04]' : 'border-border'
-            )}
-          >
-            <div className="flex flex-wrap items-center gap-2">
-              <h3 className="font-semibold">{planName(t, id)}</h3>
-              {isCurrent && (
-                <Badge variant="success" size="sm">
-                  {t.billing.current}
-                </Badge>
+    <div className="flex flex-col gap-5">
+      <ul className="grid gap-4 pt-2 md:grid-cols-3">
+        {offers.map((offer) => {
+          const isCurrent = current === offer.plan;
+          return (
+            <li
+              key={offer.plan}
+              className={cn(
+                'relative flex flex-col gap-4 rounded-xl border p-5 transition-colors',
+                offer.popular
+                  ? 'border-primary/60 bg-primary/[0.04] shadow-elevation-1'
+                  : 'border-border hover:border-foreground/20'
               )}
-              {saving > 0 && !isCurrent && (
-                <Badge variant="primary" size="sm">
-                  -{saving}%
-                </Badge>
-              )}
-            </div>
-            <p>
-              <span className="font-display text-3xl font-semibold tracking-tight">
-                {formatMoney(locale, plan.price_usd)}
-              </span>
-            </p>
-            <Button
-              className="mt-auto w-full"
-              variant={plan.popular ? 'default' : 'outline'}
-              onClick={() => onBuy(id)}
             >
-              {format(t.billing.buy, { plan: planName(t, id) })}
-            </Button>
+              {offer.popular && (
+                <span className="absolute -top-2.5 left-5">
+                  <Badge variant="solid" size="sm">
+                    {labels.popular}
+                  </Badge>
+                </span>
+              )}
+              <div className="flex flex-col gap-1">
+                <div className="flex flex-wrap items-center gap-2">
+                  <h3 className="font-semibold">{offer.name}</h3>
+                  {isCurrent && (
+                    <Badge variant="success" size="sm" dot>
+                      {t.billing.current}
+                    </Badge>
+                  )}
+                </div>
+                <p className="text-sm text-muted-foreground">{offer.tagline}</p>
+              </div>
+              <div className="flex flex-col gap-1">
+                <div className="flex flex-wrap items-baseline gap-x-1.5 gap-y-1">
+                  <span className="font-display text-3xl font-semibold tracking-tight">
+                    {offer.perMonth}
+                  </span>
+                  <span className="text-sm text-muted-foreground">{labels.perMonth}</span>
+                  {offer.save && (
+                    <Badge variant="success" size="sm" className="ml-1">
+                      {offer.save}
+                    </Badge>
+                  )}
+                </div>
+                <p className="text-xs text-muted-foreground">{offer.billedAs}</p>
+              </div>
+              <Button
+                className="mt-auto w-full"
+                variant={offer.popular ? 'default' : 'outline'}
+                onClick={() => onBuy(offer.plan)}
+              >
+                {format(t.billing.buy, { plan: offer.name })}
+              </Button>
+            </li>
+          );
+        })}
+      </ul>
+      <ul className="flex flex-wrap gap-x-6 gap-y-2 text-sm text-muted-foreground">
+        {perks.map((perk) => (
+          <li key={perk} className="flex items-center gap-2">
+            <Check className="size-4 shrink-0 text-primary" aria-hidden="true" />
+            {perk}
           </li>
-        );
-      })}
-    </ul>
+        ))}
+      </ul>
+    </div>
   );
 };
 
