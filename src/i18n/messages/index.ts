@@ -19,11 +19,21 @@ const MESSAGES: Record<Locale, Messages> = { en, de, es, fr, pt, ru, ja, ko, zh 
 export const getMessages = (locale: Locale): Messages => MESSAGES[locale];
 
 /** The slice Client Components render, passed through <LocaleProvider>. */
-export type ClientMessages = Pick<Messages, 'chrome' | 'common' | 'docs' | 'hero'>;
+export type ClientMessages = Pick<Messages, 'chrome' | 'common' | 'docs' | 'hero'> & {
+  /** The header's sign-in button and user menu, and the footer link: on every page. */
+  userChrome: Pick<Messages['user'], 'menu' | 'footerLink'>;
+};
 
 export const getClientMessages = (locale: Locale): ClientMessages => ({
   chrome: MESSAGES[locale].chrome,
   common: MESSAGES[locale].common,
   docs: MESSAGES[locale].docs,
   hero: MESSAGES[locale].hero,
+  userChrome: { menu: MESSAGES[locale].user.menu, footerLink: MESSAGES[locale].user.footerLink },
 });
+
+/**
+ * The whole user-area namespace, handed to the client only by the sign-in and /user layouts
+ * (`UserMessagesProvider`), so a marketing page does not carry the forms' copy in its payload.
+ */
+export const getUserMessages = (locale: Locale): Messages['user'] => MESSAGES[locale].user;

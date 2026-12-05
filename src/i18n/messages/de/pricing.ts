@@ -45,6 +45,5 @@ export const pricing: Pricing = {
     unlimited: 'Unbegrenzte Interviewzeit',
     noRenewal: 'Keine automatische Verlängerung',
   },
-  getStarted: 'Loslegen',
   startFree: 'Gratis starten',
 };

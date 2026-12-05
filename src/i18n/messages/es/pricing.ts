@@ -40,6 +40,5 @@ export const pricing: Pricing = {
     unlimited: 'Tiempo de entrevista ilimitado',
     noRenewal: 'Sin renovación automática',
   },
-  getStarted: 'Empezar',
   startFree: 'Empezar gratis',
 };

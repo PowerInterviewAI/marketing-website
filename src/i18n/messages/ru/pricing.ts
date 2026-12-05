@@ -45,6 +45,5 @@ export const pricing: Pricing = {
     unlimited: 'Собеседования без ограничений по времени',
     noRenewal: 'Без автоматического продления',
   },
-  getStarted: 'Начать',
   startFree: 'Начать бесплатно',
 };

@@ -24,7 +24,31 @@ export const ROUTES = {
   docs: '/docs',
   privacy: '/privacy',
   terms: '/terms',
+  signIn: '/sign-in',
+  signUp: '/sign-up',
+  forgotPassword: '/forgot-password',
+  appSignIn: '/app-sign-in',
+  user: '/account',
+  userBilling: '/account/billing',
+  userSecurity: '/account/security',
 } as const;
+
+/**
+ * Pages behind a sign-in. Never in the sitemap, disallowed in robots.ts and `noindex`: they
+ * render the same empty shell to every crawler.
+ */
+export const USER_AREA_PREFIX = ROUTES.user;
+
+/** The sign-in, sign-up and reset pages: public, but nothing a search result should land on. */
+export const AUTH_ROUTES: readonly string[] = [
+  ROUTES.signIn,
+  ROUTES.signUp,
+  ROUTES.forgotPassword,
+  ROUTES.appSignIn,
+];
+
+export const isUserAreaPath = (path: string): boolean =>
+  path === USER_AREA_PREFIX || path.startsWith(`${USER_AREA_PREFIX}/`);
 
 /**
  * Ids of the home page's own sections.

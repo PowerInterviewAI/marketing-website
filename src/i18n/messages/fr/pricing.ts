@@ -40,6 +40,5 @@ export const pricing: Pricing = {
     unlimited: 'Temps d’entretien illimité',
     noRenewal: 'Aucun renouvellement automatique',
   },
-  getStarted: 'Commencer',
   startFree: 'Commencer gratuitement',
 };

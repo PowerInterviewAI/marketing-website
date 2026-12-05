@@ -13,6 +13,7 @@ import { pricing } from './pricing';
 import { story } from './story';
 import { team } from './team';
 import { testimonials } from './testimonials';
+import { user } from './user';
 
 export const ko: Messages = {
   chrome,
@@ -29,4 +30,5 @@ export const ko: Messages = {
   story,
   team,
   testimonials,
+  user,
 };

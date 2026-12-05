@@ -40,7 +40,6 @@ export const pricing = {
     unlimited: 'Unlimited interview time',
     noRenewal: 'No automatic renewal',
   },
-  getStarted: 'Get started',
   startFree: 'Start free',
 };
 

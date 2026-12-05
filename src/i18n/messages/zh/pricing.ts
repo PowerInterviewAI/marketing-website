@@ -39,6 +39,5 @@ export const pricing: Pricing = {
     unlimited: '面试时长不限',
     noRenewal: '不自动续费',
   },
-  getStarted: '开始使用',
   startFree: '免费开始',
 };
