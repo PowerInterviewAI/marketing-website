@@ -68,7 +68,11 @@ async function toApiError(response: Response): Promise<ApiError> {
   return new ApiError(response.status, code, message);
 }
 
-async function request<T>(method: 'GET' | 'POST', path: string, body?: unknown): Promise<T> {
+async function request<T>(
+  method: 'GET' | 'POST' | 'PATCH',
+  path: string,
+  body?: unknown
+): Promise<T> {
   let response: Response;
   try {
     response = await fetch(`${BASE}${path}`, {
@@ -117,6 +121,8 @@ export const api = {
       new_password: newPassword,
     }),
   me: () => request<Me>('GET', '/api/users/me'),
+  updateUsername: (username: string) =>
+    request<Me>('PATCH', '/api/users/me/username', { username }),
   credits: () => request<Credits>('GET', '/api/payment/credits'),
   currencies: () => request<Currency[]>('GET', '/api/payment/currencies'),
   createPayment: (plan: PassPlan, payCurrency: string) =>
