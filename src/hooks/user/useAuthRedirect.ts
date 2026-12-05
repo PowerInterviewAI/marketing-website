@@ -7,8 +7,8 @@ import { useRouter, useSearchParams } from 'next/navigation';
 import { ROUTES } from '@/config/routes';
 import { useLocale } from '@/i18n/LocaleProvider';
 import { localizePath } from '@/i18n/config';
-import { api } from '@/lib/api/client';
-import { isMarkedSignedIn, markSignedIn, safeNextPath } from '@/lib/api/session';
+import { ApiError, api } from '@/lib/api/client';
+import { isMarkedSignedIn, markSignedIn, markSignedOut, safeNextPath } from '@/lib/api/session';
 
 /**
  * Where a sign-in, sign-up or reset ends: the validated `next` parameter, or the user area.
@@ -35,8 +35,10 @@ export function useAuthRedirect() {
       .then(() => {
         if (!cancelled) router.replace(localizePath(locale, next));
       })
-      .catch(() => {
-        // Not signed in after all: stay on the form.
+      .catch((err: unknown) => {
+        // Not signed in after all: stay on the form, and drop the stale hint so the header
+        // stops offering a user menu for a session that is gone.
+        if (!cancelled && err instanceof ApiError && err.isUnauthorized) markSignedOut();
       });
     return () => {
       cancelled = true;
