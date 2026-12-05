@@ -1,6 +1,6 @@
 'use client';
 
-import React from 'react';
+import React, { useState } from 'react';
 
 import { CreditCard, LayoutDashboard, LogIn, LogOut, ShieldCheck, UserRound } from 'lucide-react';
 
@@ -18,6 +18,9 @@ import { useSignOut } from '@/hooks/user/useSignOut';
 import { useSignedIn } from '@/hooks/user/useSignedIn';
 import { useMessages } from '@/i18n/LocaleProvider';
 import { LocalizedLink } from '@/i18n/LocalizedLink';
+import { ApiError, api } from '@/lib/api/client';
+import { markSignedOut } from '@/lib/api/session';
+import type { Me } from '@/lib/api/types';
 import { cn } from '@/lib/utils';
 
 const LINKS = [
@@ -35,6 +38,20 @@ export const UserMenu: React.FC<{ className?: string }> = ({ className }) => {
   const t = useMessages().userChrome.menu;
   const signedIn = useSignedIn();
   const { signOut, pending } = useSignOut();
+  const [me, setMe] = useState<Me | null>(null);
+
+  // Who is signed in, fetched the first time the menu opens rather than on every page view:
+  // the header is on every marketing page, and most visits never open it.
+  const loadMe = () => {
+    if (me) return;
+    api
+      .me()
+      .then(setMe)
+      .catch((err: unknown) => {
+        // A dead session: drop the hint so the header goes back to "Sign in".
+        if (err instanceof ApiError && err.isUnauthorized) markSignedOut();
+      });
+  };
 
   if (signedIn === null) {
     return <span className={cn('inline-block h-9 w-20', className)} aria-hidden="true" />;
@@ -51,7 +68,7 @@ export const UserMenu: React.FC<{ className?: string }> = ({ className }) => {
   }
 
   return (
-    <DropdownMenu>
+    <DropdownMenu onOpenChange={(open) => open && loadMe()}>
       <DropdownMenuTrigger asChild>
         <Button
           variant="ghost"
@@ -65,7 +82,16 @@ export const UserMenu: React.FC<{ className?: string }> = ({ className }) => {
         </Button>
       </DropdownMenuTrigger>
       <DropdownMenuContent>
-        <DropdownMenuLabel>{t.userArea}</DropdownMenuLabel>
+        <DropdownMenuLabel className="flex flex-col gap-0.5">
+          {me ? (
+            <>
+              <span className="truncate text-sm font-semibold text-foreground">{me.username}</span>
+              <span className="truncate text-xs font-normal text-muted-foreground">{me.email}</span>
+            </>
+          ) : (
+            <span>{t.userArea}</span>
+          )}
+        </DropdownMenuLabel>
         {LINKS.map(({ key, href, icon: Icon }) => (
           <DropdownMenuItem key={key} asChild>
             <LocalizedLink href={href} prefetch={false}>
