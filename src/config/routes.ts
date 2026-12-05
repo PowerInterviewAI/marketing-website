@@ -27,6 +27,7 @@ export const ROUTES = {
   signIn: '/sign-in',
   signUp: '/sign-up',
   forgotPassword: '/forgot-password',
+  appSignIn: '/app-sign-in',
   user: '/account',
   userBilling: '/account/billing',
   userSecurity: '/account/security',
@@ -39,7 +40,12 @@ export const ROUTES = {
 export const USER_AREA_PREFIX = ROUTES.user;
 
 /** The sign-in, sign-up and reset pages: public, but nothing a search result should land on. */
-export const AUTH_ROUTES: readonly string[] = [ROUTES.signIn, ROUTES.signUp, ROUTES.forgotPassword];
+export const AUTH_ROUTES: readonly string[] = [
+  ROUTES.signIn,
+  ROUTES.signUp,
+  ROUTES.forgotPassword,
+  ROUTES.appSignIn,
+];
 
 export const isUserAreaPath = (path: string): boolean =>
   path === USER_AREA_PREFIX || path.startsWith(`${USER_AREA_PREFIX}/`);

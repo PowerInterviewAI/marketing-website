@@ -95,6 +95,9 @@ export const api = {
   login: (email: string, password: string) =>
     request<{ session_token: string }>('POST', '/api/auth/login', { email, password }),
   logout: () => request<void>('GET', '/api/auth/logout'),
+  /** Trades a single-use code from the desktop app for a session in this browser. */
+  exchangeHandoff: (code: string) =>
+    request<{ session_token: string }>('POST', '/api/auth/handoff/exchange', { code }),
   sendVerificationCode: (email: string) =>
     request<void>('POST', '/api/auth/send-verification-code', { email }),
   verifyEmailCode: (email: string, code: string) =>

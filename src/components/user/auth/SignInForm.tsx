@@ -14,7 +14,7 @@ import { AuthCard } from './AuthCard';
 
 export const SignInForm: React.FC = () => {
   const t = useUserMessages();
-  const { finish, expired, carry } = useAuthRedirect();
+  const { finish, expired, fromApp, carry } = useAuthRedirect();
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
   const [pending, setPending] = useState(false);
@@ -52,6 +52,7 @@ export const SignInForm: React.FC = () => {
     >
       <form onSubmit={submit} className="flex flex-col gap-4">
         {expired && !error && <FormAlert tone="info">{t.errors.sessionExpired}</FormAlert>}
+        {fromApp && !error && <FormAlert tone="info">{t.signIn.fromAppExpired}</FormAlert>}
         <Field
           label={t.fields.email}
           name="email"

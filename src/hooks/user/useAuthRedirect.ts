@@ -20,7 +20,10 @@ export function useAuthRedirect() {
   const locale = useLocale();
   const params = useSearchParams();
   const next = safeNextPath(params.get('next'), ROUTES.user);
-  const expired = params.get('reason') === 'expired';
+  const reason = params.get('reason');
+  const expired = reason === 'expired';
+  /** Sent here by /app-sign-in when the code from the desktop app did not work. */
+  const fromApp = reason === 'handoff';
 
   const finish = useCallback(() => {
     markSignedIn();
@@ -48,5 +51,5 @@ export function useAuthRedirect() {
   /** `?next=...` for links between the auth pages, so the destination survives switching. */
   const carry = params.get('next') ? `?next=${encodeURIComponent(next)}` : '';
 
-  return { finish, next, expired, carry };
+  return { finish, next, expired, fromApp, carry };
 }
