@@ -32,11 +32,19 @@ export const SIGNED_IN_EVENT = 'pia:signed-in-change';
 
 /**
  * A `next` parameter is only ever a path on this site. Anything else - an absolute URL, a
- * protocol-relative `//evil.example`, a backslash trick - would make sign-in an open redirect.
+ * protocol-relative `//evil.example`, a backslash trick, or `/\t/evil.example` (URL parsing drops
+ * tabs and newlines, leaving `//evil.example`) - would make sign-in an open redirect. So the
+ * value is resolved the way the browser will resolve it, and must stay on this origin.
  * Returns the locale-neutral path, or the fallback.
  */
 export function safeNextPath(value: string | null | undefined, fallback: string): string {
-  if (!value) return fallback;
-  if (!value.startsWith('/') || value.startsWith('//') || value.includes('\\')) return fallback;
-  return value;
+  if (!value || !value.startsWith('/')) return fallback;
+  const base = 'https://next.invalid';
+  try {
+    const url = new URL(value, base);
+    if (url.origin !== base) return fallback;
+    return url.pathname + url.search + url.hash;
+  } catch {
+    return fallback;
+  }
 }
