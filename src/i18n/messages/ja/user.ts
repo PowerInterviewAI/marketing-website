@@ -121,6 +121,9 @@ export const user: User = {
     latest: '最新バージョン {version}',
     detailsTitle: 'アカウント情報',
     memberSince: '登録日',
+    model: 'AI モデル',
+    freeModel: '無料モデル',
+    sotaModel: 'SOTA モデル',
   },
   plans: {
     monthly: '月間',

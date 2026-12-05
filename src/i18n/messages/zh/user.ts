@@ -120,6 +120,9 @@ export const user: User = {
     latest: '最新版本 {version}',
     detailsTitle: '账户信息',
     memberSince: '注册时间',
+    model: 'AI 模型',
+    freeModel: '免费模型',
+    sotaModel: 'SOTA 模型',
   },
   plans: {
     monthly: '月度',

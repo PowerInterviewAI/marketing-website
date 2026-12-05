@@ -125,6 +125,9 @@ export const user = {
     latest: 'Latest version {version}',
     detailsTitle: 'Account details',
     memberSince: 'Member since',
+    model: 'AI model',
+    freeModel: 'Free model',
+    sotaModel: 'SOTA model',
   },
   plans: {
     monthly: 'Monthly',

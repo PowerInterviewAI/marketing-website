@@ -127,6 +127,9 @@ export const user: User = {
     latest: 'Последняя версия {version}',
     detailsTitle: 'Данные аккаунта',
     memberSince: 'С нами с',
+    model: 'Модель ИИ',
+    freeModel: 'Бесплатная модель',
+    sotaModel: 'Модель SOTA',
   },
   plans: {
     monthly: 'Месяц',

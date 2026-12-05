@@ -2,7 +2,7 @@
 
 import React from 'react';
 
-import { ArrowRight, Download } from 'lucide-react';
+import { ArrowRight, Cpu, Download, Sparkles } from 'lucide-react';
 
 import { DownloadCta } from '@/components/DownloadCta';
 import { useLatestVersion } from '@/components/sections/hero/useLatestVersion';
@@ -125,6 +125,7 @@ const PlanCard: React.FC<{ credits: Credits }> = ({ credits }) => {
             </p>
           )}
           {hint && <p className="max-w-prose text-sm text-muted-foreground">{hint}</p>}
+          <ModelLine sota={state === 'active'} />
         </div>
         <Button
           asChild
@@ -139,6 +140,23 @@ const PlanCard: React.FC<{ credits: Credits }> = ({ credits }) => {
         </Button>
       </div>
     </Panel>
+  );
+};
+
+/**
+ * Which model this account's interviews run on. The backend picks it the same way: an active
+ * pass gets the SOTA model, everyone else (the free hour, a lapsed pass) the free one.
+ */
+const ModelLine: React.FC<{ sota: boolean }> = ({ sota }) => {
+  const t = useUserMessages().overview;
+  return (
+    <p className="mt-2 flex flex-wrap items-center gap-2 text-sm">
+      <span className="text-muted-foreground">{t.model}</span>
+      <Badge variant={sota ? 'primary' : 'outline'} size="sm">
+        {sota ? <Sparkles aria-hidden="true" /> : <Cpu aria-hidden="true" />}
+        {sota ? t.sotaModel : t.freeModel}
+      </Badge>
+    </p>
   );
 };
 
