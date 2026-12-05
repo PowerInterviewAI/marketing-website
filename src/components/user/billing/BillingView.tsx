@@ -21,7 +21,7 @@ import {
 import { getPaidPlans, savingPercent } from '@/lib/plans';
 import { cn } from '@/lib/utils';
 
-import { formatCrypto, formatDate, formatMoney, planName, planState } from '../format';
+import { formatCrypto, formatDate, formatMoney, planName, planState, statusLabel } from '../format';
 import { LoadError, Panel, Skeleton } from '../states';
 import { CheckoutDialog, type CheckoutTarget } from './CheckoutDialog';
 
@@ -100,7 +100,15 @@ export const BillingView: React.FC = () => {
         )}
       </Panel>
 
-      <CheckoutDialog target={target} onClose={() => setTarget(null)} onSettled={onSettled} />
+      <CheckoutDialog
+        target={target}
+        onClose={() => {
+          setTarget(null);
+          // A payment started in the dialog is now in history, and the banner offers to resume it.
+          reloadHistory();
+        }}
+        onSettled={onSettled}
+      />
     </div>
   );
 };
@@ -191,6 +199,7 @@ const PlanGrid: React.FC<{
 
 const STATUS_VARIANT: Record<string, 'success' | 'warning' | 'default' | 'info'> = {
   finished: 'success',
+  pending: 'warning',
   waiting: 'warning',
   confirming: 'info',
   confirmed: 'info',
@@ -200,7 +209,7 @@ const STATUS_VARIANT: Record<string, 'success' | 'warning' | 'default' | 'info'>
 
 const StatusBadge: React.FC<{ status: string }> = ({ status }) => {
   const t = useUserMessages();
-  const label = (t.status as Record<string, string>)[status] ?? status;
+  const label = statusLabel(t, status);
   return (
     <Badge variant={STATUS_VARIANT[status] ?? 'default'} size="sm">
       {label}

@@ -82,3 +82,13 @@ export function formatCountdown(ms: number): string {
   const pad = (n: number) => n.toString().padStart(2, '0');
   return h > 0 ? `${h}:${pad(m)}:${pad(s)}` : `${pad(m)}:${pad(s)}`;
 }
+
+/**
+ * A payment status as the reader should see it. `pending` is the backend's own state before the
+ * provider has an order, which to the buyer is the same as waiting for their payment; anything
+ * the catalogue does not know yet shows as the raw status rather than nothing.
+ */
+export function statusLabel(t: UserCopy, status: string): string {
+  const labels = t.status as Record<string, string>;
+  return labels[status] ?? (status === 'pending' ? t.status.waiting : status);
+}

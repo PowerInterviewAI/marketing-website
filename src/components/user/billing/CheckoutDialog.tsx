@@ -35,7 +35,7 @@ import { cn } from '@/lib/utils';
 
 import { errorMessage } from '../errors';
 import { FormAlert, SubmitButton } from '../form';
-import { formatCountdown, formatDate, formatMoney, planName } from '../format';
+import { formatCountdown, formatDate, formatMoney, planName, statusLabel } from '../format';
 import { Skeleton } from '../states';
 
 const POLL_MS = 10_000;
@@ -411,8 +411,6 @@ const PayStep: React.FC<{
     }
   }, [terminal, status, onSettled]);
 
-  const statusLabel = (t.status as Record<string, string>)[status] ?? status;
-
   if (status === 'finished') {
     return (
       <Outcome
@@ -458,7 +456,7 @@ const PayStep: React.FC<{
     <div className="flex flex-col gap-5">
       <StepIndicator current={received ? 1 : 0} />
       <p className="sr-only" aria-live="polite">
-        {format(t.checkout.statusLive, { status: statusLabel })}
+        {format(t.checkout.statusLive, { status: statusLabel(t, status) })}
       </p>
 
       {partial ? (
