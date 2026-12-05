@@ -1,0 +1,84 @@
+import { format, pluralize } from '@/i18n/format';
+import type { Messages } from '@/i18n/messages';
+import type { Credits, PaymentPlan } from '@/lib/api/types';
+
+type UserCopy = Messages['user'];
+
+/** Credits the free hour spends per minute: backend `CREDITS_PER_MINUTE`. */
+export const CREDITS_PER_MINUTE = 10;
+
+const DAY_MS = 24 * 60 * 60 * 1000;
+
+export function formatDate(locale: string, value: number | string | null | undefined): string {
+  if (value === null || value === undefined) return '';
+  const date = new Date(value);
+  if (Number.isNaN(date.getTime())) return '';
+  return new Intl.DateTimeFormat(locale, { dateStyle: 'medium' }).format(date);
+}
+
+export function formatDateTime(locale: string, value: number | string | null | undefined): string {
+  if (value === null || value === undefined) return '';
+  const date = new Date(value);
+  if (Number.isNaN(date.getTime())) return '';
+  return new Intl.DateTimeFormat(locale, { dateStyle: 'medium', timeStyle: 'short' }).format(date);
+}
+
+export function formatMoney(locale: string, amount: number, currency = 'USD'): string {
+  return new Intl.NumberFormat(locale, {
+    style: 'currency',
+    currency,
+    minimumFractionDigits: 0,
+    maximumFractionDigits: 2,
+  }).format(amount);
+}
+
+/** A crypto amount: every digit the provider gave, since a rounded amount underpays. */
+export function formatCrypto(amount: number | null | undefined, currency: string | null): string {
+  if (amount === null || amount === undefined) return '';
+  return `${amount} ${(currency ?? '').toUpperCase()}`.trim();
+}
+
+export function planName(t: UserCopy, plan: PaymentPlan | string | null | undefined): string {
+  if (plan === 'monthly' || plan === 'quarterly' || plan === 'yearly') return t.plans[plan];
+  return t.plans.other;
+}
+
+/** Whole days left, rounded up, so the last day reads "1 day" rather than "0 days". */
+export function daysLeft(expiresAt: number, now: number): number {
+  return Math.max(0, Math.ceil((expiresAt - now) / DAY_MS));
+}
+
+export type PlanState = 'active' | 'trial' | 'expired';
+
+/**
+ * Active while the pass has time left, expired once one has ended, and the free hour
+ * otherwise. Read off the clock as well as `subscribed`, which is only as fresh as the request.
+ */
+export function planState(credits: Credits, now: number): PlanState {
+  const expiresAt = credits.subscription_expires_at;
+  if (credits.subscribed && expiresAt !== null && expiresAt > now) return 'active';
+  if (expiresAt !== null) return 'expired';
+  return 'trial';
+}
+
+/** The free hour left, in the locale: "42 minutes", "1 hour 5 minutes", "less than a minute". */
+export function freeTimeLabel(t: UserCopy, locale: string, freeCredits: number): string {
+  const minutes = Math.floor(freeCredits / CREDITS_PER_MINUTE);
+  if (minutes <= 0) return t.duration.lessThanMinute;
+  const hours = Math.floor(minutes / 60);
+  const rest = minutes % 60;
+  const parts: string[] = [];
+  if (hours > 0) parts.push(format(pluralize(locale, hours, t.duration.hours), { count: hours }));
+  if (rest > 0) parts.push(format(pluralize(locale, rest, t.duration.minutes), { count: rest }));
+  return parts.join(' ');
+}
+
+/** "mm:ss" or "h:mm:ss" for a countdown. */
+export function formatCountdown(ms: number): string {
+  const total = Math.max(0, Math.floor(ms / 1000));
+  const h = Math.floor(total / 3600);
+  const m = Math.floor((total % 3600) / 60);
+  const s = total % 60;
+  const pad = (n: number) => n.toString().padStart(2, '0');
+  return h > 0 ? `${h}:${pad(m)}:${pad(s)}` : `${pad(m)}:${pad(s)}`;
+}

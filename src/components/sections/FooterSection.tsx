@@ -38,6 +38,7 @@ const RESOURCE_LINKS = [
  */
 export const FooterSection: React.FC<{ showCta?: boolean }> = ({ showCta = true }) => {
   const t = useMessages().chrome.footer;
+  const userLink = useMessages().userChrome.footerLink;
 
   return (
     <>
@@ -154,6 +155,14 @@ export const FooterSection: React.FC<{ showCta?: boolean }> = ({ showCta = true 
                   <NavLink
                     label={t.team}
                     href={ROUTES.team}
+                    className={LINK_CLASS}
+                    prefetch={false}
+                  />
+                </li>
+                <li>
+                  <NavLink
+                    label={userLink}
+                    href={ROUTES.user}
                     className={LINK_CLASS}
                     prefetch={false}
                   />

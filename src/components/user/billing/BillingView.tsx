@@ -1,0 +1,324 @@
+'use client';
+
+import React, { useCallback, useEffect, useState } from 'react';
+
+import { Check, Copy } from 'lucide-react';
+import { usePathname, useRouter, useSearchParams } from 'next/navigation';
+
+import { Badge } from '@/components/ui/badge';
+import { Button } from '@/components/ui/button';
+import { useApi } from '@/hooks/user/useApi';
+import { useLocale } from '@/i18n/LocaleProvider';
+import { useUserMessages } from '@/i18n/UserMessagesProvider';
+import { format } from '@/i18n/format';
+import { api } from '@/lib/api/client';
+import {
+  type Credits,
+  type PaymentHistoryEntry,
+  TERMINAL_STATUSES,
+  isPassPlan,
+} from '@/lib/api/types';
+import { getPaidPlans, savingPercent } from '@/lib/plans';
+import { cn } from '@/lib/utils';
+
+import { formatCrypto, formatDate, formatMoney, planName, planState } from '../format';
+import { LoadError, Panel, Skeleton } from '../states';
+import { CheckoutDialog, type CheckoutTarget } from './CheckoutDialog';
+
+/** An unfinished order older than this is not offered for resuming: its address has expired. */
+const RESUMABLE_FOR_MS = 24 * 60 * 60 * 1000;
+
+export const BillingView: React.FC = () => {
+  const t = useUserMessages();
+  const credits = useApi(api.credits);
+  const history = useApi(api.history);
+  const [target, setTarget] = useState<CheckoutTarget | null>(null);
+
+  // `?plan=quarterly` (from the pricing page) opens checkout for that pass once, then leaves
+  // the URL so a reload does not reopen it.
+  const params = useSearchParams();
+  const router = useRouter();
+  const pathname = usePathname();
+  const requested = params.get('plan');
+  useEffect(() => {
+    if (!isPassPlan(requested)) return;
+    setTarget({ kind: 'new', plan: requested });
+    router.replace(pathname, { scroll: false });
+  }, [requested, router, pathname]);
+
+  const reloadCredits = credits.reload;
+  const reloadHistory = history.reload;
+  const onSettled = useCallback(() => {
+    reloadCredits();
+    reloadHistory();
+  }, [reloadCredits, reloadHistory]);
+
+  const pending = history.data?.find(
+    (p) =>
+      p.payment_id &&
+      !p.credits_applied &&
+      !TERMINAL_STATUSES.includes(p.status) &&
+      p.created_at !== null &&
+      Date.now() - p.created_at < RESUMABLE_FOR_MS
+  );
+
+  return (
+    <div className="flex flex-col gap-6">
+      <div className="flex flex-col gap-1.5">
+        <h1 className="text-2xl font-semibold tracking-tight sm:text-3xl">{t.billing.title}</h1>
+        <p className="text-sm text-muted-foreground">{t.billing.description}</p>
+      </div>
+
+      {pending && (
+        <PendingBanner
+          entry={pending}
+          onResume={() =>
+            setTarget({ kind: 'resume', paymentId: pending.payment_id!, plan: pending.plan })
+          }
+        />
+      )}
+
+      <Panel title={t.billing.plansTitle} description={t.billing.extends}>
+        {credits.error ? (
+          <LoadError error={credits.error} onRetry={credits.reload} />
+        ) : (
+          <PlanGrid credits={credits.data} onBuy={(plan) => setTarget({ kind: 'new', plan })} />
+        )}
+      </Panel>
+
+      <Panel title={t.billing.historyTitle}>
+        {history.error ? (
+          <LoadError error={history.error} onRetry={history.reload} />
+        ) : history.data ? (
+          <History entries={history.data} />
+        ) : (
+          <div className="flex flex-col gap-2">
+            {Array.from({ length: 3 }, (_, i) => (
+              <Skeleton key={i} className="h-12" />
+            ))}
+          </div>
+        )}
+      </Panel>
+
+      <CheckoutDialog target={target} onClose={() => setTarget(null)} onSettled={onSettled} />
+    </div>
+  );
+};
+
+const PendingBanner: React.FC<{ entry: PaymentHistoryEntry; onResume: () => void }> = ({
+  entry,
+  onResume,
+}) => {
+  const t = useUserMessages();
+  const locale = useLocale();
+  return (
+    <div
+      role="status"
+      className="flex flex-col gap-3 rounded-2xl border border-warning/40 bg-warning/10 p-4 sm:flex-row sm:items-center sm:justify-between sm:p-5"
+    >
+      <div className="flex flex-col gap-0.5">
+        <p className="text-sm font-semibold">{t.billing.pendingTitle}</p>
+        <p className="text-sm text-muted-foreground">
+          {format(t.billing.pendingBody, {
+            plan: planName(t, entry.plan),
+            amount: formatMoney(locale, entry.price_amount),
+            date: formatDate(locale, entry.created_at),
+          })}
+        </p>
+      </div>
+      <Button onClick={onResume} className="shrink-0">
+        {t.billing.resume}
+      </Button>
+    </div>
+  );
+};
+
+const PlanGrid: React.FC<{
+  credits: Credits | undefined;
+  onBuy: (plan: 'monthly' | 'quarterly' | 'yearly') => void;
+}> = ({ credits, onBuy }) => {
+  const t = useUserMessages();
+  const locale = useLocale();
+  const current =
+    credits && planState(credits, Date.now()) === 'active' ? credits.subscription_plan : null;
+
+  return (
+    <ul className="grid gap-3 md:grid-cols-3">
+      {getPaidPlans().map((plan) => {
+        if (plan.plan === 'free') return null;
+        const id = plan.plan;
+        const saving = savingPercent(plan);
+        const isCurrent = current === id;
+        return (
+          <li
+            key={id}
+            className={cn(
+              'relative flex flex-col gap-4 rounded-xl border p-5',
+              plan.popular ? 'border-primary/50 bg-primary/[0.04]' : 'border-border'
+            )}
+          >
+            <div className="flex flex-wrap items-center gap-2">
+              <h3 className="font-semibold">{planName(t, id)}</h3>
+              {isCurrent && (
+                <Badge variant="success" size="sm">
+                  {t.billing.current}
+                </Badge>
+              )}
+              {saving > 0 && !isCurrent && (
+                <Badge variant="primary" size="sm">
+                  -{saving}%
+                </Badge>
+              )}
+            </div>
+            <p>
+              <span className="font-display text-3xl font-semibold tracking-tight">
+                {formatMoney(locale, plan.price_usd)}
+              </span>
+            </p>
+            <Button
+              className="mt-auto w-full"
+              variant={plan.popular ? 'default' : 'outline'}
+              onClick={() => onBuy(id)}
+            >
+              {format(t.billing.buy, { plan: planName(t, id) })}
+            </Button>
+          </li>
+        );
+      })}
+    </ul>
+  );
+};
+
+const STATUS_VARIANT: Record<string, 'success' | 'warning' | 'default' | 'info'> = {
+  finished: 'success',
+  waiting: 'warning',
+  confirming: 'info',
+  confirmed: 'info',
+  sending: 'info',
+  partially_paid: 'warning',
+};
+
+const StatusBadge: React.FC<{ status: string }> = ({ status }) => {
+  const t = useUserMessages();
+  const label = (t.status as Record<string, string>)[status] ?? status;
+  return (
+    <Badge variant={STATUS_VARIANT[status] ?? 'default'} size="sm">
+      {label}
+    </Badge>
+  );
+};
+
+const History: React.FC<{ entries: PaymentHistoryEntry[] }> = ({ entries }) => {
+  const t = useUserMessages();
+  const locale = useLocale();
+
+  if (entries.length === 0) {
+    return (
+      <div className="flex flex-col items-center gap-1 py-8 text-center">
+        <p className="text-sm font-medium">{t.billing.historyEmpty}</p>
+        <p className="text-sm text-muted-foreground">{t.billing.historyEmptyHint}</p>
+      </div>
+    );
+  }
+
+  const cols = t.billing.columns;
+  return (
+    <>
+      {/* Wide screens: a table. */}
+      <div className="hidden overflow-x-auto md:block">
+        <table className="w-full text-left text-sm">
+          <thead className="text-xs text-muted-foreground">
+            <tr className="border-b border-border">
+              <th scope="col" className="py-2.5 pr-4 font-medium">
+                {cols.date}
+              </th>
+              <th scope="col" className="py-2.5 pr-4 font-medium">
+                {cols.plan}
+              </th>
+              <th scope="col" className="py-2.5 pr-4 font-medium">
+                {cols.amount}
+              </th>
+              <th scope="col" className="py-2.5 pr-4 font-medium">
+                {cols.status}
+              </th>
+              <th scope="col" className="py-2.5 font-medium">
+                {cols.order}
+              </th>
+            </tr>
+          </thead>
+          <tbody>
+            {entries.map((p) => (
+              <tr key={p.order_id} className="border-b border-border last:border-0">
+                <td className="whitespace-nowrap py-3 pr-4">{formatDate(locale, p.created_at)}</td>
+                <td className="py-3 pr-4">{planName(t, p.plan)}</td>
+                <td className="py-3 pr-4">
+                  <div className="flex flex-col">
+                    <span>{formatMoney(locale, p.price_amount)}</span>
+                    <span className="text-xs text-muted-foreground">
+                      {formatCrypto(p.pay_amount, p.pay_currency)}
+                    </span>
+                  </div>
+                </td>
+                <td className="py-3 pr-4">
+                  <StatusBadge status={p.status} />
+                </td>
+                <td className="py-3">
+                  <OrderId id={p.order_id} />
+                </td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+
+      {/* Phones: one card per order. */}
+      <ul className="flex flex-col gap-3 md:hidden">
+        {entries.map((p) => (
+          <li key={p.order_id} className="flex flex-col gap-2 rounded-xl border border-border p-4">
+            <div className="flex items-center justify-between gap-3">
+              <span className="font-medium">{planName(t, p.plan)}</span>
+              <StatusBadge status={p.status} />
+            </div>
+            <div className="flex items-center justify-between gap-3 text-sm text-muted-foreground">
+              <span>{formatDate(locale, p.created_at)}</span>
+              <span className="text-foreground">{formatMoney(locale, p.price_amount)}</span>
+            </div>
+            <OrderId id={p.order_id} />
+          </li>
+        ))}
+      </ul>
+    </>
+  );
+};
+
+const OrderId: React.FC<{ id: string }> = ({ id }) => {
+  const t = useUserMessages().billing;
+  const [copied, setCopied] = useState(false);
+
+  useEffect(() => {
+    if (!copied) return;
+    const timer = window.setTimeout(() => setCopied(false), 2000);
+    return () => window.clearTimeout(timer);
+  }, [copied]);
+
+  return (
+    <button
+      type="button"
+      onClick={() =>
+        navigator.clipboard
+          .writeText(id)
+          .then(() => setCopied(true))
+          .catch(() => undefined)
+      }
+      aria-label={`${t.copyOrder}: ${id}`}
+      className="group inline-flex max-w-full items-center gap-1.5 rounded font-mono text-xs text-muted-foreground transition-colors hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+    >
+      <span className="truncate">{id}</span>
+      {copied ? (
+        <Check className="size-3.5 shrink-0 text-success" />
+      ) : (
+        <Copy className="size-3.5 shrink-0 opacity-60 group-hover:opacity-100" />
+      )}
+    </button>
+  );
+};

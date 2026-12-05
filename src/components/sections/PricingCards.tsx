@@ -1,6 +1,9 @@
 import { DownloadCta } from '@/components/DownloadCta';
 import { Badge } from '@/components/ui/badge';
+import { Button } from '@/components/ui/button';
 import { Reveal } from '@/components/ui/reveal';
+import { ROUTES } from '@/config/routes';
+import { LocalizedLink } from '@/i18n/LocalizedLink';
 import type { Locale } from '@/i18n/config';
 import { format, pluralize } from '@/i18n/format';
 import { getMessages } from '@/i18n/messages';
@@ -17,7 +20,7 @@ import type { Plan } from '@/types';
  * /pricing and the home page never wait on a backend round trip to render.
  */
 export const PricingCards: React.FC<{ locale: Locale }> = ({ locale }) => {
-  const { pricing: copy } = getMessages(locale);
+  const { pricing: copy, user } = getMessages(locale);
   const plans = getPlans();
 
   const usd = (amount: number) => formatUsd(amount, locale);
@@ -73,13 +76,32 @@ export const PricingCards: React.FC<{ locale: Locale }> = ({ locale }) => {
                 <p className="text-xs leading-relaxed text-muted-foreground">{priceLine(plan)}</p>
               </div>
 
-              <DownloadCta
-                className="mt-auto w-full"
-                variant={plan.popular ? 'default' : 'outline'}
-                placement="pricing"
-              >
-                {free ? copy.startFree : copy.getStarted}
-              </DownloadCta>
+              {free || plan.plan === 'free' ? (
+                <DownloadCta
+                  className="mt-auto w-full"
+                  variant={plan.popular ? 'default' : 'outline'}
+                  placement="pricing"
+                >
+                  {copy.startFree}
+                </DownloadCta>
+              ) : (
+                // Straight to checkout for this pass. A signed-out visitor is sent through
+                // sign-in by src/proxy.ts and comes back here with the plan still chosen.
+                <Button
+                  asChild
+                  className="mt-auto w-full"
+                  variant={plan.popular ? 'default' : 'outline'}
+                >
+                  <LocalizedLink
+                    href={`${ROUTES.userBilling}?plan=${plan.plan}`}
+                    prefetch={false}
+                    data-track="buy_cta"
+                    data-placement="pricing"
+                  >
+                    {format(user.billing.buy, { plan: user.plans[plan.plan] })}
+                  </LocalizedLink>
+                </Button>
+              )}
             </div>
           </Reveal>
         );

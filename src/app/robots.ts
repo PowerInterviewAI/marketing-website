@@ -1,6 +1,16 @@
 import type { MetadataRoute } from 'next';
 
+import { AUTH_ROUTES, ROUTES } from '@/config/routes';
 import { SITE_URL } from '@/config/site';
+import { LOCALES, localizePath } from '@/i18n/config';
+
+/**
+ * The user area and the sign-in pages, in every locale. They are `noindex` as well; this
+ * also saves crawlers fetching a shell that only redirects or renders an empty form.
+ */
+const PRIVATE_PATHS = LOCALES.flatMap((locale) =>
+  [ROUTES.user, ...AUTH_ROUTES].map((path) => localizePath(locale, path))
+);
 
 /**
  * Search and AI crawlers named explicitly, each allowed everywhere.
@@ -42,8 +52,8 @@ const AI_AND_SEARCH_CRAWLERS = [
 export default function robots(): MetadataRoute.Robots {
   return {
     rules: [
-      { userAgent: '*', allow: '/' },
-      { userAgent: AI_AND_SEARCH_CRAWLERS, allow: '/' },
+      { userAgent: '*', allow: '/', disallow: PRIVATE_PATHS },
+      { userAgent: AI_AND_SEARCH_CRAWLERS, allow: '/', disallow: PRIVATE_PATHS },
     ],
     sitemap: `${SITE_URL}/sitemap.xml`,
     host: SITE_URL,

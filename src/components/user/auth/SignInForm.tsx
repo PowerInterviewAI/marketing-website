@@ -1,0 +1,92 @@
+'use client';
+
+import React, { useState } from 'react';
+
+import { ROUTES } from '@/config/routes';
+import { useAuthRedirect } from '@/hooks/user/useAuthRedirect';
+import { LocalizedLink } from '@/i18n/LocalizedLink';
+import { useUserMessages } from '@/i18n/UserMessagesProvider';
+import { api } from '@/lib/api/client';
+
+import { errorMessage } from '../errors';
+import { Field, FormAlert, PasswordField, SubmitButton } from '../form';
+import { AuthCard } from './AuthCard';
+
+export const SignInForm: React.FC = () => {
+  const t = useUserMessages();
+  const { finish, expired, carry } = useAuthRedirect();
+  const [email, setEmail] = useState('');
+  const [password, setPassword] = useState('');
+  const [pending, setPending] = useState(false);
+  const [error, setError] = useState<string | null>(null);
+
+  const submit = async (event: React.FormEvent) => {
+    event.preventDefault();
+    setPending(true);
+    setError(null);
+    try {
+      await api.login(email.trim(), password);
+      finish();
+    } catch (err) {
+      setError(errorMessage(t, err));
+      setPending(false);
+    }
+  };
+
+  return (
+    <AuthCard
+      title={t.signIn.title}
+      description={t.signIn.description}
+      footer={
+        <>
+          {t.signIn.noAccount}{' '}
+          <LocalizedLink
+            href={`${ROUTES.signUp}${carry}`}
+            prefetch={false}
+            className="font-medium text-primary underline-offset-4 hover:underline"
+          >
+            {t.signIn.createAccount}
+          </LocalizedLink>
+        </>
+      }
+    >
+      <form onSubmit={submit} className="flex flex-col gap-4">
+        {expired && !error && <FormAlert tone="info">{t.errors.sessionExpired}</FormAlert>}
+        <Field
+          label={t.fields.email}
+          name="email"
+          type="email"
+          inputMode="email"
+          autoComplete="email"
+          autoFocus
+          required
+          maxLength={254}
+          value={email}
+          onChange={(e) => setEmail(e.target.value)}
+        />
+        <PasswordField
+          label={t.fields.password}
+          name="password"
+          autoComplete="current-password"
+          required
+          maxLength={128}
+          value={password}
+          onChange={(e) => setPassword(e.target.value)}
+          labelAside={
+            <LocalizedLink
+              href={`${ROUTES.forgotPassword}${carry}`}
+              prefetch={false}
+              className="text-xs font-medium text-primary underline-offset-4 hover:underline"
+            >
+              {t.signIn.forgot}
+            </LocalizedLink>
+          }
+        />
+        <FormAlert>{error}</FormAlert>
+        <SubmitButton pending={pending} pendingLabel={t.signIn.submitting}>
+          {t.signIn.submit}
+        </SubmitButton>
+      </form>
+    </AuthCard>
+  );
+};
