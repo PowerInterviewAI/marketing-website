@@ -40,6 +40,5 @@ export const pricing: Pricing = {
     unlimited: '면접 시간 무제한',
     noRenewal: '자동 갱신 없음',
   },
-  getStarted: '시작하기',
   startFree: '무료로 시작하기',
 };

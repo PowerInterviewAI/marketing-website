@@ -40,6 +40,5 @@ export const pricing: Pricing = {
     unlimited: '面接時間無制限',
     noRenewal: '自動更新なし',
   },
-  getStarted: '始める',
   startFree: '無料で始める',
 };
