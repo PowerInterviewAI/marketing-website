@@ -15,6 +15,7 @@ import { getLocale } from '@/i18n/server';
 import {
   getDocContent,
   getDocDescription,
+  getDocLastModified,
   getDocNavItems,
   getDocNeighbours,
   getDocSlugs,
@@ -209,6 +210,7 @@ export default async function DocPage({ params }: DocPageProps) {
           title,
           description: getDocDescription(slug),
           path: docPath(slug),
+          dateModified: getDocLastModified(slug),
         })}
       />
       <main className="mx-auto max-w-4xl px-2 py-4 sm:px-4">

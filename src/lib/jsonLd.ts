@@ -171,18 +171,21 @@ export const buildBreadcrumbJsonLd = (items: BreadcrumbItem[], locale: Locale) =
 /**
  * TechArticle for a documentation page. The docs are English under every
  * locale, so the article's language and URL are always the English ones,
- * matching the page's canonical. No dates: the file's mtime on a fresh build
- * clone is the build time, and a dateModified that moves on every deploy is a
- * claim, not a fact.
+ * matching the page's canonical. `dateModified` is the last commit to the
+ * markdown and is left out when git cannot say (see getDocLastModified): the
+ * file's mtime on a fresh build clone is the build time, and a date that moves
+ * on every deploy is a claim, not a fact.
  */
 export const buildDocArticleJsonLd = ({
   title,
   description,
   path,
+  dateModified,
 }: {
   title: string;
   description: string;
   path: string;
+  dateModified?: Date;
 }) => ({
   '@context': 'https://schema.org',
   '@type': 'TechArticle',
@@ -196,6 +199,7 @@ export const buildDocArticleJsonLd = ({
   publisher: { '@id': ORGANIZATION_ID },
   about: { '@id': SOFTWARE_ID },
   isPartOf: { '@id': WEBSITE_ID },
+  ...(dateModified && { dateModified: dateModified.toISOString() }),
 });
 
 /**

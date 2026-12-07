@@ -2,12 +2,12 @@ import type { Meta } from '../en/meta';
 
 export const meta: Meta = {
   site: {
-    title: 'Power Interview AI - Coach d’entretien et prise de notes IA | Zoom, Google Meet, Teams',
+    title: 'Power Interview AI - Entretiens simulés et aide en direct',
     description:
       'Coach d’entretien IA respectueux de la vie privée pour Zoom, Meet et Teams : entretiens d’entraînement, transcription en direct et suggestions. 30 min offertes.',
-    ogTitle: 'Power Interview AI - Coach d’entretien et prise de notes',
-    ogAlt: 'Power Interview AI - coach d’entretien IA et prise de notes de réunion',
-    twitterTitle: 'Power Interview AI - Coach d’entretien et notes IA',
+    ogTitle: 'Power Interview AI - Entretiens simulés et aide en direct',
+    ogAlt: 'Power Interview AI - Entretiens d’entraînement IA et aide en direct',
+    twitterTitle: 'Power Interview AI - Entretiens simulés et aide en direct',
     twitterDescription:
       'Les nouveaux utilisateurs profitent de 30 minutes d’essai gratuit avec notre modèle Lite, toutes fonctionnalités incluses, sans limite d’usage en pratique et sans interruption. Coach d’entretien IA respectueux de la vie privée pour Zoom, Google Meet et Teams. Transcription en temps réel, suggestions IA, entretiens d’entraînement et exports intelligents.',
     keywords: [
@@ -43,38 +43,38 @@ export const meta: Meta = {
     ],
   },
   home: {
-    title: 'Power Interview AI - Coach d’entretien IA et prise de notes',
+    title: 'Power Interview AI - Entretiens simulés et aide en direct',
     description:
       'Deux fonctions, tous métiers : un entretien d’entraînement oral qui note chaque réponse, puis l’aide en direct sur l’appel Zoom, Meet ou Teams. 30 min offertes.',
   },
   howItWorks: {
-    title: 'Fonctionnement',
+    title: 'Fonctionnement : entraînement puis live',
     description:
       'Installez l’application, ajoutez votre CV et l’offre d’emploi, répétez face au recruteur IA, puis rejoignez le vrai appel Zoom, Meet ou Teams.',
   },
   mockInterview: {
-    title: 'Entretien d’entraînement',
+    title: 'Entretien simulé par IA avec note',
     description:
       'Entraînez-vous à voix haute face à un recruteur IA qui pose ses questions, insiste sur les réponses minces et rend un rapport noté et exportable.',
   },
   languages: {
-    title: 'Langues d’entretien',
+    title: 'Entretiens en {count} langues',
     /** `{count}` and `{voices}` are derived from src/config/languages.ts. */
     description:
       'Entraînez-vous aux entretiens en {count} langues, dont {voices} parlées par le recruteur IA. Vérifiez la vôtre et commencez avec 30 minutes offertes.',
   },
   pricing: {
-    title: 'Tarifs',
+    title: 'Tarifs : 30 min offertes, puis illimité',
     description:
       'Tarifs : 30 minutes offertes, puis entretiens illimités pour 25 $ par mois, 60 $ par trimestre ou 180 $ par an. Prépayé en crypto, jamais renouvelé.',
   },
   faq: {
-    title: 'FAQ',
+    title: 'FAQ : simulation, aide live, tarifs',
     description:
       'Réponses sur Power Interview AI : plateformes, langues, confidentialité et données locales, entretiens simulés, facturation et abonnements.',
   },
   team: {
-    title: 'Équipe',
+    title: 'Découvrez l’équipe',
     description:
       'Découvrez l’équipe derrière Power Interview AI, les développeurs d’un coach d’entretien IA respectueux de la vie privée pour Zoom, Google Meet et Teams.',
   },

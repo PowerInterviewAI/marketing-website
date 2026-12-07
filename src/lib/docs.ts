@@ -1,3 +1,4 @@
+import { execFileSync } from 'node:child_process';
 import fs from 'node:fs';
 import path from 'node:path';
 
@@ -54,10 +55,30 @@ export function getDocContent(slug: string): string | null {
  * to have changed at the moment of the last deploy - a lastmod that moves for
  * pages that didn't change is a signal crawlers learn to ignore.
  */
-export function getDocLastModified(slug: string): Date {
+/**
+ * When a doc last changed: the date of the last commit that touched its markdown, or `undefined`
+ * when that cannot be known, in which case the sitemap omits `lastmod` rather than guess.
+ *
+ * Not the file's mtime. A deploy checks the repository out fresh, which stamps every file with
+ * the clone time, so all seven docs claimed to change on every deploy - the lastmod crawlers learn
+ * to ignore. Vercel's clone is shallow, and in a shallow history a file last touched before the
+ * cut-off is attributed to the boundary commit, which has no parent; that answer is refused too.
+ */
+export function getDocLastModified(slug: string): Date | undefined {
   const filePath = path.join(DOCS_DIR, `${slug}.md`);
-  if (!fs.existsSync(filePath)) return new Date();
-  return fs.statSync(filePath).mtime;
+  if (!fs.existsSync(filePath)) return undefined;
+  try {
+    const out = execFileSync('git', ['log', '-1', '--format=%cI %P', '--', filePath], {
+      encoding: 'utf8',
+      stdio: ['ignore', 'pipe', 'ignore'],
+    }).trim();
+    const [date, ...parents] = out.split(' ');
+    if (!date || parents.filter(Boolean).length === 0) return undefined;
+    const parsed = new Date(date);
+    return Number.isNaN(parsed.getTime()) ? undefined : parsed;
+  } catch {
+    return undefined;
+  }
 }
 
 export function getDocTitle(slug: string, raw: string): string {

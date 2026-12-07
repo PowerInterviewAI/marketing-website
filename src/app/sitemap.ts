@@ -46,8 +46,8 @@ export default function sitemap(): MetadataRoute.Sitemap {
     }));
   });
 
-  // lastModified comes off the markdown file itself rather than the clock, so
-  // a doc that didn't change doesn't claim it did on every deploy.
+  // lastModified is the last commit to the markdown (see getDocLastModified),
+  // and is left out when git cannot say, rather than claiming today.
   const docEntries: MetadataRoute.Sitemap = getDocSlugs().map((slug) => ({
     url: absolute(docPath(slug)),
     lastModified: getDocLastModified(slug),

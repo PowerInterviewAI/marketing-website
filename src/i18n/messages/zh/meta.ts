@@ -2,12 +2,12 @@ import type { Meta } from '../en/meta';
 
 export const meta: Meta = {
   site: {
-    title: 'Power Interview AI - 面试教练与 AI 会议纪要 | Zoom、Google Meet、Teams',
+    title: 'Power Interview AI - AI 模拟面试与实时面试助手',
     description:
       '隐私优先的 AI 面试教练，支持 Zoom、Google Meet 和 Teams：模拟面试、实时转录和回答建议。免费 30 分钟。',
-    ogTitle: 'Power Interview AI - 面试教练与会议纪要',
-    ogAlt: 'Power Interview AI - AI 面试教练与会议纪要工具',
-    twitterTitle: 'Power Interview AI - 面试教练与 AI 纪要',
+    ogTitle: 'Power Interview AI - AI 模拟面试与实时面试助手',
+    ogAlt: 'Power Interview AI - AI 模拟面试与实时面试助手',
+    twitterTitle: 'Power Interview AI - AI 模拟面试与实时面试助手',
     twitterDescription:
       '新用户可用我们的 Lite 模型免费试用 30 分钟 - 功能齐全，实际上没有使用限制，也不会中断。隐私优先的 AI 面试教练，支持 Zoom、Google Meet、Teams。实时转录、AI 建议、模拟面试和智能导出。',
     keywords: [
@@ -43,37 +43,37 @@ export const meta: Meta = {
     ],
   },
   home: {
-    title: 'Power Interview AI - AI 面试教练与会议纪要',
+    title: 'Power Interview AI - AI 模拟面试与实时面试助手',
     description:
       '两大功能，适用任何工作：为每个回答打分的语音 AI 模拟面试，以及真实 Zoom、Meet、Teams 通话中的实时建议。免费 30 分钟。',
   },
   howItWorks: {
-    title: '使用方法',
+    title: '使用方法：先练习，再获得实时帮助',
     description:
       '安装桌面应用，添加简历和职位描述，与 AI 面试官演练，然后加入真实的 Zoom、Meet 或 Teams 通话。',
   },
   mockInterview: {
-    title: '模拟面试练习',
+    title: 'AI 模拟面试与评分报告',
     description: '与会大声提问、对单薄回答追问，并给出可导出评分报告的 AI 面试官一起，开口练习。',
   },
   languages: {
-    title: '面试支持语言',
+    title: '支持 {count} 种语言的面试',
     /** `{count}` and `{voices}` are derived from src/config/languages.ts. */
     description:
       '支持 {count} 种语言的面试练习，其中 {voices} 种由 AI 面试官语音提问。查找你的语言，并从 30 分钟免费体验开始。',
   },
   pricing: {
-    title: '价格',
+    title: '价格：30 分钟免费，之后无限使用',
     description:
       'Power Interview AI 价格：免费 30 分钟，之后每月 $25、每季度 $60 或每年 $180 即可不限次面试。加密货币预付，从不自动续费。',
   },
   faq: {
-    title: '常见问题',
+    title: '常见问题：模拟面试、实时帮助与价格',
     description:
       '关于 Power Interview AI 的解答：支持平台、语言、隐私与本地数据、模拟面试、账单与订阅。',
   },
   team: {
-    title: '团队',
+    title: '团队介绍',
     description:
       '认识 Power Interview AI 背后的团队 - 为 Zoom、Google Meet 和 Teams 打造隐私优先 AI 面试教练的开发者。',
   },
