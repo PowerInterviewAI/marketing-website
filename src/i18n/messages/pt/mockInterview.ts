@@ -38,7 +38,7 @@ export const mockInterview: MockInterview = {
     },
     pricing: {
       title: 'Ilimitada com assinatura',
-      body: 'Uma assinatura cobre entrevistas simuladas e ao vivo, sem limite em nenhuma. Na hora grátis, uma simulação consome o tempo por minuto e, se ele acabar, a entrevista termina ali e você ainda recebe o relatório.',
+      body: 'Uma assinatura cobre entrevistas simuladas e ao vivo, sem limite em nenhuma. No teste grátis, uma simulação consome o tempo por minuto e, se ele acabar, a entrevista termina ali e você ainda recebe o relatório.',
     },
     report: {
       title: 'O relatório é seu',

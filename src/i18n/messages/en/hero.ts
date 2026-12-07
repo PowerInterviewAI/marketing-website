@@ -3,7 +3,7 @@ export const hero = {
   title: 'Practice the interview. Get backup in the real one.',
   subtitle:
     'Rehearse out loud with an AI interviewer that scores every answer, then keep live transcription and talking points beside your Zoom, Meet or Teams call. Any job, in your language.',
-  free: '1 free hour',
+  free: '30 free minutes',
   noCard: 'No credit card',
 
   trust: {
@@ -29,7 +29,7 @@ export const hero = {
     macArm: 'Apple Silicon Mac',
     macIntel: 'Intel Mac',
     free: 'Download free',
-    stickyNote: '1 hour free',
+    stickyNote: '30 min free',
     mobileNote: 'Power Interview AI runs on your Windows PC or Mac.',
     shareLink: 'Send link to my PC',
     copyLink: 'Copy link for my PC',
@@ -84,7 +84,7 @@ export const hero = {
 
   install: {
     eyebrow: 'Install',
-    title: 'Start your free hour',
+    title: 'Start your free 30 minutes',
     description: 'Download the app, add your CV, and run your first mock interview tonight.',
     more: 'More ways to install',
     tabCli: 'Command line',

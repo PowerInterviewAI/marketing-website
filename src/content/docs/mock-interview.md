@@ -16,7 +16,7 @@ This is the half of the app to reach for first: you can run a session tonight, w
 | Profile / CV   | **Account**                             | Questions and scoring are both grounded in it.                                    |
 | Job context    | **Account**                             | Stands in for the role, which the setup dialog no longer asks for.                |
 | Microphone     | **Configuration**                       | Your answers are transcribed from it.                                             |
-| Plan           | The free hour, or a subscription        | See [What a Session Costs](#what-a-session-costs).                                     |
+| Plan           | The free trial, or a subscription       | See [What a Session Costs](#what-a-session-costs).                                     |
 
 If your name or profile is missing, the app says so and sends you to **Account** rather than starting a session you would have to abandon.
 
@@ -90,7 +90,7 @@ From the report you can **practice again** with the same setup, or finish and re
 
 With a subscription ($25 a month, $60 a quarter, or $180 a year), mock interviews are **unlimited** - run as many and as long as you like.
 
-On the free hour, a mock interview spends it by the minute like a live one, from the first question to the report:
+On the free trial, a mock interview spends it by the minute like a live one, from the first question to the report:
 
 | Length       | Usually runs |
 | ------------ | ------------ |
@@ -99,9 +99,9 @@ On the free hour, a mock interview spends it by the minute like a live one, from
 | 8 questions  | 20 minutes   |
 | 12 questions | 30 minutes   |
 
-These are estimates: long answers and follow-ups make a session longer. The setup dialog shows the estimate and how many minutes your free time covers. The free hour is enough for a couple of full sessions.
+These are estimates: long answers and follow-ups make a session longer. The setup dialog shows the estimate and how many minutes your free time covers. The free 30 minutes cover one full 8-question session.
 
-On the free hour you need at least a minute left to start. The app warns you when about five minutes and one minute are left, and if it runs out mid-interview the session ends there, keeps the answer you were giving, and still produces your report.
+On the free trial you need at least a minute left to start. The app warns you when about five minutes and one minute are left, and if it runs out mid-interview the session ends there, keeps the answer you were giving, and still produces your report.
 
 ---
 
@@ -125,7 +125,7 @@ A language marked **text only** in the setup dialog has no voice available. The 
 
 ## Practising Without a Session
 
-If you would rather rehearse without spending your free hour, a general-purpose voice assistant will hold a passable interview. It has no access to your CV, no scoring and no report, but it is free and it makes you talk.
+If you would rather rehearse without spending your free time, a general-purpose voice assistant will hold a passable interview. It has no access to your CV, no scoring and no report, but it is free and it makes you talk.
 
 1. **Enter ChatGPT voice mode**
 

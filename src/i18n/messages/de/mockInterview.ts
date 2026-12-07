@@ -38,7 +38,7 @@ export const mockInterview: MockInterview = {
     },
     pricing: {
       title: 'Unbegrenzt mit Abonnement',
-      body: 'Ein Abonnement deckt Probe- und Live-Interviews gleichermaßen ab, ohne Limit. In der Gratisstunde verbraucht ein Probeinterview die Zeit minutenweise, und wenn sie endet, endet das Interview dort und du bekommst trotzdem deinen Bericht.',
+      body: 'Ein Abonnement deckt Probe- und Live-Interviews gleichermaßen ab, ohne Limit. In der Gratiszeit verbraucht ein Probeinterview sie minutenweise, und wenn sie endet, endet das Interview dort und du bekommst trotzdem deinen Bericht.',
     },
     report: {
       title: 'Der Bericht gehört dir',

@@ -116,7 +116,7 @@ export const PlanCard: React.FC<{ credits: Credits; showCta?: boolean }> = ({
 
 /**
  * Which model this account's interviews run on. The backend picks it the same way: an active
- * pass gets the SOTA model, everyone else (the free hour, a lapsed pass) the free one.
+ * pass gets the Max model, everyone else (the free trial, a lapsed pass) the Lite one.
  */
 const ModelLine: React.FC<{ sota: boolean }> = ({ sota }) => {
   const t = useUserMessages().overview;

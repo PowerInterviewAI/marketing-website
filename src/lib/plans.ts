@@ -2,9 +2,9 @@ import { Plan } from '@/types';
 
 /**
  * The plans, mirrored from backend/app/cfg/payment.py's SUBSCRIPTION_PLANS and
- * TRIAL_INITIAL_CREDITS: a free hour once, then prepaid passes of $25 for a
+ * TRIAL_INITIAL_CREDITS: 30 free minutes once, then prepaid passes of $25 for a
  * month, $60 for three months ($20 a month) or $180 for a year ($15 a month),
- * each a calendar period and unlimited on the SOTA model.
+ * each a calendar period and unlimited on the Max model.
  *
  * Hardcoded rather than fetched: /pricing and the home page used to wait on a
  * backend round trip just to show a price list that changes rarely. There is

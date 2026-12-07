@@ -5,12 +5,12 @@ export const meta: Meta = {
     title:
       'Power Interview AI - Coach de entrevistas y toma de notas con IA | Zoom, Google Meet, Teams',
     description:
-      'Coach de entrevistas con IA y privacidad primero para Zoom, Meet y Teams: entrevistas de práctica, transcripción en tiempo real y sugerencias. 1 hora gratis.',
+      'Coach de entrevistas con IA y privacidad primero para Zoom, Meet y Teams: entrevistas de práctica, transcripción en tiempo real y sugerencias. 30 min gratis.',
     ogTitle: 'Power Interview AI - Coach de entrevistas y toma de notas',
     ogAlt: 'Power Interview AI - Coach de entrevistas con IA y toma de notas de reuniones',
     twitterTitle: 'Power Interview AI - Coach de entrevistas y notas con IA',
     twitterDescription:
-      'Los usuarios nuevos tienen una hora de prueba gratis con nuestro modelo gratuito, sin límite de uso en la práctica y sin interrupciones. Coach de entrevistas con IA y privacidad ante todo para Zoom, Google Meet y Teams. Transcripción en tiempo real, sugerencias con IA, entrevistas de práctica y exportación inteligente.',
+      'Los usuarios nuevos tienen 30 minutos de prueba gratis con nuestro modelo Lite, con todas las funciones, sin límite de uso en la práctica y sin interrupciones. Coach de entrevistas con IA y privacidad ante todo para Zoom, Google Meet y Teams. Transcripción en tiempo real, sugerencias con IA, entrevistas de práctica y exportación inteligente.',
     keywords: [
       'asistente de entrevistas con IA',
       'coach de entrevistas',
@@ -18,8 +18,8 @@ export const meta: Meta = {
       'notas con IA',
       'entrevista de práctica',
       'prueba gratis',
-      '1 hora gratis',
-      'modelo gratuito',
+      '30 minutos gratis',
+      'modelo Lite',
       'preparar entrevista de trabajo',
       'entrevista técnica',
       'entrevista de programación',
@@ -46,7 +46,7 @@ export const meta: Meta = {
   home: {
     title: 'Power Interview AI - Coach de entrevistas con IA y toma de notas',
     description:
-      'Dos funciones, todo empleo: una entrevista de práctica hablada que puntúa cada respuesta y ayuda en directo en tu llamada de Zoom, Meet o Teams. 1 h gratis.',
+      'Dos funciones, todo empleo: una entrevista de práctica hablada que puntúa cada respuesta y ayuda en directo en tu llamada de Zoom, Meet o Teams. 30 min gratis.',
   },
   howItWorks: {
     title: 'Cómo funciona',
@@ -62,12 +62,12 @@ export const meta: Meta = {
     title: 'Idiomas de entrevista',
     /** `{count}` and `{voices}` are derived from src/config/languages.ts. */
     description:
-      'Practica entrevistas en {count} idiomas, {voices} de ellos hablados en voz alta por el entrevistador de IA. Busca el tuyo y empieza con una hora gratis.',
+      'Practica entrevistas en {count} idiomas, {voices} de ellos hablados en voz alta por el entrevistador de IA. Busca el tuyo y empieza con 30 minutos gratis.',
   },
   pricing: {
     title: 'Precios',
     description:
-      'Precios de Power Interview AI: una hora gratis y luego entrevistas ilimitadas por $25 al mes, $60 al trimestre o $180 al año. Prepago en cripto, sin renovación.',
+      'Precios de Power Interview AI: 30 minutos gratis y luego entrevistas ilimitadas por $25 al mes, $60 al trimestre o $180 al año. Prepago en cripto, sin renovación.',
   },
   faq: {
     title: 'Preguntas frecuentes',
@@ -93,7 +93,7 @@ export const meta: Meta = {
       'Sirve para cualquier puesto, no solo ingeniería de software: las preguntas y la puntuación salen de la descripción del puesto que pegas',
       'Toma de notas con IA para Zoom, Google Meet y Microsoft Teams, con resúmenes y tareas generados por IA',
       '{languages} idiomas de entrevista en la práctica y en la llamada en directo, {voices} de ellos dichos en voz alta por el entrevistador de práctica',
-      'Prueba gratis de 1 hora con nuestro modelo gratuito, sin límite de uso en la práctica y sin interrupciones',
+      'Prueba gratis de 30 minutos con nuestro modelo Lite y todas las funciones, sin límite de uso en la práctica y sin interrupciones',
       'Privacidad ante todo: las transcripciones nunca se conservan después de la sesión',
     ],
   },

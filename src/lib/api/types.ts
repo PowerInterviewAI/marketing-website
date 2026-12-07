@@ -38,7 +38,7 @@ export interface Me {
 export interface Credits {
   /** Legacy spendable balance; see CreditBalanceResponse in the backend. */
   credits: number;
-  /** The free hour left, in credits. */
+  /** The free time left, in credits. */
   free_credits: number;
   subscribed: boolean;
   /** Unix ms; null for an account that never subscribed. */
