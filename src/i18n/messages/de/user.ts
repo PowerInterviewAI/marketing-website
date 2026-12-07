@@ -61,7 +61,7 @@ export const user: User = {
     sendCode: 'Weiter',
     sending: 'Wird gesendet...',
     codeNotice:
-      'Falls sich mit {email} ein Konto erstellen lässt, haben wir einen Bestätigungscode gesendet. Füge ihn unten ein. Besteht schon ein Konto, steht das stattdessen in der E-Mail.',
+      'Falls sich mit {email} ein Konto erstellen lässt, haben wir einen Bestätigungscode gesendet. Füge ihn unten ein. Besteht schon ein Konto, steht das stattdessen in der E-Mail. Nach einer Minute noch nichts da? Sieh im Spam- oder Junk-Ordner nach.',
     codePlaceholder: 'Code aus der E-Mail einfügen',
     verify: 'Bestätigen',
     verifying: 'Wird geprüft...',
@@ -85,7 +85,7 @@ export const user: User = {
     send: 'Code senden',
     sending: 'Wird gesendet...',
     codeNotice:
-      'Falls {email} zu einem Konto gehört, haben wir einen Code gesendet. Füge ihn unten ein.',
+      'Falls {email} zu einem Konto gehört, haben wir einen Code gesendet. Füge ihn unten ein. Nach einer Minute noch nichts da? Sieh im Spam- oder Junk-Ordner nach.',
     verify: 'Weiter',
     verifying: 'Wird geprüft...',
     invalidCode: 'Der Code ist ungültig oder abgelaufen. Fordere einen neuen an.',
@@ -194,6 +194,8 @@ export const user: User = {
   checkout: {
     title: '{plan}-Pass',
     close: 'Schließen',
+    buyingFor: 'Kauf für {email}.',
+    notYou: 'Nicht du? Konto wechseln',
     summary: '{price} für {months}',
     months: { one: '{count} Monat', other: '{count} Monate' },
     currencyTitle: 'Kryptowährung wählen',

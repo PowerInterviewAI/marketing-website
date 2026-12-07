@@ -61,7 +61,7 @@ export const user: User = {
     sendCode: '继续',
     sending: '正在发送...',
     codeNotice:
-      '如果 {email} 可以注册，我们已向其发送验证码，请粘贴到下方。如果你已有账户，邮件中会告知。',
+      '如果 {email} 可以注册，我们已向其发送验证码，请粘贴到下方。如果你已有账户，邮件中会告知。一分钟后仍未收到？请检查垃圾邮件文件夹。',
     codePlaceholder: '粘贴邮件中的验证码',
     verify: '验证',
     verifying: '正在验证...',
@@ -84,7 +84,8 @@ export const user: User = {
     description: '输入邮箱，我们会发送重置验证码。',
     send: '发送验证码',
     sending: '正在发送...',
-    codeNotice: '如果 {email} 已注册，我们已向其发送验证码，请粘贴到下方。',
+    codeNotice:
+      '如果 {email} 已注册，我们已向其发送验证码，请粘贴到下方。一分钟后仍未收到？请检查垃圾邮件文件夹。',
     verify: '继续',
     verifying: '正在检查...',
     invalidCode: '验证码无效或已过期，请重新获取。',
@@ -191,6 +192,8 @@ export const user: User = {
   checkout: {
     title: '{plan}通行证',
     close: '关闭',
+    buyingFor: '为 {email} 购买。',
+    notYou: '不是你？切换账号',
     summary: '{months} {price}',
     months: { one: '{count} 个月', other: '{count} 个月' },
     currencyTitle: '选择加密货币',

@@ -65,7 +65,7 @@ export const user = {
     sendCode: 'Continue',
     sending: 'Sending...',
     codeNotice:
-      'If {email} can be used to sign up, we have emailed it a verification code. Paste it below. If you already have an account, the email tells you so instead.',
+      'If {email} can be used to sign up, we have emailed it a verification code. Paste it below. If you already have an account, the email tells you so instead. Nothing after a minute? Check your spam or junk folder.',
     codePlaceholder: 'Paste the code from the email',
     verify: 'Verify',
     verifying: 'Verifying...',
@@ -89,7 +89,7 @@ export const user = {
     send: 'Send reset code',
     sending: 'Sending...',
     codeNotice:
-      'If {email} belongs to an account, we have emailed it a reset code. Paste it below.',
+      'If {email} belongs to an account, we have emailed it a reset code. Paste it below. Nothing after a minute? Check your spam or junk folder.',
     verify: 'Continue',
     verifying: 'Checking...',
     invalidCode: 'That code is invalid or has expired. Request a new one.',
@@ -200,6 +200,8 @@ export const user = {
   checkout: {
     title: '{plan} pass',
     close: 'Close',
+    buyingFor: 'Buying for {email}.',
+    notYou: 'Not you? Switch account',
     summary: '{price} for {months}',
     months: { one: '{count} month', other: '{count} months' } as PluralForms,
     currencyTitle: 'Choose a cryptocurrency',

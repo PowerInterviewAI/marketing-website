@@ -61,7 +61,7 @@ export const user: User = {
     sendCode: '続ける',
     sending: '送信中...',
     codeNotice:
-      '{email} で登録できる場合は、確認コードをメールで送信しました。下に貼り付けてください。すでにアカウントがある場合は、その旨がメールに記載されています。',
+      '{email} で登録できる場合は、確認コードをメールで送信しました。下に貼り付けてください。すでにアカウントがある場合は、その旨がメールに記載されています。1 分たっても届かない場合は、迷惑メールフォルダーを確認してください。',
     codePlaceholder: 'メールのコードを貼り付け',
     verify: '確認',
     verifying: '確認中...',
@@ -85,7 +85,7 @@ export const user: User = {
     send: 'コードを送信',
     sending: '送信中...',
     codeNotice:
-      '{email} がアカウントに登録されている場合は、コードを送信しました。下に貼り付けてください。',
+      '{email} がアカウントに登録されている場合は、コードを送信しました。下に貼り付けてください。1 分たっても届かない場合は、迷惑メールフォルダーを確認してください。',
     verify: '続ける',
     verifying: '確認中...',
     invalidCode: 'コードが無効か期限切れです。新しいコードをリクエストしてください。',
@@ -196,6 +196,8 @@ export const user: User = {
   checkout: {
     title: '{plan}パス',
     close: '閉じる',
+    buyingFor: '{email} のアカウントで購入します。',
+    notYou: '別のアカウントに切り替える',
     summary: '{months}で {price}',
     months: { one: '{count} か月', other: '{count} か月' },
     currencyTitle: '暗号資産を選択',

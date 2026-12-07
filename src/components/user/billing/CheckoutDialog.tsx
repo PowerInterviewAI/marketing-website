@@ -12,16 +12,20 @@ import {
   Search,
   XCircle,
 } from 'lucide-react';
+import { useRouter } from 'next/navigation';
 import { QRCodeSVG } from 'qrcode.react';
 
 import { Button } from '@/components/ui/button';
 import { Dialog, DialogContent } from '@/components/ui/dialog';
 import { Input } from '@/components/ui/input';
+import { ROUTES } from '@/config/routes';
 import { useSessionExpired } from '@/hooks/user/useSessionExpired';
 import { useLocale } from '@/i18n/LocaleProvider';
 import { useUserMessages } from '@/i18n/UserMessagesProvider';
+import { localizePath } from '@/i18n/config';
 import { format, pluralize } from '@/i18n/format';
 import { ApiError, api } from '@/lib/api/client';
+import { markSignedOut } from '@/lib/api/session';
 import {
   type CreatedPayment,
   type Currency,
@@ -310,10 +314,72 @@ const CurrencyStep: React.FC<{ plan: PassPlan; onCreated: (p: CreatedPayment) =>
         </div>
       </fieldset>
       <FormAlert>{error}</FormAlert>
+      <BuyingFor plan={plan} />
       <SubmitButton pending={pending} pendingLabel={t.checkout.creating} disabled={!selected}>
         {t.checkout.continue}
       </SubmitButton>
     </form>
+  );
+};
+
+/**
+ * Names the account the order is for, right before it is created. The desktop app signs the
+ * browser in on arrival, so a link someone else generated could sign a reader into *their*
+ * account; paying then funds a stranger's pass. Naming the address at the moment of payment, with
+ * a way to switch, is what makes that visible. Switching returns to this checkout once signed in.
+ */
+const BuyingFor: React.FC<{ plan: PassPlan }> = ({ plan }) => {
+  const t = useUserMessages().checkout;
+  const locale = useLocale();
+  const router = useRouter();
+  const [email, setEmail] = useState<string | null>(null);
+  const [switching, setSwitching] = useState(false);
+
+  useEffect(() => {
+    let cancelled = false;
+    api
+      .me()
+      .then((me) => {
+        if (!cancelled) setEmail(me.email);
+      })
+      .catch(() => {
+        // The order request reports a dead session on its own; this line is only a label.
+      });
+    return () => {
+      cancelled = true;
+    };
+  }, []);
+
+  const switchAccount = async () => {
+    setSwitching(true);
+    try {
+      await api.logout();
+    } catch {
+      // Signed out locally either way; the next sign-in replaces the session.
+    }
+    markSignedOut();
+    const next = `${ROUTES.userBilling}?plan=${plan}`;
+    router.replace(`${localizePath(locale, ROUTES.signIn)}?${new URLSearchParams({ next })}`);
+  };
+
+  if (!email) return <p className="h-5" aria-hidden="true" />;
+  const [before, after = ''] = t.buyingFor.split('{email}');
+  return (
+    <p className="flex flex-wrap items-baseline gap-x-2 gap-y-1 text-sm text-muted-foreground">
+      <span>
+        {before}
+        <span className="break-all font-medium text-foreground">{email}</span>
+        {after}
+      </span>
+      <button
+        type="button"
+        onClick={switchAccount}
+        disabled={switching}
+        className="text-primary underline-offset-4 hover:underline disabled:opacity-60"
+      >
+        {t.notYou}
+      </button>
+    </p>
   );
 };
 

@@ -61,7 +61,7 @@ export const user: User = {
     sendCode: '계속',
     sending: '보내는 중...',
     codeNotice:
-      '{email}(으)로 가입할 수 있다면 인증 코드를 보냈습니다. 아래에 붙여 넣으세요. 이미 계정이 있다면 이메일에서 안내합니다.',
+      '{email}(으)로 가입할 수 있다면 인증 코드를 보냈습니다. 아래에 붙여 넣으세요. 이미 계정이 있다면 이메일에서 안내합니다. 1분이 지나도 오지 않으면 스팸함을 확인해 주세요.',
     codePlaceholder: '이메일의 코드를 붙여 넣기',
     verify: '인증',
     verifying: '확인 중...',
@@ -84,7 +84,8 @@ export const user: User = {
     description: '이메일을 입력하면 재설정 코드를 보내드립니다.',
     send: '코드 보내기',
     sending: '보내는 중...',
-    codeNotice: '{email}이(가) 계정에 등록되어 있다면 코드를 보냈습니다. 아래에 붙여 넣으세요.',
+    codeNotice:
+      '{email}이(가) 계정에 등록되어 있다면 코드를 보냈습니다. 아래에 붙여 넣으세요. 1분이 지나도 오지 않으면 스팸함을 확인해 주세요.',
     verify: '계속',
     verifying: '확인 중...',
     invalidCode: '코드가 올바르지 않거나 만료되었습니다. 새 코드를 요청하세요.',
@@ -195,6 +196,8 @@ export const user: User = {
   checkout: {
     title: '{plan} 패스',
     close: '닫기',
+    buyingFor: '{email} 계정으로 구매합니다.',
+    notYou: '본인이 아닌가요? 계정 전환',
     summary: '{months} {price}',
     months: { one: '{count}개월', other: '{count}개월' },
     currencyTitle: '암호화폐 선택',

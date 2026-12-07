@@ -61,7 +61,7 @@ export const user: User = {
     sendCode: 'Continuar',
     sending: 'Enviando...',
     codeNotice:
-      'Se {email} puder se cadastrar, enviamos um código de verificação para ele. Cole abaixo. Se você já tem conta, o e-mail vai avisar.',
+      'Se {email} puder se cadastrar, enviamos um código de verificação para ele. Cole abaixo. Se você já tem conta, o e-mail vai avisar. Nada depois de um minuto? Confira a pasta de spam ou lixo eletrônico.',
     codePlaceholder: 'Cole o código do e-mail',
     verify: 'Verificar',
     verifying: 'Verificando...',
@@ -84,7 +84,8 @@ export const user: User = {
     description: 'Informe seu e-mail e enviaremos um código.',
     send: 'Enviar código',
     sending: 'Enviando...',
-    codeNotice: 'Se {email} pertencer a uma conta, enviamos um código para ele. Cole abaixo.',
+    codeNotice:
+      'Se {email} pertencer a uma conta, enviamos um código para ele. Cole abaixo. Nada depois de um minuto? Confira a pasta de spam ou lixo eletrônico.',
     verify: 'Continuar',
     verifying: 'Verificando...',
     invalidCode: 'O código é inválido ou expirou. Peça um novo.',
@@ -196,6 +197,8 @@ export const user: User = {
   checkout: {
     title: 'Passe {plan}',
     close: 'Fechar',
+    buyingFor: 'Compra para {email}.',
+    notYou: 'Não é você? Trocar de conta',
     summary: '{price} por {months}',
     months: { one: '{count} mês', other: '{count} meses' },
     currencyTitle: 'Escolha uma criptomoeda',
