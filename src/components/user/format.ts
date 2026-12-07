@@ -4,7 +4,7 @@ import type { Credits, PaymentPlan } from '@/lib/api/types';
 
 type UserCopy = Messages['user'];
 
-/** Credits the free hour spends per minute: backend `CREDITS_PER_MINUTE`. */
+/** Credits the free trial spends per minute: backend `CREDITS_PER_MINUTE`. */
 export const CREDITS_PER_MINUTE = 10;
 
 const DAY_MS = 24 * 60 * 60 * 1000;
@@ -65,7 +65,7 @@ export function daysLeft(expiresAt: number, now: number): number {
 export type PlanState = 'active' | 'trial' | 'expired';
 
 /**
- * Active while the pass has time left, expired once one has ended, and the free hour
+ * Active while the pass has time left, expired once one has ended, and the free trial
  * otherwise. Read off the clock as well as `subscribed`, which is only as fresh as the request.
  */
 export function planState(credits: Credits, now: number): PlanState {
@@ -75,7 +75,7 @@ export function planState(credits: Credits, now: number): PlanState {
   return 'trial';
 }
 
-/** The free hour left, in the locale: "42 minutes", "1 hour 5 minutes", "less than a minute". */
+/** The free time left, in the locale: "42 minutes", "1 hour 5 minutes", "less than a minute". */
 export function freeTimeLabel(t: UserCopy, locale: string, freeCredits: number): string {
   const minutes = Math.floor(freeCredits / CREDITS_PER_MINUTE);
   if (minutes <= 0) return t.duration.lessThanMinute;

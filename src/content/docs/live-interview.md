@@ -229,9 +229,9 @@ The **Clear** button removes all transcripts, reply suggestions, and code sugges
 
 ## Plans & Payments
 
-Every account starts with one free hour on the free model. With a subscription the assistant is unlimited, on the SOTA model. Your plan and its end date, or the free time you have left, are shown live in the titlebar, and in the status bar while in stealth mode.
+Every account starts with 30 free minutes on the Lite model. With a subscription the assistant is unlimited, on the Max model. Your plan and its end date, or the free time you have left, are shown live in the titlebar, and in the status bar while in stealth mode.
 
-On the free hour, a session needs at least a minute of free time to start. The app warns you when about five minutes and one minute are left, and when it runs out the session stops and offers to save the transcript. A [mock interview](/docs/mock-interview) spends the free hour the same way.
+On the free trial, a session needs at least a minute of free time to start. The app warns you when about five minutes and one minute are left, and when it runs out the session stops and offers to save the transcript. A [mock interview](/docs/mock-interview) spends the free time the same way.
 
 To subscribe:
 

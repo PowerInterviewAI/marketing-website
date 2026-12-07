@@ -4,7 +4,7 @@ export const hero: Hero = {
   title: 'Entraînez-vous. Puis soyez épaulé le jour J.',
   subtitle:
     'Répétez à voix haute avec un recruteur IA qui note chaque réponse, puis gardez transcription et points clés en direct à côté de Zoom, Meet ou Teams. Pour tout métier, dans votre langue.',
-  free: '1 heure offerte',
+  free: '30 minutes offertes',
   noCard: 'Sans carte bancaire',
 
   trust: {
@@ -30,7 +30,7 @@ export const hero: Hero = {
     macArm: 'Mac Apple Silicon',
     macIntel: 'Mac Intel',
     free: 'Télécharger gratuitement',
-    stickyNote: '1 heure offerte',
+    stickyNote: '30 min offertes',
     mobileNote: 'Power Interview AI fonctionne sur votre PC Windows ou votre Mac.',
     shareLink: 'Envoyer le lien à mon PC',
     copyLink: 'Copier le lien pour mon PC',
@@ -86,7 +86,7 @@ export const hero: Hero = {
 
   install: {
     eyebrow: 'Installation',
-    title: 'Commencez votre heure offerte',
+    title: 'Commencez vos 30 minutes offertes',
     description:
       'Téléchargez l’application, ajoutez votre CV et passez votre premier entretien simulé dès ce soir.',
     more: 'Autres méthodes d’installation',

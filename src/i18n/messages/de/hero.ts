@@ -4,7 +4,7 @@ export const hero: Hero = {
   title: 'Erst üben. Dann mit Rückendeckung ins echte Gespräch.',
   subtitle:
     'Übe laut mit einem KI-Interviewer, der jede Antwort bewertet, und hab im echten Call Live-Transkription und Stichpunkte neben Zoom, Meet oder Teams. Für jeden Job, in deiner Sprache.',
-  free: '1 Stunde gratis',
+  free: '30 Minuten gratis',
   noCard: 'Keine Kreditkarte',
 
   trust: {
@@ -30,7 +30,7 @@ export const hero: Hero = {
     macArm: 'Mac mit Apple Silicon',
     macIntel: 'Intel-Mac',
     free: 'Gratis laden',
-    stickyNote: '1 Stunde gratis',
+    stickyNote: '30 Min. gratis',
     mobileNote: 'Power Interview AI läuft auf deinem Windows-PC oder Mac.',
     shareLink: 'Link an meinen PC senden',
     copyLink: 'Link für meinen PC kopieren',
@@ -85,7 +85,7 @@ export const hero: Hero = {
 
   install: {
     eyebrow: 'Installation',
-    title: 'Starte deine Gratisstunde',
+    title: 'Starte deine 30 Gratisminuten',
     description:
       'Lade die App herunter, füge deinen Lebenslauf hinzu und führe noch heute dein erstes Probeinterview.',
     more: 'Weitere Installationswege',

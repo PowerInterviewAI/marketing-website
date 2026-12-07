@@ -8,7 +8,7 @@ export const howItWorks: HowItWorks = {
   steps: [
     {
       title: 'Installieren und Testphase starten',
-      body: 'Lade die Desktop-App für Windows oder macOS herunter und melde dich an. Neue Konten erhalten eine volle Stunde mit dem kostenlosen Modell.',
+      body: 'Lade die Desktop-App für Windows oder macOS herunter und melde dich an. Neue Konten erhalten 30 Minuten mit dem Lite-Modell, mit allen Funktionen.',
     },
     {
       title: 'Lebenslauf und Stellenbeschreibung hinzufügen',

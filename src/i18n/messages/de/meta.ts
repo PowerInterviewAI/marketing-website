@@ -4,12 +4,12 @@ export const meta: Meta = {
   site: {
     title: 'Power Interview AI - Interviewcoach & KI-Protokollant | Zoom, Google Meet, Teams',
     description:
-      'Datenschutzfreundlicher KI-Interviewcoach für Zoom, Google Meet und Teams: Probeinterviews, Echtzeit-Transkription und Antwortvorschläge. 1 Stunde gratis.',
+      'Datenschutzfreundlicher KI-Interviewcoach für Zoom, Google Meet und Teams: Probeinterviews, Echtzeit-Transkription und Antwortvorschläge. 30 Minuten gratis.',
     ogTitle: 'Power Interview AI - Interviewcoach & Protokollant',
     ogAlt: 'Power Interview AI - KI-Interviewcoach und Protokollant für Meetings',
     twitterTitle: 'Power Interview AI - Interviewcoach & KI-Protokollant',
     twitterDescription:
-      'Neue Nutzer:innen bekommen eine volle Stunde gratis mit unserem Gratis-Modell - praktisch ohne Ratenlimit, ohne Unterbrechungen. Datenschutzfreundlicher KI-Interviewcoach für Zoom, Google Meet, Teams. Echtzeit-Transkription, KI-Vorschläge, Probeinterviews und intelligente Exporte.',
+      'Neue Nutzer:innen bekommen 30 Minuten gratis mit unserem Lite-Modell - alle Funktionen, praktisch ohne Ratenlimit, ohne Unterbrechungen. Datenschutzfreundlicher KI-Interviewcoach für Zoom, Google Meet, Teams. Echtzeit-Transkription, KI-Vorschläge, Probeinterviews und intelligente Exporte.',
     keywords: [
       'KI-Interviewassistent',
       'Interviewcoach',
@@ -17,8 +17,8 @@ export const meta: Meta = {
       'KI-Protokollant',
       'Probeinterview',
       'kostenlos testen',
-      '1 Stunde gratis',
-      'Gratis-Modell',
+      '30 Minuten gratis',
+      'Lite-Modell',
       'Vorstellungsgespräch üben',
       'technisches Interview',
       'Programmierinterview',
@@ -45,7 +45,7 @@ export const meta: Meta = {
   home: {
     title: 'Power Interview AI - KI-Interviewcoach & Protokollant',
     description:
-      'Zwei Funktionen, jeder Job: ein gesprochenes KI-Probeinterview, das jede Antwort bewertet, dann Live-Hilfe im echten Zoom-, Meet- oder Teams-Call. 1 h gratis.',
+      'Zwei Funktionen, jeder Job: ein gesprochenes KI-Probeinterview, das jede Antwort bewertet, dann Live-Hilfe im Zoom-, Meet- oder Teams-Call. 30 Min. gratis.',
   },
   howItWorks: {
     title: "So funktioniert's",
@@ -61,12 +61,12 @@ export const meta: Meta = {
     title: 'Interviewsprachen',
     /** `{count}` and `{voices}` are derived from src/config/languages.ts. */
     description:
-      'Übe Vorstellungsgespräche in {count} Sprachen, {voices} davon spricht der KI-Interviewer laut. Prüfe deine Sprache und starte mit einer Gratisstunde.',
+      'Übe Vorstellungsgespräche in {count} Sprachen, {voices} davon spricht der KI-Interviewer laut. Prüfe deine Sprache und starte mit 30 Gratisminuten.',
   },
   pricing: {
     title: 'Preise',
     description:
-      'Preise: eine Gratisstunde, dann unbegrenzte Interviews für $25 im Monat, $60 im Quartal oder $180 im Jahr. Prepaid in Krypto, ohne automatische Verlängerung.',
+      'Preise: 30 Gratisminuten, dann unbegrenzte Interviews für $25 im Monat, $60 im Quartal oder $180 im Jahr. Prepaid in Krypto, ohne automatische Verlängerung.',
   },
   faq: {
     title: 'FAQ',
@@ -92,7 +92,7 @@ export const meta: Meta = {
       'Für jede Rolle, nicht nur Softwareentwicklung - Fragen und Bewertung stammen aus der Stellenbeschreibung, die du einfügst',
       'KI-Protokollant für Zoom, Google Meet und Microsoft Teams, mit KI-Zusammenfassungen und Aufgaben',
       '{languages} Interviewsprachen im Probeinterview und im Live-Gespräch, {voices} davon vom Probeinterviewer laut gesprochen',
-      '1 Stunde gratis mit unserem Gratis-Modell - praktisch ohne Ratenlimit, ohne Unterbrechungen',
+      '30 Minuten gratis mit unserem Lite-Modell und allen Funktionen - praktisch ohne Ratenlimit, ohne Unterbrechungen',
       'Datenschutz zuerst: Transkripte werden nach der Sitzung nie aufbewahrt',
     ],
   },

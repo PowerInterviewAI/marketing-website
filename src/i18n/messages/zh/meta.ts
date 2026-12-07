@@ -4,12 +4,12 @@ export const meta: Meta = {
   site: {
     title: 'Power Interview AI - 面试教练与 AI 会议纪要 | Zoom、Google Meet、Teams',
     description:
-      '隐私优先的 AI 面试教练，支持 Zoom、Google Meet 和 Teams：模拟面试、实时转录和回答建议。免费 1 小时。',
+      '隐私优先的 AI 面试教练，支持 Zoom、Google Meet 和 Teams：模拟面试、实时转录和回答建议。免费 30 分钟。',
     ogTitle: 'Power Interview AI - 面试教练与会议纪要',
     ogAlt: 'Power Interview AI - AI 面试教练与会议纪要工具',
     twitterTitle: 'Power Interview AI - 面试教练与 AI 纪要',
     twitterDescription:
-      '新用户可用我们的免费模型免费试用整整 1 小时 - 实际上没有使用限制，也不会中断。隐私优先的 AI 面试教练，支持 Zoom、Google Meet、Teams。实时转录、AI 建议、模拟面试和智能导出。',
+      '新用户可用我们的 Lite 模型免费试用 30 分钟 - 功能齐全，实际上没有使用限制，也不会中断。隐私优先的 AI 面试教练，支持 Zoom、Google Meet、Teams。实时转录、AI 建议、模拟面试和智能导出。',
     keywords: [
       'AI 面试助手',
       '面试教练',
@@ -17,8 +17,8 @@ export const meta: Meta = {
       'AI 会议纪要',
       '模拟面试',
       '免费试用',
-      '免费 1 小时',
-      '免费模型',
+      '免费 30 分钟',
+      'Lite 模型',
       '面试准备',
       '技术面试',
       '编程面试',
@@ -45,7 +45,7 @@ export const meta: Meta = {
   home: {
     title: 'Power Interview AI - AI 面试教练与会议纪要',
     description:
-      '两大功能，适用任何工作：为每个回答打分的语音 AI 模拟面试，以及真实 Zoom、Meet、Teams 通话中的实时建议。免费 1 小时。',
+      '两大功能，适用任何工作：为每个回答打分的语音 AI 模拟面试，以及真实 Zoom、Meet、Teams 通话中的实时建议。免费 30 分钟。',
   },
   howItWorks: {
     title: '使用方法',
@@ -60,12 +60,12 @@ export const meta: Meta = {
     title: '面试支持语言',
     /** `{count}` and `{voices}` are derived from src/config/languages.ts. */
     description:
-      '支持 {count} 种语言的面试练习，其中 {voices} 种由 AI 面试官语音提问。查找你的语言，并从 1 小时免费体验开始。',
+      '支持 {count} 种语言的面试练习，其中 {voices} 种由 AI 面试官语音提问。查找你的语言，并从 30 分钟免费体验开始。',
   },
   pricing: {
     title: '价格',
     description:
-      'Power Interview AI 价格：免费 1 小时，之后每月 $25、每季度 $60 或每年 $180 即可不限次面试。加密货币预付，从不自动续费。',
+      'Power Interview AI 价格：免费 30 分钟，之后每月 $25、每季度 $60 或每年 $180 即可不限次面试。加密货币预付，从不自动续费。',
   },
   faq: {
     title: '常见问题',
@@ -91,7 +91,7 @@ export const meta: Meta = {
       '适用于任何岗位，不只是软件工程 - 问题和评分都来自你粘贴的职位描述',
       '适用于 Zoom、Google Meet 和 Microsoft Teams 的 AI 会议纪要，含 AI 摘要和待办事项',
       '模拟面试和实时通话支持 {languages} 种面试语言，其中 {voices} 种由模拟面试官大声说出',
-      '使用免费模型免费试用 1 小时 - 实际上没有使用限制，也不会中断',
+      '使用 Lite 模型免费试用全部功能 30 分钟 - 实际上没有使用限制，也不会中断',
       '隐私优先：会话结束后从不保留转录内容',
     ],
   },

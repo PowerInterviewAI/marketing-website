@@ -38,7 +38,7 @@ export const mockInterview: MockInterview = {
     },
     pricing: {
       title: 'Ilimitada con una suscripción',
-      body: 'Una suscripción cubre las entrevistas de práctica y en directo, sin límite en ninguna. Con la hora gratis, una práctica la consume por minutos y, si se acaba, la entrevista termina ahí y aun así recibes tu informe.',
+      body: 'Una suscripción cubre las entrevistas de práctica y en directo, sin límite en ninguna. Con la prueba gratis, una práctica consume el tiempo por minutos y, si se acaba, la entrevista termina ahí y aun así recibes tu informe.',
     },
     report: {
       title: 'El informe es tuyo',

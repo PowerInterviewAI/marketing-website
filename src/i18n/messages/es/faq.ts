@@ -36,7 +36,7 @@ export const faq: Faq = {
       question: '¿Qué modelo de IA genera las sugerencias?',
       category: 'product',
       answer:
-        'El modelo lo ponemos nosotros: no hay nada que conectar ni configurar. Las cuentas nuevas usan nuestro modelo gratuito durante su hora gratis, y una suscripción te pasa a nuestro modelo SOTA sin límite de uso en la práctica.',
+        'El modelo lo ponemos nosotros: no hay nada que conectar ni configurar. Las cuentas nuevas usan nuestro modelo Lite durante sus 30 minutos gratis, y una suscripción te pasa a nuestro modelo Max sin límite de uso en la práctica.',
     },
     {
       question: '¿Qué plataformas son compatibles?',
@@ -78,13 +78,13 @@ export const faq: Faq = {
       question: '¿Cuánto cuesta una entrevista de práctica?',
       category: 'billing',
       answer:
-        'Nada aparte de tu plan. Con una suscripción, las entrevistas de práctica son ilimitadas. Con la hora gratis, una práctica la consume por minutos, igual que el asistente en directo: una sesión de 5 preguntas suele durar unos 13 minutos y una de 8, unos 20, así que la hora da para un par de sesiones completas. Si tu tiempo gratis se acaba en plena entrevista, termina ahí y aun así recibes tu informe.',
+        'Nada aparte de tu plan. Con una suscripción, las entrevistas de práctica son ilimitadas. Con la prueba gratis, una práctica consume el tiempo por minutos, igual que el asistente en directo: una sesión de 5 preguntas suele durar unos 13 minutos y una de 8, unos 20, así que los 30 minutos gratis dan para una sesión completa de 8 preguntas. Si tu tiempo gratis se acaba en plena entrevista, termina ahí y aun así recibes tu informe.',
     },
     {
       question: '¿Cómo funciona la suscripción?',
       category: 'billing',
       answer:
-        'Todas las cuentas empiezan con una hora gratis con el modelo gratuito. Después, una suscripción te da entrevistas en directo y de práctica ilimitadas con el modelo SOTA: $25 por un mes, $60 por un trimestre ($20 al mes) o $180 por un año ($15 al mes). Es un pase de prepago, no un cargo recurrente: nada se renueva solo, y si compras otro pase mientras uno está activo, su tiempo se añade después de la fecha de fin actual.',
+        'Todas las cuentas empiezan con 30 minutos gratis con el modelo Lite. Después, una suscripción te da entrevistas en directo y de práctica ilimitadas con el modelo Max: $25 por un mes, $60 por un trimestre ($20 al mes) o $180 por un año ($15 al mes). Es un pase de prepago, no un cargo recurrente: nada se renueva solo, y si compras otro pase mientras uno está activo, su tiempo se añade después de la fecha de fin actual.',
     },
     {
       question: '¿Qué métodos de pago aceptáis?',
@@ -96,7 +96,7 @@ export const faq: Faq = {
       question: '¿Hay una prueba gratis?',
       category: 'billing',
       answer:
-        '¡Sí! Los usuarios nuevos tienen una hora gratis completa con nuestro modelo gratuito, sin límite de uso en la práctica y sin interrupciones. Incluye todas las funciones: sugerencias en directo, sugerencias a petición y entrevistas de práctica. Una suscripción te pasa al modelo SOTA con tiempo de entrevista ilimitado.',
+        '¡Sí! Los usuarios nuevos tienen 30 minutos gratis con nuestro modelo Lite, sin límite de uso en la práctica y sin interrupciones. Incluyen todas las funciones: sugerencias en directo, sugerencias a petición y entrevistas de práctica. Una suscripción te pasa al modelo Max con tiempo de entrevista ilimitado.',
     },
     {
       question: '¿Puedo usar mi cuenta en más de un ordenador?',

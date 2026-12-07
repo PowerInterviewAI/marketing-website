@@ -4,12 +4,12 @@ export const meta: Meta = {
   site: {
     title: 'Power Interview AI - Coach d’entretien et prise de notes IA | Zoom, Google Meet, Teams',
     description:
-      'Coach d’entretien IA respectueux de la vie privée pour Zoom, Meet et Teams : entretiens d’entraînement, transcription en direct et suggestions. 1 heure offerte.',
+      'Coach d’entretien IA respectueux de la vie privée pour Zoom, Meet et Teams : entretiens d’entraînement, transcription en direct et suggestions. 30 min offertes.',
     ogTitle: 'Power Interview AI - Coach d’entretien et prise de notes',
     ogAlt: 'Power Interview AI - coach d’entretien IA et prise de notes de réunion',
     twitterTitle: 'Power Interview AI - Coach d’entretien et notes IA',
     twitterDescription:
-      'Les nouveaux utilisateurs profitent d’une heure d’essai gratuite avec notre modèle gratuit, sans limite d’usage en pratique et sans interruption. Coach d’entretien IA respectueux de la vie privée pour Zoom, Google Meet et Teams. Transcription en temps réel, suggestions IA, entretiens d’entraînement et exports intelligents.',
+      'Les nouveaux utilisateurs profitent de 30 minutes d’essai gratuit avec notre modèle Lite, toutes fonctionnalités incluses, sans limite d’usage en pratique et sans interruption. Coach d’entretien IA respectueux de la vie privée pour Zoom, Google Meet et Teams. Transcription en temps réel, suggestions IA, entretiens d’entraînement et exports intelligents.',
     keywords: [
       'assistant d’entretien IA',
       'coach d’entretien',
@@ -17,8 +17,8 @@ export const meta: Meta = {
       'prise de notes IA',
       'entretien d’entraînement',
       'essai gratuit',
-      '1 heure offerte',
-      'modèle gratuit',
+      '30 minutes offertes',
+      'modèle Lite',
       'préparer un entretien d’embauche',
       'entretien technique',
       'entretien de code',
@@ -45,7 +45,7 @@ export const meta: Meta = {
   home: {
     title: 'Power Interview AI - Coach d’entretien IA et prise de notes',
     description:
-      'Deux fonctions, tous métiers : un entretien d’entraînement oral qui note chaque réponse, puis une aide en direct sur l’appel Zoom, Meet ou Teams. 1 h offerte.',
+      'Deux fonctions, tous métiers : un entretien d’entraînement oral qui note chaque réponse, puis l’aide en direct sur l’appel Zoom, Meet ou Teams. 30 min offertes.',
   },
   howItWorks: {
     title: 'Fonctionnement',
@@ -61,12 +61,12 @@ export const meta: Meta = {
     title: 'Langues d’entretien',
     /** `{count}` and `{voices}` are derived from src/config/languages.ts. */
     description:
-      'Entraînez-vous aux entretiens en {count} langues, dont {voices} parlées par le recruteur IA. Vérifiez la vôtre et commencez avec une heure offerte.',
+      'Entraînez-vous aux entretiens en {count} langues, dont {voices} parlées par le recruteur IA. Vérifiez la vôtre et commencez avec 30 minutes offertes.',
   },
   pricing: {
     title: 'Tarifs',
     description:
-      'Tarifs : une heure offerte, puis entretiens illimités pour 25 $ par mois, 60 $ par trimestre ou 180 $ par an. Prépayé en crypto, jamais renouvelé.',
+      'Tarifs : 30 minutes offertes, puis entretiens illimités pour 25 $ par mois, 60 $ par trimestre ou 180 $ par an. Prépayé en crypto, jamais renouvelé.',
   },
   faq: {
     title: 'FAQ',
@@ -92,7 +92,7 @@ export const meta: Meta = {
       'Convient à tous les métiers, pas seulement au développement logiciel : questions et notation viennent de l’offre d’emploi que vous collez',
       'Prise de notes IA pour Zoom, Google Meet et Microsoft Teams, avec résumés et actions générés par IA',
       '{languages} langues d’entretien pour l’entraînement comme pour l’appel en direct, dont {voices} parlées à voix haute par le recruteur d’entraînement',
-      'Essai gratuit d’une heure avec notre modèle gratuit, sans limite d’usage en pratique et sans interruption',
+      'Essai gratuit de 30 minutes avec notre modèle Lite et toutes les fonctionnalités, sans limite d’usage en pratique et sans interruption',
       'La confidentialité d’abord : les transcriptions ne sont jamais conservées après la séance',
     ],
   },
