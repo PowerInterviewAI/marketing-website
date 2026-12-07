@@ -12,7 +12,7 @@ export const pricing: Pricing = {
     title: 'So funktioniert die Abrechnung',
     free: 'Die 30 Gratisminuten',
     freeText:
-      'Live- und Probeinterviews verbrauchen sie minutenweise. Wenn sie aufgebraucht ist, endet die Sitzung, und ein Probeinterview liefert trotzdem seinen Bericht.',
+      'Live- und Probeinterviews verbrauchen sie minutenweise. Wenn sie aufgebraucht sind, endet die Sitzung, und ein Probeinterview liefert trotzdem seinen Bericht.',
     paid: 'Ein Abonnement',
     paidText:
       'Zahl einmal in Krypto für einen Monat, ein Quartal oder ein Jahr. Nichts verlängert sich automatisch: Kauf einen weiteren Pass, wann du willst, und seine Laufzeit wird an dein aktuelles Enddatum angehängt.',

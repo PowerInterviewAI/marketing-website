@@ -12,7 +12,7 @@ export const pricing: Pricing = {
     title: 'Cómo funciona la facturación',
     free: 'Los 30 minutos gratis',
     freeText:
-      'Las sesiones en directo y de práctica la consumen por minutos. Cuando se acaba, la sesión se detiene, y una entrevista de práctica aun así te da su informe.',
+      'Las sesiones en directo y de práctica los consumen por minutos. Cuando se acaban, la sesión se detiene, y una entrevista de práctica aun así te da su informe.',
     paid: 'Una suscripción',
     paidText:
       'Paga una sola vez en cripto por un mes, un trimestre o un año. Nada se renueva automáticamente: compra otro pase cuando quieras y su tiempo se añade después de tu fecha de fin actual.',

@@ -12,7 +12,7 @@ export const pricing = {
     title: 'How billing works',
     free: 'The free 30 minutes',
     freeText:
-      'Live and mock sessions spend it by the minute. When it runs out the session stops, and a mock interview still gives you its report.',
+      'Live and mock sessions spend them by the minute. When they run out the session stops, and a mock interview still gives you its report.',
     paid: 'A subscription',
     paidText:
       'Pay once in crypto for a month, a quarter or a year. Nothing renews automatically: buy another pass whenever you like, and its time is added after your current end date.',

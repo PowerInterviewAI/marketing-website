@@ -12,7 +12,7 @@ export const pricing: Pricing = {
     title: 'Comment fonctionne la facturation',
     free: 'Les 30 minutes offertes',
     freeText:
-      'Les séances en direct et d’entraînement la consomment à la minute. Quand elle est épuisée, la séance s’arrête, et un entretien d’entraînement vous donne tout de même son rapport.',
+      'Les séances en direct et d’entraînement les consomment à la minute. Quand elles sont épuisées, la séance s’arrête, et un entretien d’entraînement vous donne tout de même son rapport.',
     paid: 'Un abonnement',
     paidText:
       'Payez une fois en crypto pour un mois, un trimestre ou un an. Rien ne se renouvelle automatiquement : achetez un autre pass quand vous voulez, et sa durée s’ajoute après votre date de fin actuelle.',

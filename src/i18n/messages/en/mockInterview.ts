@@ -15,7 +15,7 @@ export const mockInterview = {
     },
     {
       title: 'You answer out loud',
-      body: 'Your microphone is transcribed as you speak, and you move on when you are ready. Suggestions from the live assistant stay off unless you turn them on: the point of the hour is that you do the thinking.',
+      body: 'Your microphone is transcribed as you speak, and you move on when you are ready. Suggestions from the live assistant stay off unless you turn them on: the point of practising is that you do the thinking.',
     },
     {
       title: 'You get a scorecard',

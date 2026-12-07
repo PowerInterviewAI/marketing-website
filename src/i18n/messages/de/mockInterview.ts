@@ -16,7 +16,7 @@ export const mockInterview: MockInterview = {
     },
     {
       title: 'Du antwortest laut',
-      body: 'Dein Mikrofon wird beim Sprechen transkribiert, und du gehst weiter, wenn du bereit bist. Vorschläge des Live-Assistenten bleiben aus, außer du schaltest sie ein: Der Sinn der Stunde ist, dass du selbst denkst.',
+      body: 'Dein Mikrofon wird beim Sprechen transkribiert, und du gehst weiter, wenn du bereit bist. Vorschläge des Live-Assistenten bleiben aus, außer du schaltest sie ein: Der Sinn der Übung ist, dass du selbst denkst.',
     },
     {
       title: 'Du bekommst eine Auswertung',
