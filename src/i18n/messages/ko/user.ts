@@ -32,6 +32,7 @@ export const user: User = {
     hidePassword: '비밀번호 숨기기',
   },
   errors: {
+    tooManyAttempts: '시도 횟수가 너무 많습니다. 1분 후에 다시 시도해 주세요.',
     generic: '문제가 발생했습니다. 다시 시도해 주세요.',
     network: '서버에 연결할 수 없습니다. 연결을 확인하고 다시 시도해 주세요.',
     passwordsDoNotMatch: '비밀번호가 일치하지 않습니다.',

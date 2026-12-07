@@ -32,6 +32,7 @@ export const user: User = {
     hidePassword: 'パスワードを隠す',
   },
   errors: {
+    tooManyAttempts: '試行回数が多すぎます。1 分待ってからもう一度お試しください。',
     generic: '問題が発生しました。もう一度お試しください。',
     network: 'サーバーに接続できません。接続を確認してもう一度お試しください。',
     passwordsDoNotMatch: 'パスワードが一致しません。',

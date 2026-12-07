@@ -36,6 +36,7 @@ export const user = {
     hidePassword: 'Hide password',
   },
   errors: {
+    tooManyAttempts: 'Too many attempts. Wait a minute and try again.',
     generic: 'Something went wrong. Please try again.',
     network: "We couldn't reach the server. Check your connection and try again.",
     passwordsDoNotMatch: 'The passwords do not match.',

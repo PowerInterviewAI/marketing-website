@@ -32,6 +32,7 @@ export const user: User = {
     hidePassword: 'Masquer le mot de passe',
   },
   errors: {
+    tooManyAttempts: 'Trop de tentatives. Patientez une minute, puis réessayez.',
     generic: 'Une erreur est survenue. Veuillez réessayer.',
     network: 'Impossible de joindre le serveur. Vérifiez votre connexion et réessayez.',
     passwordsDoNotMatch: 'Les mots de passe ne correspondent pas.',

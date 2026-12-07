@@ -11,6 +11,8 @@ export function errorMessage(t: Messages['user'], err: unknown): string {
   if (err instanceof ApiError) {
     if (err.isNetwork) return t.errors.network;
     if (err.status >= 500) return t.errors.generic;
+    // The API's 429 message is English; this is the one status every form can hit, so it is ours.
+    if (err.status === 429) return t.errors.tooManyAttempts;
     if (err.message && err.message !== 'Network error') return err.message;
   }
   return t.errors.generic;
