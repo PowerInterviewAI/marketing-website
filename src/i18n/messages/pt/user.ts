@@ -33,6 +33,7 @@ export const user: User = {
     hidePassword: 'Ocultar senha',
   },
   errors: {
+    passwordTooLong: 'Essa senha é longa demais. Use menos caracteres.',
     tooManyAttempts: 'Muitas tentativas. Aguarde um minuto e tente de novo.',
     generic: 'Algo deu errado. Tente novamente.',
     network: 'Não foi possível acessar o servidor. Verifique sua conexão e tente novamente.',

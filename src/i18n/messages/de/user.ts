@@ -33,6 +33,7 @@ export const user: User = {
     hidePassword: 'Passwort verbergen',
   },
   errors: {
+    passwordTooLong: 'Dieses Passwort ist zu lang. Verwende weniger Zeichen.',
     tooManyAttempts: 'Zu viele Versuche. Warte eine Minute und versuche es erneut.',
     generic: 'Etwas ist schiefgelaufen. Bitte versuche es erneut.',
     network: 'Der Server ist nicht erreichbar. Prüfe deine Verbindung und versuche es erneut.',

@@ -12,7 +12,7 @@ import { useUserMessages } from '@/i18n/UserMessagesProvider';
 import { localizePath } from '@/i18n/config';
 import { format } from '@/i18n/format';
 import { ApiError, api } from '@/lib/api/client';
-import { MIN_PASSWORD_LENGTH } from '@/lib/api/types';
+import { MIN_PASSWORD_LENGTH, passwordTooLong } from '@/lib/api/types';
 
 import { UserFacingError, errorMessage } from '../errors';
 import { Field, FormAlert, PasswordField, SubmitButton } from '../form';
@@ -145,6 +145,10 @@ const PasswordStep: React.FC<{ email: string; code: string; onDone: () => void }
 
   const submit = async (event: React.FormEvent) => {
     event.preventDefault();
+    if (passwordTooLong(password)) {
+      setError(t.errors.passwordTooLong);
+      return;
+    }
     if (password !== confirm) {
       setMismatch(true);
       return;

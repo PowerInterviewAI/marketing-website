@@ -9,7 +9,7 @@ import { useSessionExpired } from '@/hooks/user/useSessionExpired';
 import { useSignOut } from '@/hooks/user/useSignOut';
 import { useUserMessages } from '@/i18n/UserMessagesProvider';
 import { ApiError, api } from '@/lib/api/client';
-import { MIN_PASSWORD_LENGTH } from '@/lib/api/types';
+import { MIN_PASSWORD_LENGTH, passwordTooLong } from '@/lib/api/types';
 
 import { errorMessage } from './errors';
 import { FormAlert, PasswordField, SubmitButton } from './form';
@@ -42,6 +42,10 @@ const ChangePassword: React.FC = () => {
   const submit = async (event: React.FormEvent) => {
     event.preventDefault();
     setSaved(false);
+    if (passwordTooLong(next)) {
+      setError(t.errors.passwordTooLong);
+      return;
+    }
     if (next !== confirm) {
       setMismatch(true);
       return;
