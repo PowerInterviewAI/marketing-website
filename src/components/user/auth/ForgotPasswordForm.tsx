@@ -12,6 +12,7 @@ import { useUserMessages } from '@/i18n/UserMessagesProvider';
 import { localizePath } from '@/i18n/config';
 import { format } from '@/i18n/format';
 import { ApiError, api } from '@/lib/api/client';
+import { MIN_PASSWORD_LENGTH } from '@/lib/api/types';
 
 import { UserFacingError, errorMessage } from '../errors';
 import { Field, FormAlert, PasswordField, SubmitButton } from '../form';
@@ -178,7 +179,9 @@ const PasswordStep: React.FC<{ email: string; code: string; onDone: () => void }
         autoComplete="new-password"
         autoFocus
         required
+        minLength={MIN_PASSWORD_LENGTH}
         maxLength={128}
+        hint={t.fields.passwordHint}
         value={password}
         onChange={(e) => {
           setPassword(e.target.value);

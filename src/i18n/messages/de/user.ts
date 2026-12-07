@@ -21,6 +21,7 @@ export const user: User = {
     signOut: 'Abmelden',
   },
   fields: {
+    passwordHint: 'Mindestens 8 Zeichen.',
     email: 'E-Mail',
     password: 'Passwort',
     newPassword: 'Neues Passwort',

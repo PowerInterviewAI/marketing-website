@@ -8,6 +8,7 @@ import { LocalizedLink } from '@/i18n/LocalizedLink';
 import { useUserMessages } from '@/i18n/UserMessagesProvider';
 import { format } from '@/i18n/format';
 import { ApiError, api } from '@/lib/api/client';
+import { MIN_PASSWORD_LENGTH } from '@/lib/api/types';
 
 import { UserFacingError, errorMessage } from '../errors';
 import { Field, FormAlert, PasswordField, SubmitButton } from '../form';
@@ -171,7 +172,7 @@ const DetailsStep: React.FC<{ email: string; code: string; onDone: () => void }>
         autoComplete="name"
         autoFocus
         required
-        maxLength={50}
+        maxLength={64}
         value={name}
         onChange={(e) => setName(e.target.value)}
       />
@@ -180,7 +181,9 @@ const DetailsStep: React.FC<{ email: string; code: string; onDone: () => void }>
         name="new-password"
         autoComplete="new-password"
         required
+        minLength={MIN_PASSWORD_LENGTH}
         maxLength={128}
+        hint={t.fields.passwordHint}
         value={password}
         onChange={(e) => {
           setPassword(e.target.value);

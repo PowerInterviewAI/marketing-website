@@ -21,6 +21,7 @@ export const user: User = {
     signOut: '退出登录',
   },
   fields: {
+    passwordHint: '至少 8 个字符。',
     email: '邮箱',
     password: '密码',
     newPassword: '新密码',

@@ -9,6 +9,7 @@ import { useSessionExpired } from '@/hooks/user/useSessionExpired';
 import { useSignOut } from '@/hooks/user/useSignOut';
 import { useUserMessages } from '@/i18n/UserMessagesProvider';
 import { ApiError, api } from '@/lib/api/client';
+import { MIN_PASSWORD_LENGTH } from '@/lib/api/types';
 
 import { errorMessage } from './errors';
 import { FormAlert, PasswordField, SubmitButton } from './form';
@@ -90,7 +91,9 @@ const ChangePassword: React.FC = () => {
           name="new-password"
           autoComplete="new-password"
           required
+          minLength={MIN_PASSWORD_LENGTH}
           maxLength={128}
+          hint={t.fields.passwordHint}
           value={next}
           onChange={(e) => {
             setNext(e.target.value);

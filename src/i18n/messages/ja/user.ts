@@ -21,6 +21,7 @@ export const user: User = {
     signOut: 'ログアウト',
   },
   fields: {
+    passwordHint: '8 文字以上。',
     email: 'メールアドレス',
     password: 'パスワード',
     newPassword: '新しいパスワード',

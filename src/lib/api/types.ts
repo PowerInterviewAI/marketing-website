@@ -100,3 +100,6 @@ export const TERMINAL_STATUSES: readonly string[] = ['finished', 'failed', 'expi
 
 /** Statuses where the money has arrived and only confirmation is left. */
 export const FUNDS_RECEIVED_STATUSES: readonly string[] = ['confirming', 'confirmed', 'sending'];
+
+/** Mirrors the backend's MIN_PASSWORD_LENGTH for a password being set (sign-up, reset, change). */
+export const MIN_PASSWORD_LENGTH = 8;
