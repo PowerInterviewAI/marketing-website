@@ -37,6 +37,26 @@ const nextConfig: NextConfig = {
     const assets = LEGACY_ASSET_REDIRECTS.map((redirect) => ({ ...redirect, permanent: true }));
     return [...pages, ...assets];
   },
+  // The account area takes payments and changes passwords, and nothing embeds this site, so no
+  // page may be framed: a page in someone else's invisible iframe is how a click gets stolen
+  // (clickjacking). `frame-ancestors` is the modern control, `X-Frame-Options` the one older
+  // browsers read. This is deliberately not a full CSP: one strict enough to matter would have
+  // to account for the analytics script and the inline anti-FOUC theme script, and a wrong one
+  // breaks the page rather than failing safe.
+  async headers() {
+    return [
+      {
+        source: '/:path*',
+        headers: [
+          { key: 'Content-Security-Policy', value: "frame-ancestors 'none'" },
+          { key: 'X-Frame-Options', value: 'DENY' },
+          { key: 'X-Content-Type-Options', value: 'nosniff' },
+          { key: 'Referrer-Policy', value: 'strict-origin-when-cross-origin' },
+          { key: 'Permissions-Policy', value: 'camera=(), microphone=(), geolocation=()' },
+        ],
+      },
+    ];
+  },
 };
 
 export default nextConfig;
