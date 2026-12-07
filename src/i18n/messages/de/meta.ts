@@ -45,7 +45,7 @@ export const meta: Meta = {
   home: {
     title: 'Power Interview AI - KI-Interviewcoach & Protokollant',
     description:
-      'Zwei Funktionen, jeder Job: ein gesprochenes KI-Probeinterview, das jede Antwort bewertet, dann Live-Hilfe im echten Zoom-, Meet- oder Teams-Call. 30 Min. gratis.',
+      'Zwei Funktionen, jeder Job: ein gesprochenes KI-Probeinterview, das jede Antwort bewertet, dann Live-Hilfe im Zoom-, Meet- oder Teams-Call. 30 Min. gratis.',
   },
   howItWorks: {
     title: "So funktioniert's",

@@ -67,7 +67,7 @@ export const meta: Meta = {
   pricing: {
     title: 'Precios',
     description:
-      'Precios de Power Interview AI: 30 minutos gratis y luego entrevistas ilimitadas por $25 al mes, $60 al trimestre o $180 al año. Prepago en cripto, sin renovación.',
+      'Precios de Power Interview AI: 30 minutos gratis y luego entrevistas ilimitadas por $25 al mes, $60 al trimestre o $180 al año. Prepago en cripto, sin renovar.',
   },
   faq: {
     title: 'Preguntas frecuentes',

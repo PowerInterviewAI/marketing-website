@@ -45,7 +45,7 @@ export const meta: Meta = {
   home: {
     title: 'Power Interview AI - Coach d’entretien IA et prise de notes',
     description:
-      'Deux fonctions, tous métiers : un entretien d’entraînement oral qui note chaque réponse, puis une aide en direct sur l’appel Zoom, Meet ou Teams. 30 min offertes.',
+      'Deux fonctions, tous métiers : un entretien d’entraînement oral qui note chaque réponse, puis l’aide en direct sur l’appel Zoom, Meet ou Teams. 30 min offertes.',
   },
   howItWorks: {
     title: 'Fonctionnement',
