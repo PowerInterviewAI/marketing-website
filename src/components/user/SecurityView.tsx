@@ -92,7 +92,7 @@ const ChangePassword: React.FC = () => {
           autoComplete="new-password"
           required
           minLength={MIN_PASSWORD_LENGTH}
-          maxLength={128}
+          maxLength={72}
           hint={t.fields.passwordHint}
           value={next}
           onChange={(e) => {
@@ -105,7 +105,7 @@ const ChangePassword: React.FC = () => {
           name="confirm-password"
           autoComplete="new-password"
           required
-          maxLength={128}
+          maxLength={72}
           value={confirm}
           error={mismatch ? t.errors.passwordsDoNotMatch : null}
           onChange={(e) => {

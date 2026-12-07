@@ -180,7 +180,7 @@ const PasswordStep: React.FC<{ email: string; code: string; onDone: () => void }
         autoFocus
         required
         minLength={MIN_PASSWORD_LENGTH}
-        maxLength={128}
+        maxLength={72}
         hint={t.fields.passwordHint}
         value={password}
         onChange={(e) => {
@@ -193,7 +193,7 @@ const PasswordStep: React.FC<{ email: string; code: string; onDone: () => void }
         name="confirm-password"
         autoComplete="new-password"
         required
-        maxLength={128}
+        maxLength={72}
         value={confirm}
         error={mismatch ? t.errors.passwordsDoNotMatch : null}
         onChange={(e) => {
