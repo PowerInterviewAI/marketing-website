@@ -33,7 +33,7 @@ import { cn } from '@/lib/utils';
  * must not reach another URL or the history. Read at click time because Next's `router.replace`
  * moves the address bar without an event a render could follow.
  */
-function withCurrentState(event: React.MouseEvent<HTMLAnchorElement>): void {
+function withCurrentState(event: React.SyntheticEvent<HTMLAnchorElement>): void {
   const link = event.currentTarget;
   const base = link.getAttribute('href')?.split(/[?#]/)[0] ?? '';
   const hash = /(^|[#&])code=/.test(window.location.hash) ? '' : window.location.hash;
@@ -112,6 +112,9 @@ export const LanguageSwitcher: React.FC<{ className?: string }> = ({ className }
                 href={localizePath(locale, basePath)}
                 onClick={withCurrentState}
                 onAuxClick={withCurrentState}
+                // Before the context menu (copy link, open in new tab) and keyboard focus reads it.
+                onContextMenu={withCurrentState}
+                onFocus={withCurrentState}
                 hrefLang={LOCALE_META[locale].htmlLang}
                 lang={LOCALE_META[locale].htmlLang}
                 aria-current={active ? 'true' : undefined}

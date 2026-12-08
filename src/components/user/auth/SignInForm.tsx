@@ -4,8 +4,10 @@ import React, { useState } from 'react';
 
 import { ROUTES } from '@/config/routes';
 import { useAuthRedirect } from '@/hooks/user/useAuthRedirect';
+import { useLocale } from '@/i18n/LocaleProvider';
 import { LocalizedLink } from '@/i18n/LocalizedLink';
 import { useUserMessages } from '@/i18n/UserMessagesProvider';
+import { LOCALE_META } from '@/i18n/config';
 import { api } from '@/lib/api/client';
 
 import { errorMessage } from '../errors';
@@ -14,6 +16,7 @@ import { AuthCard } from './AuthCard';
 
 export const SignInForm: React.FC = () => {
   const t = useUserMessages();
+  const locale = useLocale();
   const { finish, expired, fromApp, created, passwordUpdated, carry } = useAuthRedirect();
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
@@ -39,7 +42,8 @@ export const SignInForm: React.FC = () => {
       description={t.signIn.description}
       footer={
         <>
-          {t.signIn.noAccount}{' '}
+          {t.signIn.noAccount}
+          {LOCALE_META[locale].space}
           <LocalizedLink
             href={`${ROUTES.signUp}${carry}`}
             prefetch={false}

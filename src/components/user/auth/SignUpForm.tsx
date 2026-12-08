@@ -4,8 +4,10 @@ import React, { useState } from 'react';
 
 import { ROUTES } from '@/config/routes';
 import { useAuthRedirect } from '@/hooks/user/useAuthRedirect';
+import { useLocale } from '@/i18n/LocaleProvider';
 import { LocalizedLink } from '@/i18n/LocalizedLink';
 import { useUserMessages } from '@/i18n/UserMessagesProvider';
+import { LOCALE_META } from '@/i18n/config';
 import { format } from '@/i18n/format';
 import { ApiError, api } from '@/lib/api/client';
 import { MIN_PASSWORD_LENGTH, passwordTooLong } from '@/lib/api/types';
@@ -27,6 +29,7 @@ const LINK = 'font-medium text-primary underline-offset-4 hover:underline';
  */
 export const SignUpForm: React.FC = () => {
   const t = useUserMessages();
+  const locale = useLocale();
   const { finish, carry, toSignIn } = useAuthRedirect();
   const [step, setStep] = useState<Step>('email');
   const [email, setEmail] = useState('');
@@ -45,7 +48,8 @@ export const SignUpForm: React.FC = () => {
       }}
       footer={
         <>
-          {t.signUp.haveAccount}{' '}
+          {t.signUp.haveAccount}
+          {LOCALE_META[locale].space}
           <LocalizedLink href={`${ROUTES.signIn}${carry}`} prefetch={false} className={LINK}>
             {t.signUp.signIn}
           </LocalizedLink>
