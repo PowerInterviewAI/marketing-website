@@ -25,7 +25,7 @@ const STEPS: Step[] = ['email', 'code', 'password'];
  */
 export const ForgotPasswordForm: React.FC = () => {
   const t = useUserMessages();
-  const { finish, carry, toSignIn } = useAuthRedirect();
+  const { finish, carry, toSignIn } = useAuthRedirect({ forward: false });
   const [step, setStep] = useState<Step>('email');
   const [email, setEmail] = useState('');
   const [code, setCode] = useState('');

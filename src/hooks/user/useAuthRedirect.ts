@@ -13,9 +13,12 @@ import { isMarkedSignedIn, markSignedIn, markSignedOut, safeNextPath } from '@/l
 /**
  * Where a sign-in, sign-up or reset ends: the validated `next` parameter, or the user area.
  * Also sends a reader who is already signed in straight there, after checking with the API
- * that the hint is still true - a stale hint would otherwise bounce between two pages.
+ * that the hint is still true - a stale hint would otherwise bounce between two pages. Not with
+ * `forward: false` (the reset form, which a signed-in user who forgot the password still needs),
+ * and not when the desktop app's code failed: the app may be on another account than this
+ * browser, and carrying on silently would act on the wrong one.
  */
-export function useAuthRedirect() {
+export function useAuthRedirect({ forward = true }: { forward?: boolean } = {}) {
   const router = useRouter();
   const locale = useLocale();
   const params = useSearchParams();
@@ -34,7 +37,7 @@ export function useAuthRedirect() {
   }, [router, locale, next]);
 
   useEffect(() => {
-    if (expired || !isMarkedSignedIn()) return;
+    if (!forward || expired || fromApp || !isMarkedSignedIn()) return;
     let cancelled = false;
     api
       .me()
@@ -49,7 +52,7 @@ export function useAuthRedirect() {
     return () => {
       cancelled = true;
     };
-  }, [expired, router, locale, next]);
+  }, [forward, expired, fromApp, router, locale, next]);
 
   /** `?next=...` for links between the auth pages, so the destination survives switching. */
   const carry = params.get('next') ? `?next=${encodeURIComponent(next)}` : '';

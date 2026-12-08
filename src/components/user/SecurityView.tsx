@@ -4,9 +4,11 @@ import React, { useState } from 'react';
 
 import { LogOut } from 'lucide-react';
 
+import { ROUTES } from '@/config/routes';
 import { useApi } from '@/hooks/user/useApi';
 import { useSessionExpired } from '@/hooks/user/useSessionExpired';
 import { useSignOut } from '@/hooks/user/useSignOut';
+import { LocalizedLink } from '@/i18n/LocalizedLink';
 import { useUserMessages } from '@/i18n/UserMessagesProvider';
 import { ApiError, api } from '@/lib/api/client';
 import { MIN_PASSWORD_LENGTH, passwordTooLong } from '@/lib/api/types';
@@ -90,6 +92,15 @@ const ChangePassword: React.FC = () => {
           maxLength={128}
           value={current}
           onChange={(e) => setCurrent(e.target.value)}
+          labelAside={
+            <LocalizedLink
+              href={`${ROUTES.forgotPassword}?next=${encodeURIComponent(ROUTES.userSecurity)}`}
+              prefetch={false}
+              className="text-xs font-medium text-primary underline-offset-4 hover:underline"
+            >
+              {t.signIn.forgot}
+            </LocalizedLink>
+          }
         />
         <PasswordField
           label={t.fields.newPassword}
