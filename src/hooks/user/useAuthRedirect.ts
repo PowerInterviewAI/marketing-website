@@ -24,6 +24,9 @@ export function useAuthRedirect() {
   const expired = reason === 'expired';
   /** Sent here by /app-sign-in when the code from the desktop app did not work. */
   const fromApp = reason === 'handoff';
+  /** The account was created (or the password reset) but the automatic sign-in after it failed. */
+  const created = reason === 'created';
+  const passwordUpdated = reason === 'reset';
 
   const finish = useCallback(() => {
     markSignedIn();
@@ -51,5 +54,19 @@ export function useAuthRedirect() {
   /** `?next=...` for links between the auth pages, so the destination survives switching. */
   const carry = params.get('next') ? `?next=${encodeURIComponent(next)}` : '';
 
-  return { finish, next, expired, fromApp, carry };
+  /**
+   * To the sign-in form with a notice, keeping `next`. For when the account was created or the
+   * password reset and only the sign-in after it failed: retrying the form would repeat a step
+   * that already succeeded (a second signup reads as "email already registered").
+   */
+  const toSignIn = useCallback(
+    (why: 'created' | 'reset') => {
+      const query = new URLSearchParams({ reason: why });
+      if (params.get('next')) query.set('next', next);
+      router.replace(`${localizePath(locale, ROUTES.signIn)}?${query.toString()}`);
+    },
+    [params, next, router, locale]
+  );
+
+  return { finish, next, expired, fromApp, created, passwordUpdated, carry, toSignIn };
 }

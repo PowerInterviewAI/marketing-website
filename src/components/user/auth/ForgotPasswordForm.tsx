@@ -2,14 +2,10 @@
 
 import React, { useState } from 'react';
 
-import { useRouter } from 'next/navigation';
-
 import { ROUTES } from '@/config/routes';
 import { useAuthRedirect } from '@/hooks/user/useAuthRedirect';
-import { useLocale } from '@/i18n/LocaleProvider';
 import { LocalizedLink } from '@/i18n/LocalizedLink';
 import { useUserMessages } from '@/i18n/UserMessagesProvider';
-import { localizePath } from '@/i18n/config';
 import { format } from '@/i18n/format';
 import { ApiError, api } from '@/lib/api/client';
 import { MIN_PASSWORD_LENGTH, passwordTooLong } from '@/lib/api/types';
@@ -29,7 +25,7 @@ const STEPS: Step[] = ['email', 'code', 'password'];
  */
 export const ForgotPasswordForm: React.FC = () => {
   const t = useUserMessages();
-  const { finish, carry } = useAuthRedirect();
+  const { finish, carry, toSignIn } = useAuthRedirect();
   const [step, setStep] = useState<Step>('email');
   const [email, setEmail] = useState('');
   const [code, setCode] = useState('');
@@ -79,7 +75,14 @@ export const ForgotPasswordForm: React.FC = () => {
           }}
         />
       )}
-      {step === 'password' && <PasswordStep email={email.trim()} code={code} onDone={finish} />}
+      {step === 'password' && (
+        <PasswordStep
+          email={email.trim()}
+          code={code}
+          onDone={finish}
+          onPasswordSet={() => toSignIn('reset')}
+        />
+      )}
     </AuthCard>
   );
 };
@@ -129,14 +132,13 @@ const EmailStep: React.FC<{
   );
 };
 
-const PasswordStep: React.FC<{ email: string; code: string; onDone: () => void }> = ({
-  email,
-  code,
-  onDone,
-}) => {
+const PasswordStep: React.FC<{
+  email: string;
+  code: string;
+  onDone: () => void;
+  onPasswordSet: () => void;
+}> = ({ email, code, onDone, onPasswordSet }) => {
   const t = useUserMessages();
-  const router = useRouter();
-  const locale = useLocale();
   const [password, setPassword] = useState('');
   const [confirm, setConfirm] = useState('');
   const [mismatch, setMismatch] = useState(false);
@@ -170,7 +172,7 @@ const PasswordStep: React.FC<{ email: string; code: string; onDone: () => void }
       await api.login(email, password);
       onDone();
     } catch {
-      router.replace(localizePath(locale, ROUTES.signIn));
+      onPasswordSet();
     }
   };
 
@@ -184,7 +186,6 @@ const PasswordStep: React.FC<{ email: string; code: string; onDone: () => void }
         autoFocus
         required
         minLength={MIN_PASSWORD_LENGTH}
-        maxLength={72}
         hint={t.fields.passwordHint}
         value={password}
         onChange={(e) => {
@@ -197,7 +198,6 @@ const PasswordStep: React.FC<{ email: string; code: string; onDone: () => void }
         name="confirm-password"
         autoComplete="new-password"
         required
-        maxLength={72}
         value={confirm}
         error={mismatch ? t.errors.passwordsDoNotMatch : null}
         onChange={(e) => {

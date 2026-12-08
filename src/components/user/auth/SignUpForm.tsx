@@ -27,7 +27,7 @@ const LINK = 'font-medium text-primary underline-offset-4 hover:underline';
  */
 export const SignUpForm: React.FC = () => {
   const t = useUserMessages();
-  const { finish, carry } = useAuthRedirect();
+  const { finish, carry, toSignIn } = useAuthRedirect();
   const [step, setStep] = useState<Step>('email');
   const [email, setEmail] = useState('');
   const [code, setCode] = useState('');
@@ -81,7 +81,14 @@ export const SignUpForm: React.FC = () => {
           }}
         />
       )}
-      {step === 'details' && <DetailsStep email={email.trim()} code={code} onDone={finish} />}
+      {step === 'details' && (
+        <DetailsStep
+          email={email.trim()}
+          code={code}
+          onDone={finish}
+          onCreated={() => toSignIn('created')}
+        />
+      )}
     </AuthCard>
   );
 };
@@ -131,11 +138,12 @@ const EmailStep: React.FC<{
   );
 };
 
-const DetailsStep: React.FC<{ email: string; code: string; onDone: () => void }> = ({
-  email,
-  code,
-  onDone,
-}) => {
+const DetailsStep: React.FC<{
+  email: string;
+  code: string;
+  onDone: () => void;
+  onCreated: () => void;
+}> = ({ email, code, onDone, onCreated }) => {
   const t = useUserMessages();
   const [name, setName] = useState('');
   const [password, setPassword] = useState('');
@@ -158,11 +166,18 @@ const DetailsStep: React.FC<{ email: string; code: string; onDone: () => void }>
     setError(null);
     try {
       await api.signup(name.trim(), email, password, code);
-      await api.login(email, password);
-      onDone();
     } catch (err) {
       setError(errorMessage(t, err));
       setPending(false);
+      return;
+    }
+    // The account exists whatever happens next, so a failed sign-in must not leave the form up:
+    // submitting it again would try to create the account a second time.
+    try {
+      await api.login(email, password);
+      onDone();
+    } catch {
+      onCreated();
     }
   };
 
@@ -186,7 +201,6 @@ const DetailsStep: React.FC<{ email: string; code: string; onDone: () => void }>
         autoComplete="new-password"
         required
         minLength={MIN_PASSWORD_LENGTH}
-        maxLength={72}
         hint={t.fields.passwordHint}
         value={password}
         onChange={(e) => {
@@ -199,7 +213,6 @@ const DetailsStep: React.FC<{ email: string; code: string; onDone: () => void }>
         name="confirm-password"
         autoComplete="new-password"
         required
-        maxLength={72}
         value={confirm}
         error={mismatch ? t.errors.passwordsDoNotMatch : null}
         onChange={(e) => {
