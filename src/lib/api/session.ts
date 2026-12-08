@@ -10,7 +10,15 @@
  */
 export const SIGNED_IN_COOKIE = 'pia_signed_in';
 
-const MAX_AGE_SECONDS = 30 * 24 * 60 * 60;
+// The backend's session lifetime (SESSION_EXPIRE_HOURS), sliding the same way: the backend counts
+// from the last request, and `refreshSignedIn` renews this on every successful one, so the hint
+// outlives the session by days at most rather than weeks.
+const MAX_AGE_SECONDS = 7 * 24 * 60 * 60;
+
+/** Renews the hint after a request the session answered, if it is set. */
+export function refreshSignedIn(): void {
+  if (isMarkedSignedIn()) markSignedIn();
+}
 
 export function markSignedIn(): void {
   const secure = window.location.protocol === 'https:' ? '; Secure' : '';

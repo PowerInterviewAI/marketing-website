@@ -28,6 +28,9 @@ export function useSignOut() {
       // See above.
     }
     markSignedOut();
+    // Reset as well: signing out from the home page replaces to the same route, so this
+    // component stays mounted and would keep its control disabled.
+    setPending(false);
     router.replace(localizePath(locale, ROUTES.home));
   }, [router, locale]);
 

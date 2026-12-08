@@ -39,14 +39,6 @@ export const ROUTES = {
  */
 export const USER_AREA_PREFIX = ROUTES.user;
 
-/** The sign-in, sign-up and reset pages: public, but nothing a search result should land on. */
-export const AUTH_ROUTES: readonly string[] = [
-  ROUTES.signIn,
-  ROUTES.signUp,
-  ROUTES.forgotPassword,
-  ROUTES.appSignIn,
-];
-
 /**
  * Ids of the home page's own sections.
  *

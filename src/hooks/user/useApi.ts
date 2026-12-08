@@ -3,6 +3,7 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
 
 import { ApiError } from '@/lib/api/client';
+import { refreshSignedIn } from '@/lib/api/session';
 
 import { useSessionExpired } from './useSessionExpired';
 
@@ -34,6 +35,7 @@ export function useApi<T>(load: () => Promise<T>): ApiResource<T> {
       .current()
       .then((value) => {
         if (cancelled) return;
+        refreshSignedIn();
         setData(value);
         setError(null);
       })
