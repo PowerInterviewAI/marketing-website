@@ -22,6 +22,7 @@ import { ROUTES } from '@/config/routes';
 import { useSessionExpired } from '@/hooks/user/useSessionExpired';
 import { useLocale } from '@/i18n/LocaleProvider';
 import { useUserMessages } from '@/i18n/UserMessagesProvider';
+import { LOCALE_META } from '@/i18n/config';
 import { localizePath } from '@/i18n/config';
 import { format, pluralize } from '@/i18n/format';
 import { ApiError, api } from '@/lib/api/client';
@@ -508,7 +509,8 @@ const PayStep: React.FC<{
   // Part of the order is paid once it has been seen underpaid, or once the status endpoint has
   // moved on to the follow-up payment that collects the rest. From then on a restart would be a
   // new full-price order, and the root's deadline and provider link no longer apply.
-  const [sawPartial, setSawPartial] = useState(false);
+  // Seeded from the order as opened: a resumed order already part-paid must never offer a restart.
+  const [sawPartial, setSawPartial] = useState(initial.payment_status === 'partially_paid');
   const status = payment.payment_status;
   const newLeg = payment.payment_id !== initial.payment_id;
   const partPaid = !!followUp || sawPartial || newLeg;
@@ -700,6 +702,7 @@ const CopyRow: React.FC<{ label: string; value: string; suffix?: string; mono?: 
   mono,
 }) => {
   const t = useUserMessages().checkout;
+  const space = LOCALE_META[useLocale()].space;
   const [copied, setCopied] = useState(false);
 
   useEffect(() => {
@@ -732,7 +735,7 @@ const CopyRow: React.FC<{ label: string; value: string; suffix?: string; mono?: 
           variant="ghost"
           size="sm"
           onClick={copy}
-          aria-label={`${t.copy} ${label}`}
+          aria-label={`${t.copy}${space}${label}`}
           className="shrink-0"
         >
           {copied ? <Check className="text-success" /> : <Copy />}

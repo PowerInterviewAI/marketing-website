@@ -21,6 +21,45 @@ type Stage =
   | { kind: 'confirm'; code: string; email: string; current: string | null }
   | { kind: 'signing' };
 
+const HELD_CODE_KEY = 'pia-app-sign-in-code';
+/** The backend's code lifetime: a held code older than this is spent anyway. */
+const HELD_CODE_TTL_MS = 5 * 60 * 1000;
+
+/**
+ * The unspent code, kept for this tab only (sessionStorage) until it is used or declined, so a
+ * language change on the confirm card does not lose it. Never in a URL, never past its lifetime.
+ */
+function holdCode(code: string): void {
+  try {
+    sessionStorage.setItem(HELD_CODE_KEY, JSON.stringify({ code, at: Date.now() }));
+  } catch {
+    // Storage refused (private mode, quota): the code still works on this page.
+  }
+}
+
+function heldCode(): string | null {
+  try {
+    const raw = sessionStorage.getItem(HELD_CODE_KEY);
+    if (!raw) return null;
+    const { code, at } = JSON.parse(raw) as { code?: unknown; at?: unknown };
+    if (typeof code !== 'string' || typeof at !== 'number' || Date.now() - at > HELD_CODE_TTL_MS) {
+      sessionStorage.removeItem(HELD_CODE_KEY);
+      return null;
+    }
+    return code;
+  } catch {
+    return null;
+  }
+}
+
+function dropCode(): void {
+  try {
+    sessionStorage.removeItem(HELD_CODE_KEY);
+  } catch {
+    // Nothing held.
+  }
+}
+
 /**
  * Where the desktop app sends the browser when it opens the account area: `?next=<path>` and
  * `#code=<code>`, a single-use code the backend issued the app a moment ago.
@@ -57,8 +96,12 @@ export const AppSignIn: React.FC = () => {
     if (started.current) return;
     started.current = true;
 
-    const code = new URLSearchParams(window.location.hash.slice(1)).get('code');
+    const fromHash = new URLSearchParams(window.location.hash.slice(1)).get('code');
     window.history.replaceState(null, '', window.location.pathname + window.location.search);
+    if (fromHash) holdCode(fromHash);
+    // The language switcher never carries the code into another URL, so a reader who changes
+    // language on the confirm card arrives here without it; this tab still holds it.
+    const code = fromHash ?? heldCode();
 
     if (!code) {
       toSignIn('handoff');
@@ -78,6 +121,7 @@ export const AppSignIn: React.FC = () => {
       .then(([{ email }, current]) => {
         if (current && current.toLowerCase() === email.toLowerCase()) {
           // `api.me()` just proved the session; the hint cookie the proxy reads may be missing.
+          dropCode();
           markSignedIn();
           router.replace(localizePath(locale, next));
           return;
@@ -85,11 +129,13 @@ export const AppSignIn: React.FC = () => {
         setStage({ kind: 'confirm', code, email, current });
       })
       // Only a refused code is "the link expired"; an unreachable server is not the link's fault.
-      .catch((err: unknown) =>
-        toSignIn(
-          err instanceof ApiError && err.status >= 400 && err.status < 500 ? 'handoff' : undefined
-        )
-      );
+      .catch((err: unknown) => {
+        // A 429 is not the code's fault, and the code may still work a minute later.
+        const refused =
+          err instanceof ApiError && err.status >= 400 && err.status < 500 && err.status !== 429;
+        if (refused) dropCode();
+        toSignIn(refused ? 'handoff' : undefined);
+      });
   }, [next, locale, router, toSignIn]);
 
   if (stage.kind !== 'confirm') {
@@ -111,6 +157,7 @@ export const AppSignIn: React.FC = () => {
 
   const proceed = () => {
     setStage({ kind: 'signing' });
+    dropCode();
     api
       .exchangeHandoff(code)
       .then(() => {
@@ -122,6 +169,7 @@ export const AppSignIn: React.FC = () => {
 
   // Not this account: keep whoever is signed in here, or offer a plain sign-in.
   const cancel = () => {
+    dropCode();
     if (!current) return toSignIn();
     markSignedIn();
     router.replace(localizePath(locale, next));
