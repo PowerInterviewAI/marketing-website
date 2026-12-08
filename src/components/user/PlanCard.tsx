@@ -12,6 +12,7 @@ import { LocalizedLink } from '@/i18n/LocalizedLink';
 import { useUserMessages } from '@/i18n/UserMessagesProvider';
 import { format, pluralize } from '@/i18n/format';
 import type { Credits } from '@/lib/api/types';
+import { cn } from '@/lib/utils';
 
 import { daysLeft, formatDate, freeTimeLabel, planName, planState } from './format';
 import { Panel } from './states';
@@ -79,16 +80,14 @@ export const PlanCard: React.FC<{ credits: Credits; showCta?: boolean }> = ({
     <Panel
       title={t.overview.planTitle}
       action={badge}
-      className={state === 'expired' ? 'border-warning/40' : undefined}
+      className={cn(state === 'expired' && 'border-warning/40')}
     >
       <div className="flex flex-col gap-5 sm:flex-row sm:items-end sm:justify-between">
         <div className="flex flex-col gap-1.5">
           <p className="text-lg font-semibold sm:text-xl">{headline}</p>
           {detail && (
             <p
-              className={
-                warn ? 'text-sm font-medium text-warning' : 'text-sm text-muted-foreground'
-              }
+              className={cn('text-sm', warn ? 'font-medium text-warning' : 'text-muted-foreground')}
             >
               {detail}
             </p>

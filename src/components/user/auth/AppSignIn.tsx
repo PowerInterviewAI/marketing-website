@@ -73,6 +73,8 @@ export const AppSignIn: React.FC = () => {
     ])
       .then(([{ email }, current]) => {
         if (current && current.toLowerCase() === email.toLowerCase()) {
+          // `api.me()` just proved the session; the hint cookie the proxy reads may be missing.
+          markSignedIn();
           router.replace(localizePath(locale, next));
           return;
         }
@@ -110,7 +112,11 @@ export const AppSignIn: React.FC = () => {
   };
 
   // Not this account: keep whoever is signed in here, or offer a plain sign-in.
-  const cancel = () => (current ? router.replace(localizePath(locale, next)) : toSignIn());
+  const cancel = () => {
+    if (!current) return toSignIn();
+    markSignedIn();
+    router.replace(localizePath(locale, next));
+  };
 
   return (
     <AuthCard

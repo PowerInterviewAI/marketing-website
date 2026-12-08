@@ -154,6 +154,7 @@ const DetailsStep: React.FC<{
 
   const submit = async (event: React.FormEvent) => {
     event.preventDefault();
+    setError(null);
     if (passwordTooLong(password)) {
       setError(t.errors.passwordTooLong);
       return;

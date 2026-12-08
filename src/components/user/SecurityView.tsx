@@ -42,6 +42,7 @@ const ChangePassword: React.FC = () => {
   const submit = async (event: React.FormEvent) => {
     event.preventDefault();
     setSaved(false);
+    setError(null);
     if (passwordTooLong(next)) {
       setError(t.errors.passwordTooLong);
       return;
