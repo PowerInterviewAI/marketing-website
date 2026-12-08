@@ -235,11 +235,11 @@ On the free trial, a session needs at least a minute of free time to start. The 
 
 To subscribe:
 
-1. Click the **menu icon** (☰) in the titlebar.
-2. Select **Subscription**.
-3. Choose **Monthly** ($25), **Quarterly** ($60, $20 a month) or **Annual** ($180, $15 a month), complete payment in coins, and the subscription is applied automatically. Passes never renew on their own; buying another while one is running adds its time after the current end date.
+1. Open **Subscription** from the app's navigation rail.
+2. Choose **Monthly** ($25), **Quarterly** ($60, $20 a month) or **Annual** ($180, $15 a month). Checkout opens in your account on the website, already signed in.
+3. Complete payment in coins, and the subscription is applied automatically. Passes never renew on their own; buying another while one is running adds its time after the current end date.
 
-You can also view your payment history and check pending payment status from the same page.
+Your payment history, any payment still in progress and your password are in your [account](/account) on the website, which you can also open in any browser by signing in.
 
 ---
 

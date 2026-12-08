@@ -80,7 +80,7 @@ The model is provided for you - there is nothing to connect or configure. New ac
 - A subscription - $25 a month, $60 a quarter or $180 a year - makes every session unlimited on the Max model
 - Passes are prepaid in coins and never renew on their own
 - Your plan and its end date, or your free time left, are shown live inside the app
-- Subscribe from the **Subscription** page within the app, with payment history and status tracking
+- Subscribe from the app's **Subscription** page, which opens checkout in your [account](/account/billing) on the website, where your payment history and payment status are kept
 
 ### Global Hotkeys
 
