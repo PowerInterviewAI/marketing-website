@@ -43,6 +43,10 @@ export function safeNextPath(value: string | null | undefined, fallback: string)
   try {
     const url = new URL(value, base);
     if (url.origin !== base) return fallback;
+    // Dot segments collapse during parsing, so `/.//evil.example` keeps the safe origin here yet
+    // resolves to `//evil.example`, which the router follows off-site. A path that starts with
+    // two slashes (or a slash and a backslash) is never one of ours.
+    if (/^\/[/\\]/.test(url.pathname)) return fallback;
     return url.pathname + url.search + url.hash;
   } catch {
     return fallback;
