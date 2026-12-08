@@ -17,14 +17,22 @@ export const SIGNED_IN_COOKIE = 'pia_signed_in';
 // outlives the session by days at most rather than weeks.
 const MAX_AGE_SECONDS = 7 * 24 * 60 * 60;
 
-/** Renews the hint after a request the session answered, if it is set. */
+/**
+ * Renews the hint after any request the API answered, if it is set: the backend's session slides
+ * with every request, so this must too, or a reader who only opens the header menu for a week is
+ * sent to sign-in with a live session. Quiet, since nothing changed that a listener cares about.
+ */
 export function refreshSignedIn(): void {
-  if (isMarkedSignedIn()) markSignedIn();
+  if (isMarkedSignedIn()) writeHint();
+}
+
+function writeHint(): void {
+  const secure = window.location.protocol === 'https:' ? '; Secure' : '';
+  document.cookie = `${SIGNED_IN_COOKIE}=1; Path=/; Max-Age=${MAX_AGE_SECONDS}; SameSite=Lax${secure}`;
 }
 
 export function markSignedIn(): void {
-  const secure = window.location.protocol === 'https:' ? '; Secure' : '';
-  document.cookie = `${SIGNED_IN_COOKIE}=1; Path=/; Max-Age=${MAX_AGE_SECONDS}; SameSite=Lax${secure}`;
+  writeHint();
   window.dispatchEvent(new Event(SIGNED_IN_EVENT));
 }
 

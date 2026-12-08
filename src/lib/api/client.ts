@@ -1,4 +1,5 @@
 import { ENV } from '@/config/constants';
+import { refreshSignedIn } from '@/lib/api/session';
 
 import type {
   CreatedPayment,
@@ -86,9 +87,16 @@ async function request<T>(
     throw new ApiError(0, 'NETWORK_ERROR', 'Network error');
   }
   if (!response.ok) throw await toApiError(response);
+  refreshSignedIn();
   if (response.status === 204) return undefined as T;
   const text = await response.text();
-  return (text ? JSON.parse(text) : undefined) as T;
+  if (!text) return undefined as T;
+  try {
+    return JSON.parse(text) as T;
+  } catch {
+    // A 200 that is not ours (a captive portal's HTML page): not the reader being offline.
+    throw new ApiError(response.status, 'BAD_RESPONSE', 'Unexpected response');
+  }
 }
 
 export const api = {

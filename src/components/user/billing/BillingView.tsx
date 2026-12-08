@@ -72,8 +72,13 @@ export const BillingView: React.FC<{
   // param; a 5xx must not reopen checkout on every reload.
   const loaded = !!credits.data || !!credits.error;
   useEffect(() => {
-    if (requested && loaded) router.replace(pathname, { scroll: false });
-  }, [requested, loaded, router, pathname]);
+    if (!requested || !loaded) return;
+    // Only `plan` goes: anything else in the query (a campaign tag) belongs to the visit.
+    const rest = new URLSearchParams(params.toString());
+    rest.delete('plan');
+    const query = rest.toString();
+    router.replace(query ? `${pathname}?${query}` : pathname, { scroll: false });
+  }, [requested, loaded, router, pathname, params]);
 
   const reloadCredits = credits.reload;
   const reloadHistory = history.reload;
