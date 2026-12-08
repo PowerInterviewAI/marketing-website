@@ -1,3 +1,7 @@
+import { execFileSync } from 'node:child_process';
+import fs from 'node:fs';
+import path from 'node:path';
+
 import type { NextConfig } from 'next';
 
 import {
@@ -7,7 +11,33 @@ import {
 } from './src/config/routes';
 import { LOCALES, localizePath } from './src/i18n/config';
 
+/**
+ * When each doc last changed, from git, worked out once here and inlined as `DOC_DATES` (read by
+ * `getDocLastModified`). The build has the repository; a page regenerated later (ISR, in a
+ * serverless function) has neither `.git` nor a `git` binary, and asking git there would drop the
+ * date from the sitemap and the structured data an hour after every deploy. A parentless commit
+ * is a shallow clone's cut-off only in a shallow clone, so its date is kept in a full one.
+ */
+function docDates(): Record<string, string> {
+  const dir = path.join(process.cwd(), 'src/content/docs');
+  const git = (args: string[]) =>
+    execFileSync('git', args, { encoding: 'utf8', stdio: ['ignore', 'pipe', 'ignore'] }).trim();
+  const dates: Record<string, string> = {};
+  try {
+    const shallow = git(['rev-parse', '--is-shallow-repository']) !== 'false';
+    for (const file of fs.readdirSync(dir).filter((name) => name.endsWith('.md'))) {
+      const [date, ...parents] = git(['log', '-1', '--format=%cI %P', '--', path.join(dir, file)]).split(' ');
+      if (!date || (parents.filter(Boolean).length === 0 && shallow)) continue;
+      if (!Number.isNaN(new Date(date).getTime())) dates[file.replace(/\.md$/, '')] = date;
+    }
+  } catch {
+    // No git where this ran: the docs go without a date rather than a wrong one.
+  }
+  return dates;
+}
+
 const nextConfig: NextConfig = {
+  env: { DOC_DATES: JSON.stringify(docDates()) },
   // `next dev` otherwise writes an AGENTS.md whenever an AI agent starts it. CLAUDE.md already
   // carries this repo's instructions, so the generated file is only untracked noise.
   agentRules: false,

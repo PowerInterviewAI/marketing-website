@@ -1,4 +1,3 @@
-import { execFileSync } from 'node:child_process';
 import fs from 'node:fs';
 import path from 'node:path';
 
@@ -48,51 +47,26 @@ export function getDocContent(slug: string): string | null {
   return fs.readFileSync(filePath, 'utf-8');
 }
 
-// Whether this checkout is a shallow clone, read once: a parentless commit is a shallow clone's
-// cut-off only in one.
-let shallowClone: boolean | undefined;
-
-function isShallowClone(): boolean {
-  if (shallowClone === undefined) {
-    try {
-      shallowClone =
-        execFileSync('git', ['rev-parse', '--is-shallow-repository'], {
-          encoding: 'utf8',
-          stdio: ['ignore', 'pipe', 'ignore'],
-        }).trim() !== 'false';
-    } catch {
-      shallowClone = true;
-    }
-  }
-  return shallowClone;
-}
-
 /**
- * When a doc last changed: the date of the last commit that touched its markdown, or `undefined`
- * when that cannot be known, in which case the sitemap omits `lastmod` rather than guess.
+ * When a doc last changed: the date of the last commit that touched its markdown, worked out at
+ * build time in next.config.ts (`DOC_DATES`), or `undefined` when git could not say, in which case
+ * the sitemap and the structured data leave the date out rather than guess.
  *
- * Not the file's mtime. A deploy checks the repository out fresh, which stamps every file with
- * the clone time, so all seven docs claimed to change on every deploy - the lastmod crawlers learn
- * to ignore. Vercel's clone is shallow, and in a shallow history a file last touched before the
- * cut-off is attributed to the boundary commit, which has no parent; that answer is refused too.
+ * Not the file's mtime: a deploy checks the repository out fresh, which stamps every file with the
+ * clone time, so every doc claimed to change on every deploy. Not git at request time either: a
+ * page regenerated on the server has no repository to ask.
  */
-export function getDocLastModified(slug: string): Date | undefined {
-  const filePath = path.join(DOCS_DIR, `${slug}.md`);
-  if (!fs.existsSync(filePath)) return undefined;
+const DOC_DATES: Record<string, string> = (() => {
   try {
-    const out = execFileSync('git', ['log', '-1', '--format=%cI %P', '--', filePath], {
-      encoding: 'utf8',
-      stdio: ['ignore', 'pipe', 'ignore'],
-    }).trim();
-    const [date, ...parents] = out.split(' ');
-    // A parentless commit is a shallow clone's cut-off only in a shallow clone; in a full one it
-    // is the repository's real first commit and its date is right.
-    if (!date || (parents.filter(Boolean).length === 0 && isShallowClone())) return undefined;
-    const parsed = new Date(date);
-    return Number.isNaN(parsed.getTime()) ? undefined : parsed;
+    return JSON.parse(process.env.DOC_DATES ?? '{}') as Record<string, string>;
   } catch {
-    return undefined;
+    return {};
   }
+})();
+
+export function getDocLastModified(slug: string): Date | undefined {
+  const date = DOC_DATES[slug];
+  return date ? new Date(date) : undefined;
 }
 
 export function getDocTitle(slug: string, raw: string): string {
