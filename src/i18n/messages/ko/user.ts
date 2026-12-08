@@ -56,6 +56,8 @@ export const user: User = {
     noAccount: '계정이 없으신가요?',
     createAccount: '만들기',
     fromAppExpired: '앱에서 연 링크가 만료되었습니다. 계속하려면 로그인하세요.',
+    accountReady: '계정이 준비되었습니다. 로그인해서 계속하세요.',
+    passwordUpdated: '비밀번호가 변경되었습니다. 새 비밀번호로 로그인하세요.',
   },
   signUp: {
     title: '계정 만들기',
@@ -99,6 +101,13 @@ export const user: User = {
   },
   appSignIn: {
     signingIn: '로그인하는 중...',
+    confirmTitle: '계정으로 계속',
+    confirmBody: '데스크톱 앱이 이 브라우저를 {email}(으)로 로그인하려고 합니다.',
+    switchNote:
+      '이 브라우저는 {current}(으)로 로그인되어 있습니다. 계속하면 {email}(으)로 전환됩니다.',
+    continue: '계속',
+    stay: '현재 계정 유지',
+    notYou: '본인이 아닌가요? 로그인하기',
   },
   nav: {
     label: '계정',

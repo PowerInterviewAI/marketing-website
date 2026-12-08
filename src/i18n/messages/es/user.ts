@@ -56,6 +56,8 @@ export const user: User = {
     noAccount: '¿No tienes cuenta?',
     createAccount: 'Crea una',
     fromAppExpired: 'El enlace de la app ha caducado. Inicia sesión para continuar.',
+    accountReady: 'Tu cuenta está lista. Inicia sesión para continuar.',
+    passwordUpdated: 'Tu contraseña se ha actualizado. Inicia sesión con la nueva contraseña.',
   },
   signUp: {
     title: 'Crea tu cuenta',
@@ -99,6 +101,14 @@ export const user: User = {
   },
   appSignIn: {
     signingIn: 'Iniciando sesión...',
+    confirmTitle: 'Continúa a tu cuenta',
+    confirmBody:
+      'La aplicación de escritorio está iniciando sesión en este navegador como {email}.',
+    switchNote:
+      'Este navegador tiene la sesión iniciada como {current}. Si continúas, cambiará a {email}.',
+    continue: 'Continuar',
+    stay: 'Mantener la sesión actual',
+    notYou: '¿No eres tú? Inicia sesión',
   },
   nav: {
     label: 'Cuenta',

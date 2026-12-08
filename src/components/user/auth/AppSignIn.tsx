@@ -1,16 +1,25 @@
 'use client';
 
-import React, { useEffect, useRef } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 
 import { Loader2 } from 'lucide-react';
 import { useRouter, useSearchParams } from 'next/navigation';
 
+import { Button } from '@/components/ui/button';
 import { ROUTES } from '@/config/routes';
 import { useLocale } from '@/i18n/LocaleProvider';
 import { useUserMessages } from '@/i18n/UserMessagesProvider';
 import { localizePath } from '@/i18n/config';
 import { api } from '@/lib/api/client';
 import { markSignedIn, safeNextPath } from '@/lib/api/session';
+
+import { formatNodes } from '../formatNodes';
+import { AuthCard } from './AuthCard';
+
+type Stage =
+  | { kind: 'loading' }
+  | { kind: 'confirm'; code: string; email: string; current: string | null }
+  | { kind: 'signing' };
 
 /**
  * Where the desktop app sends the browser when it opens the account area: `?next=<path>` and
@@ -20,6 +29,11 @@ import { markSignedIn, safeNextPath } from '@/lib/api/session';
  * and it is cleared from the address bar before anything else happens, so it does not survive in
  * history either. A missing or spent code is not an error page: it goes to sign-in with the same
  * `next`, so the user still ends up where the app was taking them.
+ *
+ * The page names the account and asks before it spends the code. A code arrives in a link that
+ * anyone can send, so signing straight in would let a stranger put this browser on their own
+ * account, and whatever the user then bought or typed would land there. A browser already signed
+ * in as that same account goes straight on.
  */
 export const AppSignIn: React.FC = () => {
   const t = useUserMessages();
@@ -27,8 +41,17 @@ export const AppSignIn: React.FC = () => {
   const locale = useLocale();
   const params = useSearchParams();
   const next = safeNextPath(params.get('next'), ROUTES.user);
+  const [stage, setStage] = useState<Stage>({ kind: 'loading' });
   // Strict mode runs the effect twice, and the second run would find the fragment already gone.
   const started = useRef(false);
+
+  const toSignIn = React.useCallback(
+    (reason?: string) => {
+      const query = new URLSearchParams({ next, ...(reason ? { reason } : {}) });
+      router.replace(`${localizePath(locale, ROUTES.signIn)}?${query.toString()}`);
+    },
+    [next, locale, router]
+  );
 
   useEffect(() => {
     if (started.current) return;
@@ -37,31 +60,76 @@ export const AppSignIn: React.FC = () => {
     const code = new URLSearchParams(window.location.hash.slice(1)).get('code');
     window.history.replaceState(null, '', window.location.pathname + window.location.search);
 
-    const toSignIn = () => {
-      const query = new URLSearchParams({ next, reason: 'handoff' });
-      router.replace(`${localizePath(locale, ROUTES.signIn)}?${query.toString()}`);
-    };
-
     if (!code) {
-      toSignIn();
+      toSignIn('handoff');
       return;
     }
+    Promise.all([
+      api.previewHandoff(code),
+      api.me().then(
+        (me) => me.email,
+        () => null
+      ),
+    ])
+      .then(([{ email }, current]) => {
+        if (current && current.toLowerCase() === email.toLowerCase()) {
+          router.replace(localizePath(locale, next));
+          return;
+        }
+        setStage({ kind: 'confirm', code, email, current });
+      })
+      .catch(() => toSignIn('handoff'));
+  }, [next, locale, router, toSignIn]);
+
+  if (stage.kind !== 'confirm') {
+    return (
+      <div
+        role="status"
+        className="flex w-full max-w-[26rem] flex-col items-center gap-3 rounded-2xl border border-border bg-card p-8 text-center shadow-elevation-2"
+      >
+        <Loader2 className="size-6 animate-spin text-primary" aria-hidden="true" />
+        <p className="text-sm font-medium">{t.appSignIn.signingIn}</p>
+      </div>
+    );
+  }
+
+  const { code, email, current } = stage;
+  const strong = (value: string) => (
+    <strong className="font-medium text-foreground">{value}</strong>
+  );
+
+  const proceed = () => {
+    setStage({ kind: 'signing' });
     api
       .exchangeHandoff(code)
       .then(() => {
         markSignedIn();
         router.replace(localizePath(locale, next));
       })
-      .catch(toSignIn);
-  }, [next, locale, router]);
+      .catch(() => toSignIn('handoff'));
+  };
+
+  // Not this account: keep whoever is signed in here, or offer a plain sign-in.
+  const cancel = () => (current ? router.replace(localizePath(locale, next)) : toSignIn());
 
   return (
-    <div
-      role="status"
-      className="flex w-full max-w-[26rem] flex-col items-center gap-3 rounded-2xl border border-border bg-card p-8 text-center shadow-elevation-2"
+    <AuthCard
+      title={t.appSignIn.confirmTitle}
+      description={formatNodes(t.appSignIn.confirmBody, { email: strong(email) })}
     >
-      <Loader2 className="size-6 animate-spin text-primary" aria-hidden="true" />
-      <p className="text-sm font-medium">{t.appSignIn.signingIn}</p>
-    </div>
+      {current && (
+        <p className="mb-4 rounded-lg border border-border bg-muted/40 p-3 text-sm text-muted-foreground">
+          {formatNodes(t.appSignIn.switchNote, { current: strong(current), email: strong(email) })}
+        </p>
+      )}
+      <div className="flex flex-col gap-2">
+        <Button size="lg" className="w-full" onClick={proceed} autoFocus>
+          {t.appSignIn.continue}
+        </Button>
+        <Button size="lg" variant="ghost" className="w-full" onClick={cancel}>
+          {current ? t.appSignIn.stay : t.appSignIn.notYou}
+        </Button>
+      </div>
+    </AuthCard>
   );
 };

@@ -56,6 +56,8 @@ export const user: User = {
     noAccount: '还没有账户？',
     createAccount: '立即创建',
     fromAppExpired: '应用中的链接已过期。请登录后继续。',
+    accountReady: '账户已创建。请登录以继续。',
+    passwordUpdated: '密码已更新。请使用新密码登录。',
   },
   signUp: {
     title: '创建账户',
@@ -99,6 +101,12 @@ export const user: User = {
   },
   appSignIn: {
     signingIn: '正在登录...',
+    confirmTitle: '继续进入你的账户',
+    confirmBody: '桌面应用正在以 {email} 的身份登录此浏览器。',
+    switchNote: '此浏览器当前登录的是 {current}。继续将切换到 {email}。',
+    continue: '继续',
+    stay: '保持当前登录',
+    notYou: '不是你？改为登录',
   },
   nav: {
     label: '账户',

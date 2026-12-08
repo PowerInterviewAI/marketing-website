@@ -56,6 +56,8 @@ export const user: User = {
     noAccount: 'Noch kein Konto?',
     createAccount: 'Jetzt erstellen',
     fromAppExpired: 'Der Link aus der App ist abgelaufen. Melde dich an, um fortzufahren.',
+    accountReady: 'Dein Konto ist eingerichtet. Melde dich an, um fortzufahren.',
+    passwordUpdated: 'Dein Passwort wurde geändert. Melde dich mit dem neuen Passwort an.',
   },
   signUp: {
     title: 'Konto erstellen',
@@ -99,6 +101,13 @@ export const user: User = {
   },
   appSignIn: {
     signingIn: 'Du wirst angemeldet...',
+    confirmTitle: 'Weiter zu deinem Konto',
+    confirmBody: 'Die Desktop-App meldet diesen Browser als {email} an.',
+    switchNote:
+      'Dieser Browser ist als {current} angemeldet. Wenn du fortfährst, wechselt er zu {email}.',
+    continue: 'Weiter',
+    stay: 'Angemeldet bleiben wie bisher',
+    notYou: 'Nicht du? Stattdessen anmelden',
   },
   nav: {
     label: 'Konto',

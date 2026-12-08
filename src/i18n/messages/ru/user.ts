@@ -56,6 +56,8 @@ export const user: User = {
     noAccount: 'Нет аккаунта?',
     createAccount: 'Создать',
     fromAppExpired: 'Ссылка из приложения устарела. Войдите, чтобы продолжить.',
+    accountReady: 'Аккаунт создан. Войдите, чтобы продолжить.',
+    passwordUpdated: 'Пароль изменён. Войдите с новым паролем.',
   },
   signUp: {
     title: 'Создание аккаунта',
@@ -99,6 +101,13 @@ export const user: User = {
   },
   appSignIn: {
     signingIn: 'Выполняем вход...',
+    confirmTitle: 'Перейти в аккаунт',
+    confirmBody: 'Приложение для компьютера входит в этот браузер как {email}.',
+    switchNote:
+      'В этом браузере выполнен вход как {current}. Если продолжить, он переключится на {email}.',
+    continue: 'Продолжить',
+    stay: 'Остаться в текущем аккаунте',
+    notYou: 'Не вы? Войдите сами',
   },
   nav: {
     label: 'Личный кабинет',

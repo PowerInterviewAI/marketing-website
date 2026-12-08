@@ -60,6 +60,8 @@ export const user = {
     noAccount: "Don't have an account?",
     createAccount: 'Create one',
     fromAppExpired: 'That link from the app has expired. Sign in to continue.',
+    accountReady: 'Your account is ready. Sign in to continue.',
+    passwordUpdated: 'Your password has been updated. Sign in with your new password.',
   },
   signUp: {
     title: 'Create your account',
@@ -103,6 +105,12 @@ export const user = {
   },
   appSignIn: {
     signingIn: 'Signing you in...',
+    confirmTitle: 'Continue to your account',
+    confirmBody: 'The desktop app is signing this browser in as {email}.',
+    switchNote: 'This browser is signed in as {current}. Continuing switches it to {email}.',
+    continue: 'Continue',
+    stay: 'Stay signed in as is',
+    notYou: 'Not you? Sign in instead',
   },
   nav: {
     label: 'Account',

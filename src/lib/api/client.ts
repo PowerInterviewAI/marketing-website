@@ -95,6 +95,9 @@ export const api = {
   login: (email: string, password: string) =>
     request<{ session_token: string }>('POST', '/api/auth/login', { email, password }),
   logout: () => request<void>('GET', '/api/auth/logout'),
+  /** The account a desktop-app code would sign in as, without spending the code. */
+  previewHandoff: (code: string) =>
+    request<{ email: string }>('POST', '/api/auth/handoff/preview', { code }),
   /** Trades a single-use code from the desktop app for a session in this browser. */
   exchangeHandoff: (code: string) => request<void>('POST', '/api/auth/handoff/exchange', { code }),
   sendVerificationCode: (email: string) =>

@@ -56,6 +56,8 @@ export const user: User = {
     noAccount: 'Pas encore de compte ?',
     createAccount: 'Créer un compte',
     fromAppExpired: "Le lien de l'application a expiré. Connectez-vous pour continuer.",
+    accountReady: 'Votre compte est prêt. Connectez-vous pour continuer.',
+    passwordUpdated: 'Votre mot de passe a été mis à jour. Connectez-vous avec le nouveau.',
   },
   signUp: {
     title: 'Créer votre compte',
@@ -99,6 +101,13 @@ export const user: User = {
   },
   appSignIn: {
     signingIn: 'Connexion en cours...',
+    confirmTitle: 'Continuer vers votre compte',
+    confirmBody: "L'application de bureau connecte ce navigateur en tant que {email}.",
+    switchNote:
+      'Ce navigateur est connecté en tant que {current}. Continuer le fera passer à {email}.',
+    continue: 'Continuer',
+    stay: 'Rester connecté ainsi',
+    notYou: "Ce n'est pas vous ? Connectez-vous",
   },
   nav: {
     label: 'Compte',

@@ -56,6 +56,8 @@ export const user: User = {
     noAccount: 'アカウントをお持ちでないですか？',
     createAccount: '作成する',
     fromAppExpired: 'アプリからのリンクの有効期限が切れました。続けるにはログインしてください。',
+    accountReady: 'アカウントの準備ができました。ログインして続けてください。',
+    passwordUpdated: 'パスワードを更新しました。新しいパスワードでログインしてください。',
   },
   signUp: {
     title: 'アカウント作成',
@@ -99,6 +101,13 @@ export const user: User = {
   },
   appSignIn: {
     signingIn: 'ログインしています...',
+    confirmTitle: 'アカウントに進む',
+    confirmBody: 'デスクトップアプリがこのブラウザに {email} としてログインしようとしています。',
+    switchNote:
+      'このブラウザは {current} としてログインしています。続けると {email} に切り替わります。',
+    continue: '続ける',
+    stay: '今のままログインを続ける',
+    notYou: '別のアカウントですか？ログインする',
   },
   nav: {
     label: 'アカウント',
