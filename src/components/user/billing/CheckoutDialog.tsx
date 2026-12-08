@@ -31,9 +31,9 @@ import {
   type Currency,
   FUNDS_RECEIVED_STATUSES,
   type PassPlan,
-  isPassPlan,
   type PaymentStatusResponse,
   TERMINAL_STATUSES,
+  isPassPlan,
 } from '@/lib/api/types';
 import { getPaidPlans } from '@/lib/plans';
 import { cn } from '@/lib/utils';
@@ -298,7 +298,9 @@ const CurrencyStep: React.FC<{ plan: PassPlan; onCreated: (p: CreatedPayment) =>
 
   return (
     <form onSubmit={submit} className="flex min-h-0 flex-col gap-4">
-      <fieldset className="flex min-h-0 flex-col gap-3">
+      {/* min-w-0: a fieldset is at least as wide as its widest row by default, which pushed the
+          search and the list past the edge of a phone screen. */}
+      <fieldset className="flex min-h-0 min-w-0 flex-col gap-3">
         <legend className="mb-3 text-sm font-medium">{t.checkout.currencyTitle}</legend>
         <div className="relative">
           <Search className="pointer-events-none absolute left-3 top-1/2 size-4 -translate-y-1/2 text-muted-foreground" />
