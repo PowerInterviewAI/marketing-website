@@ -11,6 +11,7 @@ import { SUPPORT_EMAIL } from '@/config/site';
 import { useApi } from '@/hooks/user/useApi';
 import { useLocale } from '@/i18n/LocaleProvider';
 import { useUserMessages } from '@/i18n/UserMessagesProvider';
+import { LOCALE_META } from '@/i18n/config';
 import { format, pluralize } from '@/i18n/format';
 import { api } from '@/lib/api/client';
 import {
@@ -438,6 +439,7 @@ const OrderHint: React.FC = () => {
 
 const OrderId: React.FC<{ id: string }> = ({ id }) => {
   const t = useUserMessages().billing;
+  const space = LOCALE_META[useLocale()].space;
   const [copied, setCopied] = useState(false);
 
   useEffect(() => {
@@ -455,7 +457,7 @@ const OrderId: React.FC<{ id: string }> = ({ id }) => {
           .then(() => setCopied(true))
           .catch(() => undefined)
       }
-      aria-label={`${t.copyOrder}: ${id}`}
+      aria-label={`${t.copyOrder}${space}${id}`}
       className="group inline-flex max-w-full items-center gap-1.5 rounded font-mono text-xs text-muted-foreground transition-colors hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
     >
       <span className="break-all text-left">{id}</span>

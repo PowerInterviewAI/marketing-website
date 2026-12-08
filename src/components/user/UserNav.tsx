@@ -2,20 +2,14 @@
 
 import React from 'react';
 
-import { CreditCard, LayoutDashboard, ShieldCheck } from 'lucide-react';
 import { usePathname } from 'next/navigation';
 
-import { ROUTES } from '@/config/routes';
 import { LocalizedLink } from '@/i18n/LocalizedLink';
 import { useUserMessages } from '@/i18n/UserMessagesProvider';
 import { stripLocale } from '@/i18n/config';
 import { cn } from '@/lib/utils';
 
-const ITEMS = [
-  { key: 'overview', href: ROUTES.user, icon: LayoutDashboard },
-  { key: 'billing', href: ROUTES.userBilling, icon: CreditCard },
-  { key: 'security', href: ROUTES.userSecurity, icon: ShieldCheck },
-] as const;
+import { ACCOUNT_NAV } from './accountNav';
 
 /**
  * The user area's own navigation: a column beside the content on wide screens, a row of tabs
@@ -33,7 +27,7 @@ export const UserNav: React.FC = () => {
       className="-mx-4 overflow-x-auto px-4 sm:-mx-6 sm:px-6 lg:mx-0 lg:overflow-visible lg:px-0"
     >
       <ul className="flex gap-1 border-b border-border lg:flex-col lg:border-b-0">
-        {ITEMS.map(({ key, href, icon: Icon }) => {
+        {ACCOUNT_NAV.map(({ key, href, icon: Icon }) => {
           const active = pathname === href;
           return (
             <li key={key}>

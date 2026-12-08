@@ -1,3 +1,4 @@
+import { LOCALE_META, type Locale } from '@/i18n/config';
 import { format, pluralize } from '@/i18n/format';
 import type { Messages } from '@/i18n/messages';
 import type { Credits, PaymentPlan } from '@/lib/api/types';
@@ -76,7 +77,7 @@ export function planState(credits: Credits, now: number): PlanState {
 }
 
 /** The free time left, in the locale: "42 minutes", "1 hour 5 minutes", "less than a minute". */
-export function freeTimeLabel(t: UserCopy, locale: string, freeCredits: number): string {
+export function freeTimeLabel(t: UserCopy, locale: Locale, freeCredits: number): string {
   const minutes = Math.floor(freeCredits / CREDITS_PER_MINUTE);
   if (minutes <= 0) return t.duration.lessThanMinute;
   const hours = Math.floor(minutes / 60);
@@ -84,7 +85,7 @@ export function freeTimeLabel(t: UserCopy, locale: string, freeCredits: number):
   const parts: string[] = [];
   if (hours > 0) parts.push(format(pluralize(locale, hours, t.duration.hours), { count: hours }));
   if (rest > 0) parts.push(format(pluralize(locale, rest, t.duration.minutes), { count: rest }));
-  return parts.join(' ');
+  return parts.join(LOCALE_META[locale].space);
 }
 
 /** "mm:ss" or "h:mm:ss" for a countdown. */

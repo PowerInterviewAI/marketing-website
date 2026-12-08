@@ -99,6 +99,15 @@ export interface NavLinkDef {
   newTab?: boolean;
 }
 
+/** The account area's pages, in order: the header's user menu and the account nav both read it. */
+export const USER_NAV_LINKS = [
+  { key: 'overview', href: ROUTES.user },
+  { key: 'billing', href: ROUTES.userBilling },
+  { key: 'security', href: ROUTES.userSecurity },
+] as const;
+
+export type UserNavKey = (typeof USER_NAV_LINKS)[number]['key'];
+
 /**
  * The primary navigation.
  *

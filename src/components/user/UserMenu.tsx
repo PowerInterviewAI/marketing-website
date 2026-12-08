@@ -2,7 +2,7 @@
 
 import React, { useState } from 'react';
 
-import { CreditCard, LayoutDashboard, LogIn, LogOut, ShieldCheck, UserRound } from 'lucide-react';
+import { LogIn, LogOut, UserRound } from 'lucide-react';
 
 import { Button } from '@/components/ui/button';
 import {
@@ -23,11 +23,7 @@ import { markSignedOut } from '@/lib/api/session';
 import type { Me } from '@/lib/api/types';
 import { cn } from '@/lib/utils';
 
-const LINKS = [
-  { key: 'overview', href: ROUTES.user, icon: LayoutDashboard },
-  { key: 'billing', href: ROUTES.userBilling, icon: CreditCard },
-  { key: 'security', href: ROUTES.userSecurity, icon: ShieldCheck },
-] as const;
+import { ACCOUNT_NAV } from './accountNav';
 
 /**
  * The header's account entry: "Sign in" for a visitor, a menu for a signed-in user. Decided
@@ -92,7 +88,7 @@ export const UserMenu: React.FC<{ className?: string }> = ({ className }) => {
             <span>{t.userArea}</span>
           )}
         </DropdownMenuLabel>
-        {LINKS.map(({ key, href, icon: Icon }) => (
+        {ACCOUNT_NAV.map(({ key, href, icon: Icon }) => (
           <DropdownMenuItem key={key} asChild>
             <LocalizedLink href={href} prefetch={false}>
               <Icon />
