@@ -55,6 +55,23 @@ export function getDocContent(slug: string): string | null {
  * to have changed at the moment of the last deploy - a lastmod that moves for
  * pages that didn't change is a signal crawlers learn to ignore.
  */
+let shallowClone: boolean | undefined;
+
+function isShallowClone(): boolean {
+  if (shallowClone === undefined) {
+    try {
+      shallowClone =
+        execFileSync('git', ['rev-parse', '--is-shallow-repository'], {
+          encoding: 'utf8',
+          stdio: ['ignore', 'pipe', 'ignore'],
+        }).trim() !== 'false';
+    } catch {
+      shallowClone = true;
+    }
+  }
+  return shallowClone;
+}
+
 /**
  * When a doc last changed: the date of the last commit that touched its markdown, or `undefined`
  * when that cannot be known, in which case the sitemap omits `lastmod` rather than guess.
@@ -73,7 +90,9 @@ export function getDocLastModified(slug: string): Date | undefined {
       stdio: ['ignore', 'pipe', 'ignore'],
     }).trim();
     const [date, ...parents] = out.split(' ');
-    if (!date || parents.filter(Boolean).length === 0) return undefined;
+    // A parentless commit is a shallow clone's cut-off only in a shallow clone; in a full one it
+    // is the repository's real first commit and its date is right.
+    if (!date || (parents.filter(Boolean).length === 0 && isShallowClone())) return undefined;
     const parsed = new Date(date);
     return Number.isNaN(parsed.getTime()) ? undefined : parsed;
   } catch {
