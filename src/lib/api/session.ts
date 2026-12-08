@@ -61,12 +61,14 @@ export function safeNextPath(value: string | null | undefined, fallback: string)
   try {
     const url = new URL(value, base);
     if (url.origin !== base) return fallback;
-    // Dot segments collapse during parsing, so `/.//evil.example` keeps the safe origin here yet
-    // resolves to `//evil.example`, which the router follows off-site. A path that starts with
-    // two slashes (or a slash and a backslash) is never one of ours.
-    if (/^\/[/\\]/.test(url.pathname)) return fallback;
     // Locale-neutral, since every caller localizes it: `/ru/account` would become `/ru/ru/account`.
-    return stripLocale(url.pathname) + url.search + url.hash;
+    // Stripped first and checked after: `/ru//evil.example` only becomes `//evil.example` once the
+    // locale is gone. Dot segments collapse during parsing too (`/.//evil.example`). A path that
+    // starts with two slashes (or a slash and a backslash) is never one of ours, and the router
+    // follows one off-site.
+    const path = stripLocale(url.pathname);
+    if (/^\/[/\\]/.test(path)) return fallback;
+    return path + url.search + url.hash;
   } catch {
     return fallback;
   }

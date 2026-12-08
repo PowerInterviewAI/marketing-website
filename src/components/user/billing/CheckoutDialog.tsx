@@ -294,9 +294,12 @@ const CurrencyStep: React.FC<{
     return { popular: pop, rest: others };
   }, [currencies, query]);
 
+  // Only a coin the reader can see: a filter that hid the selected one leaves nothing chosen.
+  const shown = !!selected && [...popular, ...rest].some((c) => c.code === selected);
+
   const submit = async (event: React.FormEvent) => {
     event.preventDefault();
-    if (!selected) return;
+    if (!selected || !shown) return;
     setPending(true);
     setError(null);
     try {
@@ -339,6 +342,10 @@ const CurrencyStep: React.FC<{
             className="pl-9"
             value={query}
             onChange={(e) => setQuery(e.target.value)}
+            // Enter filters; it must not submit the form and create an order.
+            onKeyDown={(e) => {
+              if (e.key === 'Enter') e.preventDefault();
+            }}
           />
         </div>
         <div className="max-h-72 overflow-y-auto rounded-xl border border-border p-1.5 sm:max-h-80">
@@ -372,7 +379,7 @@ const CurrencyStep: React.FC<{
       </fieldset>
       <FormAlert>{error}</FormAlert>
       <BuyingFor plan={plan} />
-      <SubmitButton pending={pending} pendingLabel={t.checkout.creating} disabled={!selected}>
+      <SubmitButton pending={pending} pendingLabel={t.checkout.creating} disabled={!shown}>
         {t.checkout.continue}
       </SubmitButton>
     </form>
