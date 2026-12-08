@@ -126,7 +126,7 @@ export const story: Story = {
     steps: [
       {
         title: 'Captura el problema',
-        body: 'Añade hasta cuatro capturas del enunciado, las restricciones y los ejemplos.',
+        body: 'Añade hasta seis capturas del enunciado, las restricciones y los ejemplos.',
       },
       {
         title: 'Ve el enfoque',

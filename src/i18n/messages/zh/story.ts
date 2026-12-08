@@ -109,7 +109,7 @@ export const story: Story = {
     steps: [
       {
         title: '截取题目',
-        body: '最多添加四张题目、约束和示例的截图。',
+        body: '最多添加六张题目、约束和示例的截图。',
       },
       {
         title: '查看思路',

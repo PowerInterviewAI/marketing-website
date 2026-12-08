@@ -76,7 +76,7 @@ Pick your language from the **language button** on the control panel as part of 
 
 ### Capture Multiple Angles of the Problem
 
-A single screenshot of a long problem statement often misses important details. Use up to four screenshots to cover:
+A single screenshot of a long problem statement often misses important details. Use up to six screenshots to cover:
 
 - The full problem description
 - Sample inputs and expected outputs

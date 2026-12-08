@@ -54,7 +54,7 @@ The model is provided for you - there is nothing to connect or configure. New ac
 
 ### AI Code Suggestions
 
-- Captures one or multiple screenshots of your screen (up to 4) to read the problem
+- Captures one or multiple screenshots of your screen (up to 6) to read the problem
 - Sends the screenshots to an AI model that generates a suggested solution
 - Displays the result with syntax highlighting inside the app
 - All triggered without ever switching focus away from your interview window

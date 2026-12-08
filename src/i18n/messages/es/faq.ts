@@ -66,7 +66,7 @@ export const faq: Faq = {
       question: '¿Puedo usarlo en entrevistas de programación?',
       category: 'product',
       answer:
-        'Sí. Captura hasta cuatro pantallas de un problema de código para obtener un enfoque sugerido y código resaltado. Úsalo para practicar cómo explicar soluciones y en entrevistas que permitan herramientas de IA.',
+        'Sí. Captura hasta seis pantallas de un problema de código para obtener un enfoque sugerido y código resaltado. Úsalo para practicar cómo explicar soluciones y en entrevistas que permitan herramientas de IA.',
     },
     {
       question: '¿Puedo usarlo durante una entrevista real?',

@@ -66,7 +66,7 @@ export const faq: Faq = {
       question: 'Puis-je l’utiliser pour des entretiens de code ?',
       category: 'product',
       answer:
-        'Oui. Capturez jusqu’à quatre écrans d’un problème de code pour obtenir une approche suggérée et du code coloré. Utilisez-le pour vous entraîner à expliquer vos solutions et lors d’entretiens autorisant les outils d’IA.',
+        'Oui. Capturez jusqu’à six écrans d’un problème de code pour obtenir une approche suggérée et du code coloré. Utilisez-le pour vous entraîner à expliquer vos solutions et lors d’entretiens autorisant les outils d’IA.',
     },
     {
       question: 'Puis-je l’utiliser pendant un véritable entretien ?',

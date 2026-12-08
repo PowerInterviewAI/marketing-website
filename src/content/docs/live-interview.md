@@ -100,7 +100,7 @@ For coding practice and technical interviews that allow AI tools, Power Intervie
 ### Workflow
 
 1. When a coding problem appears on screen (in your browser, IDE, or shared screen), press `Ctrl+Shift+F9` to take a screenshot. You can also skip the queue and automatically submit in one step by using `Ctrl+Shift+F12` (capture + submit).
-2. You can capture up to **4 screenshots** to provide more context (e.g., multiple parts of the problem due overflowed content or different tabs).
+2. You can capture up to **6 screenshots** to provide more context (e.g., multiple parts of the problem due overflowed content or different tabs).
 3. Press `Ctrl+Shift+F11` to submit the screenshots for analysis (not needed if you used F12).
 4. The AI processes the images and streams a suggested solution with syntax-highlighted code into the code suggestion panel.
 5. To clear the captured screenshots (e.g., mistakes), press `Ctrl+Shift+F10` to clear all captured screenshots.

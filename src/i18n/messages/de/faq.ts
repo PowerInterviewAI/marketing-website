@@ -66,7 +66,7 @@ export const faq: Faq = {
       question: 'Kann ich das für Programmierinterviews nutzen?',
       category: 'product',
       answer:
-        'Ja. Erfasse bis zu vier Screenshots einer Coding-Aufgabe und erhalte einen Lösungsansatz mit hervorgehobenem Code. Nutze es, um das Erklären von Lösungen zu üben, und in Interviews, die KI-Tools erlauben.',
+        'Ja. Erfasse bis zu sechs Screenshots einer Coding-Aufgabe und erhalte einen Lösungsansatz mit hervorgehobenem Code. Nutze es, um das Erklären von Lösungen zu üben, und in Interviews, die KI-Tools erlauben.',
     },
     {
       question: 'Kann ich es in einem echten Interview nutzen?',

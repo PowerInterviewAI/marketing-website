@@ -78,7 +78,7 @@ export const faq = {
       question: 'Can I use this for coding interviews?',
       category: 'product',
       answer:
-        'Yes. Capture up to four screenshots of a coding problem to get a suggested approach and syntax-highlighted code. Use it to practice explaining solutions, and in interviews that allow AI tools.',
+        'Yes. Capture up to six screenshots of a coding problem to get a suggested approach and syntax-highlighted code. Use it to practice explaining solutions, and in interviews that allow AI tools.',
     },
     {
       question: 'Can I use it during a real interview?',
