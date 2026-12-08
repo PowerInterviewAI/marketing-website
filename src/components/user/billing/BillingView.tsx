@@ -77,9 +77,15 @@ export const BillingView: React.FC<{
 
   // Every unfinished order can be continued, from its own row: starting a second checkout
   // before paying the first is ordinary, and only offering the newest hid the rest.
+  // An underpaid order stays `partially_paid` while a follow-up payment collects the rest; only
+  // the follow-up takes money, so the order itself is not offered as a second payment.
+  const superseded = new Set(
+    (history.data ?? []).map((p) => p.root_payment_id).filter((id): id is string => !!id)
+  );
   const resumable = (history.data ?? []).filter(
     (p) =>
       p.payment_id &&
+      !superseded.has(p.id ?? p._id ?? '') &&
       !p.credits_applied &&
       !TERMINAL_STATUSES.includes(p.status) &&
       p.created_at !== null &&

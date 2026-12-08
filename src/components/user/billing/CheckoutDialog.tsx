@@ -31,6 +31,7 @@ import {
   type Currency,
   FUNDS_RECEIVED_STATUSES,
   type PassPlan,
+  isPassPlan,
   type PaymentStatusResponse,
   TERMINAL_STATUSES,
 } from '@/lib/api/types';
@@ -62,6 +63,27 @@ export type CheckoutTarget =
  * is granted. A resumed payment opens straight on the pay screen. Closing the dialog never
  * cancels anything: the payment carries on and shows in the history.
  */
+
+/**
+ * What the payment QR encodes. Wallets read a BIP21-style `<scheme>:<address>?amount=<coins>` only
+ * for the coins below, whose URI scheme is not the NOWPayments code (`btc` is `bitcoin:`); an
+ * unknown scheme makes a wallet reject the scan outright. Every other currency (ETH and the tokens,
+ * whose EIP-681 amounts are in base units on a chain-specific URI) gets the bare address, which any
+ * wallet fills in, and the amount comes from the copy row beside it.
+ */
+const BIP21_SCHEMES: Record<string, string> = {
+  btc: 'bitcoin',
+  ltc: 'litecoin',
+  bch: 'bitcoincash',
+  doge: 'dogecoin',
+  dash: 'dash',
+};
+
+function paymentQrValue(currency: string, address: string, amount: number): string {
+  const scheme = BIP21_SCHEMES[currency.toLowerCase()];
+  return scheme ? `${scheme}:${address}?amount=${amount}` : address;
+}
+
 export const CheckoutDialog: React.FC<{
   target: CheckoutTarget | null;
   onClose: () => void;
@@ -146,13 +168,18 @@ const CheckoutFlow: React.FC<{
     };
   }, [target, onExpired, t]);
 
+  // A failed or expired resumed payment can start over on the same pass; an order for anything
+  // else (a credit pack bought before subscriptions) can only be closed.
+  const restartPlan: PassPlan | null =
+    target.kind === 'new' ? target.plan : isPassPlan(target.plan) ? target.plan : null;
+
   if (loadError) return <FormAlert>{loadError}</FormAlert>;
   if (!state) return <Skeleton className="h-80" />;
 
-  if (state.step === 'currency' && target.kind === 'new') {
+  if (state.step === 'currency' && restartPlan) {
     return (
       <CurrencyStep
-        plan={target.plan}
+        plan={restartPlan}
         onCreated={(created: CreatedPayment) =>
           setState({
             step: 'pay',
@@ -186,7 +213,7 @@ const CheckoutFlow: React.FC<{
         initial={state.payment}
         expiresAt={state.expiresAt}
         paymentUrl={state.paymentUrl}
-        onRestart={target.kind === 'new' ? () => setState({ step: 'currency' }) : onClose}
+        onRestart={restartPlan ? () => setState({ step: 'currency' }) : null}
         onClose={onClose}
         onSettled={onSettled}
       />
@@ -437,7 +464,8 @@ const PayStep: React.FC<{
   initial: PaymentStatusResponse;
   expiresAt: number | null;
   paymentUrl: string | null;
-  onRestart: () => void;
+  /** `null` when the order cannot be bought again here; the failed state then offers Done. */
+  onRestart: (() => void) | null;
   onClose: () => void;
   onSettled: () => void;
 }> = ({ initial, expiresAt, paymentUrl, onRestart, onClose, onSettled }) => {
@@ -510,7 +538,7 @@ const PayStep: React.FC<{
         title={copy[0]}
         body={copy[1]}
         action={
-          status === 'refunded' ? (
+          status === 'refunded' || !onRestart ? (
             <Button onClick={onClose}>{t.checkout.done}</Button>
           ) : (
             <Button onClick={onRestart}>{t.checkout.tryAgain}</Button>
@@ -523,7 +551,7 @@ const PayStep: React.FC<{
   const received = FUNDS_RECEIVED_STATUSES.includes(status);
   const partial = status === 'partially_paid';
   const currency = cryptoTicker(payment.pay_currency);
-  const uri = `${payment.pay_currency.toLowerCase()}:${payment.pay_address}?amount=${payment.pay_amount}`;
+  const uri = paymentQrValue(payment.pay_currency, payment.pay_address, payment.pay_amount);
 
   return (
     <div className="flex flex-col gap-5">

@@ -93,6 +93,8 @@ export interface PaymentHistoryEntry {
   price_amount: number;
   credits_applied: boolean;
   created_at: number | null;
+  /** Set on a follow-up payment that collects the rest of an underpaid order: the order's id. */
+  root_payment_id?: string | null;
 }
 
 /** Statuses after which an order no longer changes on its own. */
