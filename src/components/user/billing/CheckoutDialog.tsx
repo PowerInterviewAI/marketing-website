@@ -148,6 +148,7 @@ const CheckoutFlow: React.FC<{
     target.kind === 'new' ? { step: 'currency' } : null
   );
   const [loadError, setLoadError] = useState<string | null>(null);
+  const [attempt, setAttempt] = useState(0);
   const t = useUserMessages();
   const onExpired = useSessionExpired();
 
@@ -155,6 +156,7 @@ const CheckoutFlow: React.FC<{
   useEffect(() => {
     if (target.kind !== 'resume') return;
     let cancelled = false;
+    setLoadError(null);
     api
       .paymentStatus(target.paymentId)
       .then((payment) => {
@@ -168,7 +170,7 @@ const CheckoutFlow: React.FC<{
     return () => {
       cancelled = true;
     };
-  }, [target, onExpired, t]);
+  }, [target, onExpired, t, attempt]);
 
   // A failed or expired resumed payment can start over on the same pass; an order for anything
   // else (a credit pack bought before subscriptions) can only be closed.
@@ -182,13 +184,24 @@ const CheckoutFlow: React.FC<{
         : null;
   const followUp = target.kind === 'resume' && !!target.followUp;
 
-  if (loadError) return <FormAlert>{loadError}</FormAlert>;
+  if (loadError) {
+    // The status call fails on any brief payment-provider error; one click tries again.
+    return (
+      <div className="flex flex-col gap-3">
+        <FormAlert>{loadError}</FormAlert>
+        <Button variant="outline" onClick={() => setAttempt((n) => n + 1)}>
+          {t.errors.retry}
+        </Button>
+      </div>
+    );
+  }
   if (!state) return <Skeleton className="h-80" />;
 
   if (state.step === 'currency' && restartPlan) {
     return (
       <CurrencyStep
         plan={restartPlan}
+        onPlaced={onSettled}
         onCreated={(created: CreatedPayment) =>
           setState({
             step: 'pay',
@@ -232,10 +245,12 @@ const CheckoutFlow: React.FC<{
   return null;
 };
 
-const CurrencyStep: React.FC<{ plan: PassPlan; onCreated: (p: CreatedPayment) => void }> = ({
-  plan,
-  onCreated,
-}) => {
+const CurrencyStep: React.FC<{
+  plan: PassPlan;
+  onCreated: (p: CreatedPayment) => void;
+  /** Refreshes the page behind the dialog, which may have been closed while the order was made. */
+  onPlaced: () => void;
+}> = ({ plan, onCreated, onPlaced }) => {
   const t = useUserMessages();
   const onExpired = useSessionExpired();
   const [currencies, setCurrencies] = useState<Currency[] | null>(null);
@@ -284,7 +299,9 @@ const CurrencyStep: React.FC<{ plan: PassPlan; onCreated: (p: CreatedPayment) =>
     setPending(true);
     setError(null);
     try {
-      onCreated(await api.createPayment(plan, selected));
+      const created = await api.createPayment(plan, selected);
+      onPlaced();
+      onCreated(created);
     } catch (err) {
       if (err instanceof ApiError && err.isUnauthorized) {
         onExpired();
