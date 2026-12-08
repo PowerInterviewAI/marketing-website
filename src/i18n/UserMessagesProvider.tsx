@@ -9,7 +9,7 @@ type UserMessages = Messages['user'];
 const UserMessagesContext = createContext<UserMessages | null>(null);
 
 /**
- * The user-area copy, mounted only by the sign-in and /user layouts. It is kept out of
+ * The user-area copy, mounted only by the sign-in and /account layouts. It is kept out of
  * `LocaleProvider` so the marketing pages do not ship the forms' strings with every request.
  */
 export const UserMessagesProvider: React.FC<{

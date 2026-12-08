@@ -1,8 +1,11 @@
 import { type NextRequest, NextResponse } from 'next/server';
 
-import { ROUTES, isUserAreaPath } from '@/config/routes';
+import { ROUTES, USER_AREA_PREFIX } from '@/config/routes';
 import { DEFAULT_LOCALE, LOCALES, localizePath, stripLocale } from '@/i18n/config';
 import { SIGNED_IN_COOKIE } from '@/lib/api/session';
+
+const isUserAreaPath = (path: string): boolean =>
+  path === USER_AREA_PREFIX || path.startsWith(`${USER_AREA_PREFIX}/`);
 
 /**
  * Locale routing. Every page lives under `src/app/[locale]`, but the default

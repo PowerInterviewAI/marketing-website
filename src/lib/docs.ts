@@ -48,13 +48,8 @@ export function getDocContent(slug: string): string | null {
   return fs.readFileSync(filePath, 'utf-8');
 }
 
-/**
- * Last-modified time of a doc's source file, for the sitemap.
- *
- * The sitemap used to stamp `new Date()` on every URL, so every route claimed
- * to have changed at the moment of the last deploy - a lastmod that moves for
- * pages that didn't change is a signal crawlers learn to ignore.
- */
+// Whether this checkout is a shallow clone, read once: a parentless commit is a shallow clone's
+// cut-off only in one.
 let shallowClone: boolean | undefined;
 
 function isShallowClone(): boolean {

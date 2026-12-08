@@ -38,7 +38,7 @@ export const Field = React.forwardRef<HTMLInputElement, FieldProps>(
             id={inputId}
             aria-invalid={error ? true : undefined}
             aria-describedby={[hintId, errorId].filter(Boolean).join(' ') || undefined}
-            className={trailing ? 'pr-11' : undefined}
+            className={cn(trailing && 'pr-11')}
             {...props}
           />
           {trailing}

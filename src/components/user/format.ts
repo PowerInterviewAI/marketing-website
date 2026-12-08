@@ -32,7 +32,6 @@ export function formatMoney(locale: string, amount: number, currency = 'USD'): s
   }).format(amount);
 }
 
-/** A crypto amount: every digit the provider gave, since a rounded amount underpays. */
 /**
  * NOWPayments codes fuse the token and its network (`usdttrc20`); wallets and exchanges
  * write them apart, as `USDT (TRC20)`.
@@ -45,6 +44,7 @@ export function cryptoTicker(currency: string | null): string {
   return m ? `${m[1].toUpperCase()} (${m[2].toUpperCase()})` : code.toUpperCase();
 }
 
+/** A crypto amount: every digit the provider gave, since a rounded amount underpays. */
 export function formatCrypto(amount: number | null | undefined, currency: string | null): string {
   if (amount === null || amount === undefined) return '';
   return `${amount} ${cryptoTicker(currency)}`.trim();

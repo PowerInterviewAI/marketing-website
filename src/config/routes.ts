@@ -47,9 +47,6 @@ export const AUTH_ROUTES: readonly string[] = [
   ROUTES.appSignIn,
 ];
 
-export const isUserAreaPath = (path: string): boolean =>
-  path === USER_AREA_PREFIX || path.startsWith(`${USER_AREA_PREFIX}/`);
-
 /**
  * Ids of the home page's own sections.
  *
