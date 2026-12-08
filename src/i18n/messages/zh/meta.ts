@@ -50,17 +50,18 @@ export const meta: Meta = {
   howItWorks: {
     title: '使用方法：先练习，再获得实时帮助',
     description:
-      '安装桌面应用，添加简历和职位描述，与 AI 面试官演练，然后加入真实的 Zoom、Meet 或 Teams 通话。',
+      '四步上手：安装 Windows 或 macOS 桌面应用，添加简历和职位描述，与会追问的 AI 面试官演练并获得评分，然后在真实的 Zoom、Meet 或 Teams 通话中获得实时建议。',
   },
   mockInterview: {
     title: 'AI 模拟面试与评分报告',
-    description: '与会大声提问、对单薄回答追问，并给出可导出评分报告的 AI 面试官一起，开口练习。',
+    description:
+      '与 AI 面试官开口练习：它大声提问，对单薄的回答追问，最后给出逐题评分、优缺点和更好的参考回答，报告可导出为 Word 或 Markdown。免费 30 分钟。',
   },
   languages: {
     title: '支持 {count} 种语言的面试',
     /** `{count}` and `{voices}` are derived from src/config/languages.ts. */
     description:
-      '支持 {count} 种语言的面试练习，其中 {voices} 种由 AI 面试官语音提问。查找你的语言，并从 30 分钟免费体验开始。',
+      '用你自己的语言面试：模拟面试和实时帮助支持 {count} 种语言，其中 {voices} 种由 AI 面试官语音提问，其余以文字提问，评分与报告完全相同。查找你的语言，免费 30 分钟。',
   },
   pricing: {
     title: '价格：30 分钟免费，之后无限使用',
@@ -70,7 +71,7 @@ export const meta: Meta = {
   faq: {
     title: '常见问题：模拟面试、实时帮助与价格',
     description:
-      '关于 Power Interview AI 的解答：支持平台、语言、隐私与本地数据、模拟面试、账单与订阅。',
+      '关于 Power Interview AI 的常见问题：支持 Windows 与 macOS、面试语言、隐私与本地数据、模拟面试如何评分、实时帮助如何工作，以及免费 30 分钟和订阅如何计费。',
   },
   team: {
     title: '团队介绍',

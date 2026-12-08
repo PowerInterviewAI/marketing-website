@@ -55,7 +55,7 @@ export const meta: Meta = {
   mockInterview: {
     title: 'AI 模擬面接：採点付きレポート',
     description:
-      '質問を読み上げ、薄い回答に突っ込み、エクスポートできる採点レポートを返す AI 面接官と、声に出して練習できます。',
+      'AI 面接官と声に出して練習：質問を読み上げ、薄い回答には掘り下げて質問し、設問ごとの採点、強みと課題、より良い回答例をまとめたレポートを Word や Markdown で書き出せます。30 分無料。',
   },
   languages: {
     title: '{count} 言語の面接に対応',

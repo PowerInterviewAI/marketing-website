@@ -19,6 +19,11 @@ The complete English reference - product summary, plans, the full language list,
 - [Team](https://www.powerinterviewai.com/team): the developers building Power Interview AI.
 - [Contact](https://www.powerinterviewai.com/#contact): support and community channels (email, GitHub, Telegram, X, Discord).
 
+## Account
+
+- [Account](https://www.powerinterviewai.com/account): sign-in required. Buying or extending a pass, the payment history (including resuming a payment still in progress) and changing the password all happen here, on the website; the desktop app shows the plan and links to these pages. From the app, the browser opens on a confirmation that names the account before it signs in.
+- [Sign up](https://www.powerinterviewai.com/sign-up): create an account with an email code; one account per inbox, so plus-tags and Gmail dots of a registered address are the same account.
+
 ## Documentation
 
 - [Docs index](https://www.powerinterviewai.com/docs): full documentation listing.
