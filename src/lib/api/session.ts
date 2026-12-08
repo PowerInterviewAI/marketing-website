@@ -6,8 +6,10 @@
  * and `src/proxy.ts` send a signed-out visitor to sign-in without a request to the API. It
  * proves nothing: a stale hint meets a 401 on the first API call, which clears it.
  *
- * Plain data and no imports beyond the name: `src/proxy.ts` reads `SIGNED_IN_COOKIE`.
+ * Imports only the import-free `@/i18n/config`: `src/proxy.ts` reads `SIGNED_IN_COOKIE`.
  */
+import { stripLocale } from '@/i18n/config';
+
 export const SIGNED_IN_COOKIE = 'pia_signed_in';
 
 // The backend's session lifetime (SESSION_EXPIRE_HOURS), sliding the same way: the backend counts
@@ -55,7 +57,8 @@ export function safeNextPath(value: string | null | undefined, fallback: string)
     // resolves to `//evil.example`, which the router follows off-site. A path that starts with
     // two slashes (or a slash and a backslash) is never one of ours.
     if (/^\/[/\\]/.test(url.pathname)) return fallback;
-    return url.pathname + url.search + url.hash;
+    // Locale-neutral, since every caller localizes it: `/ru/account` would become `/ru/ru/account`.
+    return stripLocale(url.pathname) + url.search + url.hash;
   } catch {
     return fallback;
   }

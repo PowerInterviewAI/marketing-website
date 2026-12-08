@@ -1,8 +1,9 @@
 import type { PluralForms } from '@/i18n/format';
 
 /**
- * The user area: sign-in, sign-up, password reset, and the signed-in pages under /user.
- * Client Components render all of it, so this namespace is in getClientMessages.
+ * The user area: sign-in, sign-up, password reset, and the signed-in pages under /account.
+ * Client Components render it through `UserMessagesProvider`, which the account and sign-in layouts
+ * mount; only `menu` and `footerLink` are in getClientMessages (as `userChrome`).
  */
 export const user = {
   meta: {

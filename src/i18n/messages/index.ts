@@ -33,7 +33,7 @@ export const getClientMessages = (locale: Locale): ClientMessages => ({
 });
 
 /**
- * The whole user-area namespace, handed to the client only by the sign-in and /user layouts
+ * The whole user-area namespace, handed to the client only by the sign-in and /account layouts
  * (`UserMessagesProvider`), so a marketing page does not carry the forms' copy in its payload.
  */
 export const getUserMessages = (locale: Locale): Messages['user'] => MESSAGES[locale].user;

@@ -159,6 +159,11 @@ const DetailsStep: React.FC<{
   const submit = async (event: React.FormEvent) => {
     event.preventDefault();
     setError(null);
+    // `required` accepts a name of spaces, which the backend then refuses in English.
+    if (!name.trim()) {
+      setError(t.overview.nameRequired);
+      return;
+    }
     if (passwordTooLong(password)) {
       setError(t.errors.passwordTooLong);
       return;

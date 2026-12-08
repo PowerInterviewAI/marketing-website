@@ -1,6 +1,6 @@
 'use client';
 
-import React, { useState } from 'react';
+import React, { useRef, useState } from 'react';
 
 import { LogIn, LogOut, UserRound } from 'lucide-react';
 
@@ -36,16 +36,23 @@ export const UserMenu: React.FC<{ className?: string }> = ({ className }) => {
   const { signOut, pending } = useSignOut();
   const [me, setMe] = useState<Me | null>(null);
 
-  // Who is signed in, fetched the first time the menu opens rather than on every page view:
-  // the header is on every marketing page, and most visits never open it.
+  const loading = useRef(false);
+
+  // Who is signed in, fetched when the menu opens rather than on every page view (the header is
+  // on every marketing page, and most visits never open it), and again on every opening: another
+  // tab may have switched account, or the user renamed themselves, since the last one.
   const loadMe = () => {
-    if (me) return;
+    if (loading.current) return;
+    loading.current = true;
     api
       .me()
       .then(setMe)
       .catch((err: unknown) => {
         // A dead session: drop the hint so the header goes back to "Sign in".
         if (err instanceof ApiError && err.isUnauthorized) markSignedOut();
+      })
+      .finally(() => {
+        loading.current = false;
       });
   };
 
