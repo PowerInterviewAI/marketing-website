@@ -157,14 +157,21 @@ export const AppSignIn: React.FC = () => {
 
   const proceed = () => {
     setStage({ kind: 'signing' });
-    dropCode();
     api
       .exchangeHandoff(code)
       .then(() => {
+        dropCode();
         markSignedIn();
         router.replace(localizePath(locale, next));
       })
-      .catch(() => toSignIn('handoff'));
+      .catch((err: unknown) => {
+        // As for the preview: only a refusal means the link is spent. A network blip, a 5xx or a
+        // 429 leaves the code held, so coming back to this page can still use it.
+        const refused =
+          err instanceof ApiError && err.status >= 400 && err.status < 500 && err.status !== 429;
+        if (refused) dropCode();
+        toSignIn(refused ? 'handoff' : undefined);
+      });
   };
 
   // Not this account: keep whoever is signed in here, or offer a plain sign-in.
