@@ -16,7 +16,6 @@ export const hero: Hero = {
     roles: 'IT뿐 아니라 모든 직무',
     privacyLabel: '개인정보',
     privacy: '전사 내용은 저장되지 않음',
-    badgeAlt: 'PeerPush의 Power Interview AI 평점',
   },
 
   download: {

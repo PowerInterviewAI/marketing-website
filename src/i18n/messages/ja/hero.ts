@@ -16,7 +16,6 @@ export const hero: Hero = {
     roles: 'IT 以外のどんな職種にも',
     privacyLabel: 'プライバシー',
     privacy: '文字起こしは保存されません',
-    badgeAlt: 'PeerPush での Power Interview AI の評価',
   },
 
   download: {

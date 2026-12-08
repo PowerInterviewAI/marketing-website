@@ -16,7 +16,6 @@ export const hero: Hero = {
     roles: '任何岗位，不只是技术岗',
     privacyLabel: '隐私',
     privacy: '转录内容从不保存',
-    badgeAlt: 'Power Interview AI 在 PeerPush 上的评分',
   },
 
   download: {

@@ -15,7 +15,6 @@ export const hero = {
     roles: 'Any role, not just tech',
     privacyLabel: 'Privacy',
     privacy: 'Transcripts never persisted',
-    badgeAlt: 'Power Interview AI rating on PeerPush',
   },
 
   download: {

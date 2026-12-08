@@ -52,24 +52,6 @@ export const ProofBar: React.FC = () => {
             {t.privacy}
           </Fact>
         </dl>
-
-        <a
-          href="https://peerpush.net/p/power-interview-ai"
-          target="_blank"
-          rel="noopener"
-          className="w-fit shrink-0 opacity-90 transition-opacity hover:opacity-100"
-        >
-          {/* Third-party live rating, so it bypasses image optimization. */}
-          <img
-            src="https://peerpush.net/p/power-interview-ai/rating-badge.png"
-            alt={t.badgeAlt}
-            width={680}
-            height={130}
-            loading="lazy"
-            decoding="async"
-            className="h-14 w-auto"
-          />
-        </a>
       </Container>
     </div>
   );
