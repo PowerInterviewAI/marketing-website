@@ -58,7 +58,12 @@ export const CodeStep: React.FC<{
     }
   };
 
+  // Disabled while in flight: a double click otherwise sends two emails and spends the
+  // per-caller rate limit twice.
+  const [resending, setResending] = useState(false);
   const resend = async () => {
+    if (resending) return;
+    setResending(true);
     setError(null);
     setInfo(null);
     try {
@@ -67,6 +72,8 @@ export const CodeStep: React.FC<{
       setInfo(t.signUp.resent);
     } catch (err) {
       setError(errorMessage(t, err));
+    } finally {
+      setResending(false);
     }
   };
 
@@ -110,7 +117,7 @@ export const CodeStep: React.FC<{
         <button
           type="button"
           onClick={resend}
-          disabled={!cooldown.ready}
+          disabled={!cooldown.ready || resending}
           className="rounded font-medium text-primary underline-offset-4 hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring disabled:cursor-not-allowed disabled:text-muted-foreground disabled:no-underline"
         >
           {cooldown.ready ? t.signUp.resend : format(t.signUp.resendIn, { seconds: cooldown.left })}

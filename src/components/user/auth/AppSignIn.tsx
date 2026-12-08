@@ -10,8 +10,8 @@ import { ROUTES } from '@/config/routes';
 import { useLocale } from '@/i18n/LocaleProvider';
 import { useUserMessages } from '@/i18n/UserMessagesProvider';
 import { localizePath } from '@/i18n/config';
-import { api } from '@/lib/api/client';
-import { markSignedIn, safeNextPath } from '@/lib/api/session';
+import { ApiError, api } from '@/lib/api/client';
+import { markSignedIn, markSignedOut, safeNextPath } from '@/lib/api/session';
 
 import { formatNodes } from '../formatNodes';
 import { AuthCard } from './AuthCard';
@@ -68,7 +68,11 @@ export const AppSignIn: React.FC = () => {
       api.previewHandoff(code),
       api.me().then(
         (me) => me.email,
-        () => null
+        (err: unknown) => {
+          // A stale hint would keep offering a user menu for a session that is gone.
+          if (err instanceof ApiError && err.isUnauthorized) markSignedOut();
+          return null;
+        }
       ),
     ])
       .then(([{ email }, current]) => {
@@ -80,7 +84,12 @@ export const AppSignIn: React.FC = () => {
         }
         setStage({ kind: 'confirm', code, email, current });
       })
-      .catch(() => toSignIn('handoff'));
+      // Only a refused code is "the link expired"; an unreachable server is not the link's fault.
+      .catch((err: unknown) =>
+        toSignIn(
+          err instanceof ApiError && err.status >= 400 && err.status < 500 ? 'handoff' : undefined
+        )
+      );
   }, [next, locale, router, toSignIn]);
 
   if (stage.kind !== 'confirm') {

@@ -14,8 +14,9 @@ import { cn } from '@/lib/utils';
  *
  * Each item is a real `<a hreflang>` rather than a button that sets a cookie,
  * so the translation is a URL a reader can copy and a crawler can follow. The
- * hash is read after mount (the server never sees it) so switching language on
- * `/#pricing` stays on Pricing instead of snapping back to the top.
+ * query string and hash are read after mount (the server never sees the hash) so switching
+ * language on `/#pricing` stays on Pricing, and on `/sign-in?next=...` keeps where the reader was
+ * going instead of dropping it. The server-rendered links carry neither, so crawlers see clean URLs.
  *
  * A native `<details>` rather than a scripted menu: nine languages no longer fit
  * the inline EN | RU toggle this replaced, and `<details>` keeps the links in the
@@ -34,7 +35,7 @@ export const LanguageSwitcher: React.FC<{ className?: string }> = ({ className }
   const ref = useRef<HTMLDetailsElement>(null);
 
   useEffect(() => {
-    const update = () => setHash(window.location.hash);
+    const update = () => setHash(window.location.search + window.location.hash);
     update();
     window.addEventListener('hashchange', update);
     return () => window.removeEventListener('hashchange', update);
