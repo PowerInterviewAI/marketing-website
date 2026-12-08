@@ -34,7 +34,7 @@ export const ROUTES = {
 } as const;
 
 /**
- * Pages behind a sign-in. Never in the sitemap, disallowed in robots.ts and `noindex`: they
+ * Pages behind a sign-in. Never in the sitemap and `noindex` (not disallowed in robots.ts, which would hide the noindex): they
  * render the same empty shell to every crawler.
  */
 export const USER_AREA_PREFIX = ROUTES.user;
