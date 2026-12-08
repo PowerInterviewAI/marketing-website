@@ -91,6 +91,7 @@ export const SignUpForm: React.FC = () => {
           code={code}
           onDone={finish}
           onCreated={() => toSignIn('created')}
+          onCodeExpired={() => setStep('code')}
         />
       )}
     </AuthCard>
@@ -147,7 +148,9 @@ const DetailsStep: React.FC<{
   code: string;
   onDone: () => void;
   onCreated: () => void;
-}> = ({ email, code, onDone, onCreated }) => {
+  /** The verified code ran out while the form was being filled in: back to where a new one is sent. */
+  onCodeExpired: () => void;
+}> = ({ email, code, onDone, onCreated, onCodeExpired }) => {
   const t = useUserMessages();
   const [name, setName] = useState('');
   const [password, setPassword] = useState('');
@@ -177,6 +180,8 @@ const DetailsStep: React.FC<{
     try {
       await api.signup(name.trim(), email, password, code);
     } catch (err) {
+      if (err instanceof ApiError && err.code === 'INVALID_VERIFICATION_CODE')
+        return onCodeExpired();
       setError(errorMessage(t, err));
       setPending(false);
       return;

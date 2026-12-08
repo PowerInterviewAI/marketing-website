@@ -81,6 +81,7 @@ export const ForgotPasswordForm: React.FC = () => {
           code={code}
           onDone={finish}
           onPasswordSet={() => toSignIn('reset')}
+          onCodeExpired={() => setStep('code')}
         />
       )}
     </AuthCard>
@@ -137,7 +138,9 @@ const PasswordStep: React.FC<{
   code: string;
   onDone: () => void;
   onPasswordSet: () => void;
-}> = ({ email, code, onDone, onPasswordSet }) => {
+  /** The verified code ran out while the password was being chosen: back to where a new one is sent. */
+  onCodeExpired: () => void;
+}> = ({ email, code, onDone, onPasswordSet, onCodeExpired }) => {
   const t = useUserMessages();
   const [password, setPassword] = useState('');
   const [confirm, setConfirm] = useState('');
@@ -161,9 +164,8 @@ const PasswordStep: React.FC<{
     try {
       await api.resetPassword(email, code, password);
     } catch (err) {
-      setError(
-        err instanceof ApiError && err.isUnauthorized ? t.forgot.invalidCode : errorMessage(t, err)
-      );
+      if (err instanceof ApiError && err.isUnauthorized) return onCodeExpired();
+      setError(errorMessage(t, err));
       setPending(false);
       return;
     }
