@@ -27,6 +27,8 @@ export function useAuthRedirect({ forward = true }: { forward?: boolean } = {}) 
   const expired = reason === 'expired';
   /** Sent here by /app-sign-in when the code from the desktop app did not work. */
   const fromApp = reason === 'handoff';
+  /** Sent here by /app-sign-in when the code could not be checked (offline, a 5xx, a 429). */
+  const fromAppRetry = reason === 'handoff-retry';
   /** The account was created (or the password reset) but the automatic sign-in after it failed. */
   const created = reason === 'created';
   const passwordUpdated = reason === 'reset';
@@ -37,7 +39,10 @@ export function useAuthRedirect({ forward = true }: { forward?: boolean } = {}) 
   }, [router, locale, next]);
 
   useEffect(() => {
-    if (!forward || expired || fromApp || !isMarkedSignedIn()) return;
+    // Only a plain visit forwards. Every reason means the reader was sent here to sign in: from
+    // the desktop app (which may be on another account than this browser), from "Not you", or
+    // after a step that already says what happened.
+    if (!forward || reason || !isMarkedSignedIn()) return;
     let cancelled = false;
     api
       .me()
@@ -52,7 +57,7 @@ export function useAuthRedirect({ forward = true }: { forward?: boolean } = {}) 
     return () => {
       cancelled = true;
     };
-  }, [forward, expired, fromApp, router, locale, next]);
+  }, [forward, reason, router, locale, next]);
 
   /** `?next=...` for links between the auth pages, so the destination survives switching. */
   const carry = params.get('next') ? `?next=${encodeURIComponent(next)}` : '';
@@ -71,5 +76,15 @@ export function useAuthRedirect({ forward = true }: { forward?: boolean } = {}) 
     [params, next, router, locale]
   );
 
-  return { finish, next, expired, fromApp, created, passwordUpdated, carry, toSignIn };
+  return {
+    finish,
+    next,
+    expired,
+    fromApp,
+    fromAppRetry,
+    created,
+    passwordUpdated,
+    carry,
+    toSignIn,
+  };
 }

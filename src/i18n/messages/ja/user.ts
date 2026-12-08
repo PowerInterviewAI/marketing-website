@@ -41,6 +41,13 @@ export const user: User = {
     sessionExpired: 'セッションの有効期限が切れました。もう一度ログインしてください。',
     loadFailed: '読み込めませんでした。もう一度お試しください。',
     retry: '再試行',
+    invalidCredentials: 'メールアドレスまたはパスワードが正しくありません。',
+    inactiveAccount: 'このアカウントは無効です。サポートにお問い合わせください。',
+    invalidCode:
+      'コードが間違っているか、有効期限が切れています。新しいコードをリクエストしてください。',
+    disposableEmail:
+      '一時的なメールアドレスや使い捨てのメールアドレスは使用できません。普段お使いのメールアドレスを使用してください。',
+    currentPasswordWrong: '現在のパスワードが正しくありません。',
   },
   authLayout: {
     backHome: 'ホームに戻る',
@@ -56,6 +63,8 @@ export const user: User = {
     noAccount: 'アカウントをお持ちでないですか？',
     createAccount: '作成する',
     fromAppExpired: 'アプリからのリンクの有効期限が切れました。続けるにはログインしてください。',
+    fromAppRetry:
+      'アプリからのリンクを今は確認できませんでした。続けるにはログインするか、アプリからもう一度開いてください。',
     accountReady: 'アカウントの準備ができました。ログインして続けてください。',
     passwordUpdated: 'パスワードを更新しました。新しいパスワードでログインしてください。',
   },

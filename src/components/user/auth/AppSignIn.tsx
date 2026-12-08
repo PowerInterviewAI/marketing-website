@@ -134,7 +134,7 @@ export const AppSignIn: React.FC = () => {
         const refused =
           err instanceof ApiError && err.status >= 400 && err.status < 500 && err.status !== 429;
         if (refused) dropCode();
-        toSignIn(refused ? 'handoff' : undefined);
+        toSignIn(refused ? 'handoff' : 'handoff-retry');
       });
   }, [next, locale, router, toSignIn]);
 
@@ -170,14 +170,14 @@ export const AppSignIn: React.FC = () => {
         const refused =
           err instanceof ApiError && err.status >= 400 && err.status < 500 && err.status !== 429;
         if (refused) dropCode();
-        toSignIn(refused ? 'handoff' : undefined);
+        toSignIn(refused ? 'handoff' : 'handoff-retry');
       });
   };
 
   // Not this account: keep whoever is signed in here, or offer a plain sign-in.
   const cancel = () => {
     dropCode();
-    if (!current) return toSignIn();
+    if (!current) return toSignIn('switch');
     markSignedIn();
     router.replace(localizePath(locale, next));
   };

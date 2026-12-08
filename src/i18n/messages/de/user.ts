@@ -41,6 +41,12 @@ export const user: User = {
     sessionExpired: 'Deine Sitzung ist abgelaufen. Bitte melde dich erneut an.',
     loadFailed: 'Das konnte nicht geladen werden. Bitte versuche es erneut.',
     retry: 'Erneut versuchen',
+    invalidCredentials: 'E-Mail-Adresse oder Passwort ist falsch.',
+    inactiveAccount: 'Dieses Konto ist deaktiviert. Bitte wende dich an den Support.',
+    invalidCode: 'Der Code ist falsch oder abgelaufen. Fordere einen neuen an.',
+    disposableEmail:
+      'Temporäre oder Wegwerf-E-Mail-Adressen werden nicht akzeptiert. Bitte verwende eine dauerhafte E-Mail-Adresse.',
+    currentPasswordWrong: 'Dein aktuelles Passwort ist falsch.',
   },
   authLayout: {
     backHome: 'Zur Startseite',
@@ -56,6 +62,8 @@ export const user: User = {
     noAccount: 'Noch kein Konto?',
     createAccount: 'Jetzt erstellen',
     fromAppExpired: 'Der Link aus der App ist abgelaufen. Melde dich an, um fortzufahren.',
+    fromAppRetry:
+      'Der Link aus der App ließ sich gerade nicht prüfen. Melde dich an, um fortzufahren, oder öffne ihn erneut aus der App.',
     accountReady: 'Dein Konto ist eingerichtet. Melde dich an, um fortzufahren.',
     passwordUpdated: 'Dein Passwort wurde geändert. Melde dich mit dem neuen Passwort an.',
   },

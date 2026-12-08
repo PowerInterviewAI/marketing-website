@@ -41,6 +41,12 @@ export const user: User = {
     sessionExpired: '세션이 만료되었습니다. 다시 로그인해 주세요.',
     loadFailed: '불러오지 못했습니다. 다시 시도해 주세요.',
     retry: '다시 시도',
+    invalidCredentials: '이메일 또는 비밀번호가 올바르지 않습니다.',
+    inactiveAccount: '이 계정은 비활성화되었습니다. 지원팀에 문의하세요.',
+    invalidCode: '코드가 틀렸거나 만료되었습니다. 새 코드를 요청하세요.',
+    disposableEmail:
+      '임시 또는 일회용 이메일 주소는 사용할 수 없습니다. 계속 사용하는 이메일 주소를 입력하세요.',
+    currentPasswordWrong: '현재 비밀번호가 올바르지 않습니다.',
   },
   authLayout: {
     backHome: '홈으로',
@@ -56,6 +62,8 @@ export const user: User = {
     noAccount: '계정이 없으신가요?',
     createAccount: '만들기',
     fromAppExpired: '앱에서 연 링크가 만료되었습니다. 계속하려면 로그인하세요.',
+    fromAppRetry:
+      '지금은 앱에서 연 링크를 확인할 수 없습니다. 계속하려면 로그인하거나 앱에서 다시 여세요.',
     accountReady: '계정이 준비되었습니다. 로그인해서 계속하세요.',
     passwordUpdated: '비밀번호가 변경되었습니다. 새 비밀번호로 로그인하세요.',
   },

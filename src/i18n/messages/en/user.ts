@@ -46,6 +46,12 @@ export const user = {
     sessionExpired: 'Your session has expired. Please sign in again.',
     loadFailed: "We couldn't load this. Please try again.",
     retry: 'Try again',
+    invalidCredentials: 'Incorrect email or password.',
+    inactiveAccount: 'This account is inactive. Please contact support.',
+    invalidCode: 'That code is wrong or has expired. Request a new one.',
+    disposableEmail:
+      'Temporary or disposable email addresses are not accepted. Please use a permanent email address.',
+    currentPasswordWrong: 'Your current password is incorrect.',
   },
   authLayout: {
     backHome: 'Back to home',
@@ -61,6 +67,8 @@ export const user = {
     noAccount: "Don't have an account?",
     createAccount: 'Create one',
     fromAppExpired: 'That link from the app has expired. Sign in to continue.',
+    fromAppRetry:
+      'We could not check the link from the app just now. Sign in to continue, or open it again from the app.',
     accountReady: 'Your account is ready. Sign in to continue.',
     passwordUpdated: 'Your password has been updated. Sign in with your new password.',
   },

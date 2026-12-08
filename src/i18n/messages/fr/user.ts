@@ -41,6 +41,12 @@ export const user: User = {
     sessionExpired: 'Votre session a expiré. Veuillez vous reconnecter.',
     loadFailed: 'Impossible de charger ces données. Veuillez réessayer.',
     retry: 'Réessayer',
+    invalidCredentials: 'E-mail ou mot de passe incorrect.',
+    inactiveAccount: 'Ce compte est désactivé. Veuillez contacter le support.',
+    invalidCode: 'Ce code est erroné ou a expiré. Demandez-en un nouveau.',
+    disposableEmail:
+      'Les adresses e-mail temporaires ou jetables ne sont pas acceptées. Utilisez une adresse permanente.',
+    currentPasswordWrong: 'Votre mot de passe actuel est incorrect.',
   },
   authLayout: {
     backHome: "Retour à l'accueil",
@@ -56,6 +62,8 @@ export const user: User = {
     noAccount: 'Pas encore de compte ?',
     createAccount: 'Créer un compte',
     fromAppExpired: "Le lien de l'application a expiré. Connectez-vous pour continuer.",
+    fromAppRetry:
+      'Impossible de vérifier le lien de l’application pour le moment. Connectez-vous pour continuer, ou rouvrez-le depuis l’application.',
     accountReady: 'Votre compte est prêt. Connectez-vous pour continuer.',
     passwordUpdated: 'Votre mot de passe a été mis à jour. Connectez-vous avec le nouveau.',
   },

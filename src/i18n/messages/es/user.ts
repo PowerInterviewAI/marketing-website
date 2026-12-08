@@ -41,6 +41,12 @@ export const user: User = {
     sessionExpired: 'Tu sesión ha caducado. Vuelve a iniciar sesión.',
     loadFailed: 'No pudimos cargar esto. Inténtalo de nuevo.',
     retry: 'Reintentar',
+    invalidCredentials: 'Correo o contraseña incorrectos.',
+    inactiveAccount: 'Esta cuenta está inactiva. Ponte en contacto con soporte.',
+    invalidCode: 'El código es incorrecto o ha caducado. Solicita uno nuevo.',
+    disposableEmail:
+      'No se aceptan direcciones de correo temporales o desechables. Usa una dirección permanente.',
+    currentPasswordWrong: 'Tu contraseña actual es incorrecta.',
   },
   authLayout: {
     backHome: 'Volver al inicio',
@@ -56,6 +62,8 @@ export const user: User = {
     noAccount: '¿No tienes cuenta?',
     createAccount: 'Crea una',
     fromAppExpired: 'El enlace de la app ha caducado. Inicia sesión para continuar.',
+    fromAppRetry:
+      'Ahora mismo no pudimos comprobar el enlace de la app. Inicia sesión para continuar o vuelve a abrirlo desde la app.',
     accountReady: 'Tu cuenta está lista. Inicia sesión para continuar.',
     passwordUpdated: 'Tu contraseña se ha actualizado. Inicia sesión con la nueva contraseña.',
   },

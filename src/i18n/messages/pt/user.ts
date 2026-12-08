@@ -41,6 +41,12 @@ export const user: User = {
     sessionExpired: 'Sua sessão expirou. Entre novamente.',
     loadFailed: 'Não foi possível carregar. Tente novamente.',
     retry: 'Tentar novamente',
+    invalidCredentials: 'E-mail ou senha incorretos.',
+    inactiveAccount: 'Esta conta está inativa. Entre em contato com o suporte.',
+    invalidCode: 'O código está errado ou expirou. Peça um novo.',
+    disposableEmail:
+      'Endereços de e-mail temporários ou descartáveis não são aceitos. Use um endereço permanente.',
+    currentPasswordWrong: 'Sua senha atual está incorreta.',
   },
   authLayout: {
     backHome: 'Voltar ao início',
@@ -56,6 +62,8 @@ export const user: User = {
     noAccount: 'Não tem conta?',
     createAccount: 'Crie uma',
     fromAppExpired: 'O link do app expirou. Entre para continuar.',
+    fromAppRetry:
+      'Não foi possível verificar o link do app agora. Entre para continuar ou abra-o de novo pelo app.',
     accountReady: 'Sua conta está pronta. Entre para continuar.',
     passwordUpdated: 'Sua senha foi atualizada. Entre com a nova senha.',
   },
