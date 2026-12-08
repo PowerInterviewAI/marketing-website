@@ -26,6 +26,10 @@ export const OverviewView: React.FC = () => {
   const t = useUserMessages();
   const me = useApi(api.me);
   const credits = useApi(api.credits);
+  // The account as the rename answered it: shown at once, with no second request that could fail
+  // and replace a successful rename with a load error.
+  const [renamed, setRenamed] = useState<Me | null>(null);
+  const account = renamed ?? me.data;
 
   return (
     <div className="flex flex-col gap-6">
@@ -41,10 +45,10 @@ export const OverviewView: React.FC = () => {
 
       <div className="grid gap-6 md:grid-cols-2">
         <DownloadCard />
-        {me.error ? (
+        {account ? (
+          <DetailsCard me={account} onRenamed={setRenamed} />
+        ) : me.error ? (
           <LoadError error={me.error} onRetry={me.reload} />
-        ) : me.data ? (
-          <DetailsCard me={me.data} onRenamed={me.reload} />
         ) : (
           <Skeleton className="h-40 rounded-2xl" />
         )}
@@ -73,7 +77,7 @@ const DownloadCard: React.FC = () => {
   );
 };
 
-const DetailsCard: React.FC<{ me: Me; onRenamed: () => void }> = ({ me, onRenamed }) => {
+const DetailsCard: React.FC<{ me: Me; onRenamed: (me: Me) => void }> = ({ me, onRenamed }) => {
   const t = useUserMessages();
   const locale = useLocale();
   return (
@@ -93,7 +97,7 @@ const DetailsCard: React.FC<{ me: Me; onRenamed: () => void }> = ({ me, onRename
  * The name, editable in place: Edit turns the row into a field with Save and Cancel, Escape
  * cancels, and the saved name comes back from the API so the greeting and the row agree.
  */
-const NameRow: React.FC<{ name: string; onRenamed: () => void }> = ({ name, onRenamed }) => {
+const NameRow: React.FC<{ name: string; onRenamed: (me: Me) => void }> = ({ name, onRenamed }) => {
   const t = useUserMessages();
   const onExpired = useSessionExpired();
   const [editing, setEditing] = useState(false);
@@ -138,8 +142,7 @@ const NameRow: React.FC<{ name: string; onRenamed: () => void }> = ({ name, onRe
     setPending(true);
     setError(null);
     try {
-      await api.updateUsername(next);
-      onRenamed();
+      onRenamed(await api.updateUsername(next));
       setSaved(true);
       close();
     } catch (err) {

@@ -59,7 +59,8 @@ export const UserMenu: React.FC<{ className?: string }> = ({ className }) => {
   };
 
   if (signedIn === null) {
-    return <span className={cn('inline-block h-9 w-20', className)} aria-hidden="true" />;
+    // The signed-in trigger's size, so the header does not shift when the hint resolves.
+    return <span className={cn('inline-block size-10', className)} aria-hidden="true" />;
   }
 
   if (!signedIn) {

@@ -21,7 +21,7 @@ The complete English reference - product summary, plans, the full language list,
 
 ## Account
 
-- [Account](https://www.powerinterviewai.com/account): sign-in required. Buying or extending a pass, the payment history (including resuming a payment still in progress) and changing the password all happen here, on the website; the desktop app shows the plan and links to these pages. From the app, the browser opens on a confirmation that names the account before it signs in.
+- [Account](https://www.powerinterviewai.com/account): sign-in required. Buying or extending a pass, the payment history (including resuming a payment still in progress) and changing the password all happen here, on the website; the desktop app shows the plan and links to these pages. From the app, the browser opens on a confirmation that names the account before it signs in, unless it is already signed in to that same account.
 - [Sign up](https://www.powerinterviewai.com/sign-up): create an account with an email code; one account per inbox, so plus-tags and Gmail dots of a registered address are the same account.
 
 ## Documentation

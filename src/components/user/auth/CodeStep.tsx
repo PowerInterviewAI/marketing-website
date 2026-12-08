@@ -94,7 +94,7 @@ export const CodeStep: React.FC<{
           autoFocus
           required
           rows={3}
-          className="font-mono text-xs sm:text-xs"
+          className="font-mono text-base sm:text-xs"
           placeholder={t.signUp.codePlaceholder}
           aria-describedby={`${id}-notice`}
           value={code}

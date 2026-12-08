@@ -45,7 +45,6 @@ export function cryptoTicker(currency: string | null): string {
   return m ? `${m[1].toUpperCase()} (${m[2].toUpperCase()})` : code.toUpperCase();
 }
 
-/** A crypto amount: every digit the provider gave, since a rounded amount underpays. */
 /**
  * A crypto amount with every digit and never in exponent form: `String(0.0000005)` is `5e-7`,
  * which a wallet will not take from a copied amount or a payment URI.
