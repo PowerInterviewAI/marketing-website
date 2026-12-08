@@ -21,7 +21,7 @@ export const user: User = {
     signOut: '로그아웃',
   },
   fields: {
-    passwordHint: '8자 이상.',
+    passwordHint: '{min}자 이상.',
     email: '이메일',
     password: '비밀번호',
     newPassword: '새 비밀번호',
@@ -113,6 +113,8 @@ export const user: User = {
     confirmBody: '데스크톱 앱이 이 브라우저를 {email}(으)로 로그인하려고 합니다.',
     switchNote:
       '이 브라우저는 {current}(으)로 로그인되어 있습니다. 계속하면 {email}(으)로 전환됩니다.',
+    unknownCurrent:
+      '이 브라우저가 다른 계정으로 로그인되어 있는지 확인하지 못했습니다. 계속하면 {email}(으)로 로그인됩니다.',
     continue: '계속',
     stay: '현재 계정 유지',
     notYou: '본인이 아닌가요? 로그인하기',
@@ -157,7 +159,7 @@ export const user: User = {
     saving: '저장 중...',
     nameSaved: '이름이 변경되었습니다.',
     nameRequired: '이름을 입력하세요.',
-    nameHint: '최대 64자. 로그인 이메일은 그대로입니다.',
+    nameHint: '최대 {max}자. 로그인 이메일은 그대로입니다.',
   },
   plans: {
     monthly: '월간',
@@ -217,6 +219,7 @@ export const user: User = {
     title: '{plan} 패스',
     close: '닫기',
     buyingFor: '{email} 계정으로 구매합니다.',
+    buyingForUnknown: '어떤 계정인지 확인하지 못했습니다. 결제하기 전에 계정에서 확인하세요.',
     notYou: '본인이 아닌가요? 계정 전환',
     summary: '{months} {price}',
     months: { one: '{count}개월', other: '{count}개월' },

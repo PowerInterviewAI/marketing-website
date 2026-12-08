@@ -105,6 +105,8 @@ export const FUNDS_RECEIVED_STATUSES: readonly string[] = ['confirming', 'confir
 
 /** Mirrors the backend's MIN_PASSWORD_LENGTH for a password being set (sign-up, reset, change). */
 export const MIN_PASSWORD_LENGTH = 8;
+/** The backend's MAX_USERNAME_LENGTH, applied at signup and rename. */
+export const MAX_USERNAME_LENGTH = 64;
 
 /** bcrypt reads only the first 72 bytes; the backend refuses a new password longer than that. */
 export const MAX_PASSWORD_BYTES = 72;

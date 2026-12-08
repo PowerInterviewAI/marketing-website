@@ -21,7 +21,7 @@ export const user: User = {
     signOut: 'Se déconnecter',
   },
   fields: {
-    passwordHint: 'Au moins 8 caractères.',
+    passwordHint: 'Au moins {min} caractères.',
     email: 'E-mail',
     password: 'Mot de passe',
     newPassword: 'Nouveau mot de passe',
@@ -113,6 +113,8 @@ export const user: User = {
     confirmBody: "L'application de bureau connecte ce navigateur en tant que {email}.",
     switchNote:
       'Ce navigateur est connecté en tant que {current}. Continuer le fera passer à {email}.',
+    unknownCurrent:
+      'Impossible de vérifier si ce navigateur est connecté à un autre compte. Continuer le connecte en tant que {email}.',
     continue: 'Continuer',
     stay: 'Rester connecté ainsi',
     notYou: "Ce n'est pas vous ? Connectez-vous",
@@ -160,7 +162,7 @@ export const user: User = {
     saving: 'Enregistrement...',
     nameSaved: 'Nom mis à jour.',
     nameRequired: 'Saisissez votre nom.',
-    nameHint: '64 caractères maximum. Votre e-mail de connexion ne change pas.',
+    nameHint: '{max} caractères maximum. Votre e-mail de connexion ne change pas.',
   },
   plans: {
     monthly: 'mensuel',
@@ -221,6 +223,8 @@ export const user: User = {
     title: 'Pass {plan}',
     close: 'Fermer',
     buyingFor: 'Achat pour {email}.',
+    buyingForUnknown:
+      'Impossible de confirmer de quel compte il s’agit. Vérifiez-le dans Compte avant de payer.',
     notYou: 'Ce n’est pas vous ? Changer de compte',
     summary: '{price} pour {months}',
     months: { one: '{count} mois', other: '{count} mois' },

@@ -45,6 +45,7 @@ import {
   formatCountdown,
   formatDate,
   formatMoney,
+  plainAmount,
   planName,
   statusLabel,
 } from '../format';
@@ -83,7 +84,7 @@ const BIP21_SCHEMES: Record<string, string> = {
 
 function paymentQrValue(currency: string, address: string, amount: number): string {
   const scheme = BIP21_SCHEMES[currency.toLowerCase()];
-  return scheme ? `${scheme}:${address}?amount=${amount}` : address;
+  return scheme ? `${scheme}:${address}?amount=${plainAmount(amount)}` : address;
 }
 
 export const CheckoutDialog: React.FC<{
@@ -389,6 +390,7 @@ const BuyingFor: React.FC<{ plan: PassPlan }> = ({ plan }) => {
   const locale = useLocale();
   const router = useRouter();
   const [email, setEmail] = useState<string | null>(null);
+  const [unknown, setUnknown] = useState(false);
   const [switching, setSwitching] = useState(false);
 
   useEffect(() => {
@@ -398,8 +400,10 @@ const BuyingFor: React.FC<{ plan: PassPlan }> = ({ plan }) => {
       .then((me) => {
         if (!cancelled) setEmail(me.email);
       })
-      .catch(() => {
-        // The order request reports a dead session on its own; this line is only a label.
+      .catch((err: unknown) => {
+        // A dead session is the order request's to report. Anything else leaves the account
+        // unnamed, which this line says rather than going quiet before a payment.
+        if (!cancelled && !(err instanceof ApiError && err.isUnauthorized)) setUnknown(true);
       });
     return () => {
       cancelled = true;
@@ -418,6 +422,9 @@ const BuyingFor: React.FC<{ plan: PassPlan }> = ({ plan }) => {
     router.replace(`${localizePath(locale, ROUTES.signIn)}?${new URLSearchParams({ next })}`);
   };
 
+  if (!email && unknown) {
+    return <p className="text-sm text-amber-600 dark:text-amber-400">{t.buyingForUnknown}</p>;
+  }
   if (!email) return <p className="h-5" aria-hidden="true" />;
   const [before, after = ''] = t.buyingFor.split('{email}');
   return (
@@ -623,7 +630,7 @@ const PayStep: React.FC<{
               <p className="text-sm font-medium">{t.checkout.payTitle}</p>
               <CopyRow
                 label={t.checkout.amount}
-                value={`${payment.pay_amount}`}
+                value={plainAmount(payment.pay_amount)}
                 suffix={currency}
               />
               <CopyRow label={t.checkout.address} value={payment.pay_address} mono />

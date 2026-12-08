@@ -69,6 +69,18 @@ async function toApiError(response: Response): Promise<ApiError> {
   return new ApiError(response.status, code, message);
 }
 
+/**
+ * Calls the backend answers only for a live session, which each one slides: the hint follows them.
+ * The public auth steps and the currency list answer anyone, so they say nothing about a session.
+ */
+function slidesSession(path: string): boolean {
+  return (
+    path.startsWith('/api/users/') ||
+    path === '/api/auth/change-password' ||
+    (path.startsWith('/api/payment/') && path !== '/api/payment/currencies')
+  );
+}
+
 async function request<T>(
   method: 'GET' | 'POST' | 'PATCH',
   path: string,
@@ -87,7 +99,7 @@ async function request<T>(
     throw new ApiError(0, 'NETWORK_ERROR', 'Network error');
   }
   if (!response.ok) throw await toApiError(response);
-  refreshSignedIn();
+  if (slidesSession(path)) refreshSignedIn();
   if (response.status === 204) return undefined as T;
   const text = await response.text();
   if (!text) return undefined as T;

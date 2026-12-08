@@ -46,9 +46,17 @@ export function cryptoTicker(currency: string | null): string {
 }
 
 /** A crypto amount: every digit the provider gave, since a rounded amount underpays. */
+/**
+ * A crypto amount with every digit and never in exponent form: `String(0.0000005)` is `5e-7`,
+ * which a wallet will not take from a copied amount or a payment URI.
+ */
+export function plainAmount(amount: number): string {
+  return amount.toLocaleString('en-US', { useGrouping: false, maximumFractionDigits: 20 });
+}
+
 export function formatCrypto(amount: number | null | undefined, currency: string | null): string {
   if (amount === null || amount === undefined) return '';
-  return `${amount} ${cryptoTicker(currency)}`.trim();
+  return `${plainAmount(amount)} ${cryptoTicker(currency)}`.trim();
 }
 
 export function planName(t: UserCopy, plan: PaymentPlan | string | null | undefined): string {

@@ -18,8 +18,8 @@ export const SIGNED_IN_COOKIE = 'pia_signed_in';
 const MAX_AGE_SECONDS = 7 * 24 * 60 * 60;
 
 /**
- * Renews the hint after any request the API answered, if it is set: the backend's session slides
- * with every request, so this must too, or a reader who only opens the header menu for a week is
+ * Renews the hint after a request only a live session gets answered, if it is set: the backend's
+ * session slides with every such request, so this must too, or a reader who only opens the header menu for a week is
  * sent to sign-in with a live session. Quiet, since nothing changed that a listener cares about.
  */
 export function refreshSignedIn(): void {

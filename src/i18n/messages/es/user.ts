@@ -21,7 +21,7 @@ export const user: User = {
     signOut: 'Cerrar sesión',
   },
   fields: {
-    passwordHint: 'Al menos 8 caracteres.',
+    passwordHint: 'Al menos {min} caracteres.',
     email: 'Correo electrónico',
     password: 'Contraseña',
     newPassword: 'Nueva contraseña',
@@ -114,6 +114,8 @@ export const user: User = {
       'La aplicación de escritorio está iniciando sesión en este navegador como {email}.',
     switchNote:
       'Este navegador tiene la sesión iniciada como {current}. Si continúas, cambiará a {email}.',
+    unknownCurrent:
+      'No pudimos comprobar si este navegador tiene otra cuenta iniciada. Si continúas, iniciará sesión como {email}.',
     continue: 'Continuar',
     stay: 'Mantener la sesión actual',
     notYou: '¿No eres tú? Inicia sesión',
@@ -159,7 +161,7 @@ export const user: User = {
     saving: 'Guardando...',
     nameSaved: 'Nombre actualizado.',
     nameRequired: 'Escribe tu nombre.',
-    nameHint: 'Hasta 64 caracteres. Tu correo de acceso no cambia.',
+    nameHint: 'Hasta {max} caracteres. Tu correo de acceso no cambia.',
   },
   plans: {
     monthly: 'mensual',
@@ -219,6 +221,8 @@ export const user: User = {
     title: 'Pase {plan}',
     close: 'Cerrar',
     buyingFor: 'Compra para {email}.',
+    buyingForUnknown:
+      'No pudimos confirmar de qué cuenta se trata. Revísala en Cuenta antes de pagar.',
     notYou: '¿No eres tú? Cambia de cuenta',
     summary: '{price} por {months}',
     months: { one: '{count} mes', other: '{count} meses' },

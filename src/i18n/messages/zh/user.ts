@@ -21,7 +21,7 @@ export const user: User = {
     signOut: '退出登录',
   },
   fields: {
-    passwordHint: '至少 8 个字符。',
+    passwordHint: '至少 {min} 个字符。',
     email: '邮箱',
     password: '密码',
     newPassword: '新密码',
@@ -110,6 +110,7 @@ export const user: User = {
     confirmTitle: '继续进入你的账户',
     confirmBody: '桌面应用正在以 {email} 的身份登录此浏览器。',
     switchNote: '此浏览器当前登录的是 {current}。继续将切换到 {email}。',
+    unknownCurrent: '无法确认此浏览器是否已登录其他账户。继续将以 {email} 登录。',
     continue: '继续',
     stay: '保持当前登录',
     notYou: '不是你？改为登录',
@@ -154,7 +155,7 @@ export const user: User = {
     saving: '正在保存...',
     nameSaved: '名称已更新。',
     nameRequired: '请输入你的名字。',
-    nameHint: '最多 64 个字符。登录邮箱保持不变。',
+    nameHint: '最多 {max} 个字符。登录邮箱保持不变。',
   },
   plans: {
     monthly: '月度',
@@ -210,6 +211,7 @@ export const user: User = {
     title: '{plan}通行证',
     close: '关闭',
     buyingFor: '为 {email} 购买。',
+    buyingForUnknown: '无法确认这是哪个账户。付款前请在账户中查看。',
     notYou: '不是你？切换账号',
     summary: '{months} {price}',
     months: { one: '{count} 个月', other: '{count} 个月' },

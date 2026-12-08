@@ -14,7 +14,7 @@ import { useLocale } from '@/i18n/LocaleProvider';
 import { useUserMessages } from '@/i18n/UserMessagesProvider';
 import { format } from '@/i18n/format';
 import { ApiError, api } from '@/lib/api/client';
-import type { Me } from '@/lib/api/types';
+import { MAX_USERNAME_LENGTH, type Me } from '@/lib/api/types';
 import { cn } from '@/lib/utils';
 
 import { PlanCard } from './PlanCard';
@@ -168,7 +168,7 @@ const NameRow: React.FC<{ name: string; onRenamed: () => void }> = ({ name, onRe
               name="name"
               autoComplete="name"
               autoFocus
-              maxLength={64}
+              maxLength={MAX_USERNAME_LENGTH}
               value={value}
               aria-invalid={error ? true : undefined}
               aria-describedby={`${inputId}-hint`}
@@ -188,7 +188,7 @@ const NameRow: React.FC<{ name: string; onRenamed: () => void }> = ({ name, onRe
               className={cn('text-xs', error ? 'text-destructive' : 'text-muted-foreground')}
               aria-live="polite"
             >
-              {error ?? t.overview.nameHint}
+              {error ?? format(t.overview.nameHint, { max: MAX_USERNAME_LENGTH })}
             </p>
             <div className="flex gap-2">
               <Button type="submit" size="sm" disabled={pending}>

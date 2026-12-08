@@ -44,6 +44,8 @@ export const UserMenu: React.FC<{ className?: string }> = ({ className }) => {
   const loadMe = () => {
     if (loading.current) return;
     loading.current = true;
+    // Not the account from the last opening: if this fetch fails, a stale name must not stay up.
+    setMe(null);
     api
       .me()
       .then(setMe)

@@ -187,7 +187,7 @@ const PasswordStep: React.FC<{
         autoFocus
         required
         minLength={MIN_PASSWORD_LENGTH}
-        hint={t.fields.passwordHint}
+        hint={format(t.fields.passwordHint, { min: MIN_PASSWORD_LENGTH })}
         value={password}
         onChange={(e) => {
           setPassword(e.target.value);

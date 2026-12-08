@@ -10,6 +10,7 @@ import { useSessionExpired } from '@/hooks/user/useSessionExpired';
 import { useSignOut } from '@/hooks/user/useSignOut';
 import { LocalizedLink } from '@/i18n/LocalizedLink';
 import { useUserMessages } from '@/i18n/UserMessagesProvider';
+import { format } from '@/i18n/format';
 import { ApiError, api } from '@/lib/api/client';
 import { MIN_PASSWORD_LENGTH, passwordTooLong } from '@/lib/api/types';
 
@@ -109,7 +110,7 @@ const ChangePassword: React.FC = () => {
           required
           minLength={MIN_PASSWORD_LENGTH}
           maxLength={72}
-          hint={t.fields.passwordHint}
+          hint={format(t.fields.passwordHint, { min: MIN_PASSWORD_LENGTH })}
           value={next}
           onChange={(e) => {
             setNext(e.target.value);

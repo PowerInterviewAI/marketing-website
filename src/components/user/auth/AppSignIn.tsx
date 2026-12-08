@@ -18,7 +18,8 @@ import { AuthCard } from './AuthCard';
 
 type Stage =
   | { kind: 'loading' }
-  | { kind: 'confirm'; code: string; email: string; current: string | null }
+  /** `current`: the browser's own account; null signed out, undefined could not be checked. */
+  | { kind: 'confirm'; code: string; email: string; current: string | null | undefined }
   | { kind: 'signing' };
 
 const HELD_CODE_KEY = 'pia-app-sign-in-code';
@@ -113,8 +114,12 @@ export const AppSignIn: React.FC = () => {
         (me) => me.email,
         (err: unknown) => {
           // A stale hint would keep offering a user menu for a session that is gone.
-          if (err instanceof ApiError && err.isUnauthorized) markSignedOut();
-          return null;
+          if (err instanceof ApiError && err.isUnauthorized) {
+            markSignedOut();
+            return null;
+          }
+          // Offline, a 5xx: not "signed out", and the card says it does not know.
+          return undefined;
         }
       ),
     ])
@@ -187,6 +192,11 @@ export const AppSignIn: React.FC = () => {
       title={t.appSignIn.confirmTitle}
       description={formatNodes(t.appSignIn.confirmBody, { email: strong(email) })}
     >
+      {current === undefined && (
+        <p className="mb-4 rounded-lg border border-border bg-muted/40 p-3 text-sm text-muted-foreground">
+          {formatNodes(t.appSignIn.unknownCurrent, { email: strong(email) })}
+        </p>
+      )}
       {current && (
         <p className="mb-4 rounded-lg border border-border bg-muted/40 p-3 text-sm text-muted-foreground">
           {formatNodes(t.appSignIn.switchNote, { current: strong(current), email: strong(email) })}

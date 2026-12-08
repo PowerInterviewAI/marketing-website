@@ -21,7 +21,7 @@ export const user: User = {
     signOut: 'Выйти',
   },
   fields: {
-    passwordHint: 'Не менее 8 символов.',
+    passwordHint: 'Не менее {min} символов.',
     email: 'Email',
     password: 'Пароль',
     newPassword: 'Новый пароль',
@@ -113,6 +113,8 @@ export const user: User = {
     confirmBody: 'Приложение для компьютера входит в этот браузер как {email}.',
     switchNote:
       'В этом браузере выполнен вход как {current}. Если продолжить, он переключится на {email}.',
+    unknownCurrent:
+      'Не удалось проверить, выполнен ли в этом браузере вход в другой аккаунт. Если продолжить, браузер войдёт как {email}.',
     continue: 'Продолжить',
     stay: 'Остаться в текущем аккаунте',
     notYou: 'Не вы? Войдите сами',
@@ -163,7 +165,7 @@ export const user: User = {
     saving: 'Сохранение...',
     nameSaved: 'Имя обновлено.',
     nameRequired: 'Введите имя.',
-    nameHint: 'До 64 символов. Email для входа не изменится.',
+    nameHint: 'До {max} символов. Email для входа не изменится.',
   },
   plans: {
     monthly: 'Месяц',
@@ -235,6 +237,8 @@ export const user: User = {
     title: 'Пропуск «{plan}»',
     close: 'Закрыть',
     buyingFor: 'Покупка для {email}.',
+    buyingForUnknown:
+      'Не удалось подтвердить, какой это аккаунт. Проверьте его в разделе «Аккаунт» перед оплатой.',
     notYou: 'Не вы? Сменить аккаунт',
     summary: '{price} за {months}',
     months: {

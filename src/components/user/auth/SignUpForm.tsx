@@ -10,7 +10,7 @@ import { useUserMessages } from '@/i18n/UserMessagesProvider';
 import { LOCALE_META } from '@/i18n/config';
 import { format } from '@/i18n/format';
 import { ApiError, api } from '@/lib/api/client';
-import { MIN_PASSWORD_LENGTH, passwordTooLong } from '@/lib/api/types';
+import { MAX_USERNAME_LENGTH, MIN_PASSWORD_LENGTH, passwordTooLong } from '@/lib/api/types';
 
 import { UserFacingError, errorMessage } from '../errors';
 import { Field, FormAlert, PasswordField, SubmitButton } from '../form';
@@ -201,7 +201,7 @@ const DetailsStep: React.FC<{
         autoComplete="name"
         autoFocus
         required
-        maxLength={64}
+        maxLength={MAX_USERNAME_LENGTH}
         value={name}
         onChange={(e) => setName(e.target.value)}
       />
@@ -211,7 +211,7 @@ const DetailsStep: React.FC<{
         autoComplete="new-password"
         required
         minLength={MIN_PASSWORD_LENGTH}
-        hint={t.fields.passwordHint}
+        hint={format(t.fields.passwordHint, { min: MIN_PASSWORD_LENGTH })}
         value={password}
         onChange={(e) => {
           setPassword(e.target.value);

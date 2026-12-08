@@ -14,6 +14,9 @@ export function errorMessage(t: Messages['user'], err: unknown): string {
     if (err.status >= 500) return t.errors.generic;
     // The API's 429 message is English; this is the one status every form can hit, so it is ours.
     if (err.status === 429) return t.errors.tooManyAttempts;
+    // A body that was not ours, or a request the form should have stopped first: nothing specific
+    // to say in the reader's language.
+    if (err.code === 'BAD_RESPONSE' || err.status === 422) return t.errors.generic;
     if (err.code === 'INVALID_CREDENTIALS') return t.errors.invalidCredentials;
     if (err.code === 'INACTIVE_USER') return t.errors.inactiveAccount;
     if (err.code === 'INVALID_VERIFICATION_CODE') return t.errors.invalidCode;

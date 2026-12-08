@@ -26,7 +26,7 @@ export const user = {
     signOut: 'Sign out',
   },
   fields: {
-    passwordHint: 'At least 8 characters.',
+    passwordHint: 'At least {min} characters.',
     email: 'Email',
     password: 'Password',
     newPassword: 'New password',
@@ -117,6 +117,8 @@ export const user = {
     confirmTitle: 'Continue to your account',
     confirmBody: 'The desktop app is signing this browser in as {email}.',
     switchNote: 'This browser is signed in as {current}. Continuing switches it to {email}.',
+    unknownCurrent:
+      'This browser could not tell us whether it is signed in to another account. Continuing signs it in as {email}.',
     continue: 'Continue',
     stay: 'Stay signed in as is',
     notYou: 'Not you? Sign in instead',
@@ -161,7 +163,7 @@ export const user = {
     saving: 'Saving...',
     nameSaved: 'Name updated.',
     nameRequired: 'Enter your name.',
-    nameHint: 'Up to 64 characters. Your sign-in email stays the same.',
+    nameHint: 'Up to {max} characters. Your sign-in email stays the same.',
   },
   plans: {
     monthly: 'Monthly',
@@ -221,6 +223,7 @@ export const user = {
     title: '{plan} pass',
     close: 'Close',
     buyingFor: 'Buying for {email}.',
+    buyingForUnknown: 'We could not confirm which account this is. Check Account before you pay.',
     notYou: 'Not you? Switch account',
     summary: '{price} for {months}',
     months: { one: '{count} month', other: '{count} months' } as PluralForms,
