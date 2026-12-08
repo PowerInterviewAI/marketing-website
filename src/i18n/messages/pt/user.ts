@@ -254,6 +254,8 @@ export const user: User = {
     partialTitle: 'Só parte do valor chegou',
     partialBody:
       'Não envie mais nada para este endereço. Enviamos por e-mail como pagar o restante, ou fale com o suporte.',
+    partialRestBody:
+      'Envie o valor restante abaixo para o endereço indicado para concluir este pedido.',
     successTitle: 'Tudo certo',
     successBody: 'Seu passe está ativo até {date}.',
     successBodyNoDate: 'Seu passe está ativo.',

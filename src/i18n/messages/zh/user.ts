@@ -243,6 +243,7 @@ export const user: User = {
     receivedBody: '正在网络上确认，通常需要几分钟。',
     partialTitle: '只收到部分金额',
     partialBody: '请不要再向此地址付款。我们已通过邮件告知如何支付剩余金额，也可以联系客服。',
+    partialRestBody: '请将下方的剩余金额发送到显示的地址，以完成此订单。',
     successTitle: '一切就绪',
     successBody: '你的通行证有效期至 {date}。',
     successBodyNoDate: '你的通行证已生效。',

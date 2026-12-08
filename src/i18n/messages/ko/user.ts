@@ -252,6 +252,7 @@ export const user: User = {
     partialTitle: '금액의 일부만 도착했습니다',
     partialBody:
       '이 주소로 더 보내지 마세요. 나머지 금액 결제 방법을 이메일로 안내했습니다. 고객 지원에 문의하셔도 됩니다.',
+    partialRestBody: '이 주문을 완료하려면 아래에 표시된 남은 금액을 안내된 주소로 보내세요.',
     successTitle: '모두 완료되었습니다',
     successBody: '패스가 {date}까지 유효합니다.',
     successBodyNoDate: '패스가 활성화되었습니다.',

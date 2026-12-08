@@ -256,6 +256,8 @@ export const user: User = {
     partialTitle: '金額の一部のみが届きました',
     partialBody:
       'このアドレスには追加で送金しないでください。残額の支払い方法をメールでお知らせしました。サポートにもご連絡いただけます。',
+    partialRestBody:
+      'この注文を完了するには、下記の残りの金額を表示されたアドレスに送金してください。',
     successTitle: '完了しました',
     successBody: 'パスは {date} まで有効です。',
     successBodyNoDate: 'パスが有効になりました。',

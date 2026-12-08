@@ -623,6 +623,16 @@ const PayStep: React.FC<{
         <Notice tone="info" title={t.checkout.receivedTitle} body={t.checkout.receivedBody} />
       ) : (
         <>
+          {/* The backend opens the follow-up payment for the rest in the same moment it records the
+              underpayment, so the poll almost never sees `partially_paid` itself: without this the
+              amount and address change under "Send exactly this amount" with nothing saying why. */}
+          {newLeg && (
+            <Notice
+              tone="warning"
+              title={t.checkout.partialTitle}
+              body={t.checkout.partialRestBody}
+            />
+          )}
           <div className="flex flex-col items-center gap-4 sm:flex-row sm:items-start">
             <div className="shrink-0 rounded-xl bg-white p-3">
               <QRCodeSVG
