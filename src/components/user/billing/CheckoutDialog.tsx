@@ -488,7 +488,13 @@ const PayStep: React.FC<{
   const onExpired = useSessionExpired();
   const [payment, setPayment] = useState(initial);
   const [paidUntil, setPaidUntil] = useState<number | null>(null);
+  // Part of the order is paid once it has been seen underpaid, or once the status endpoint has
+  // moved on to the follow-up payment that collects the rest. From then on a restart would be a
+  // new full-price order, and the root's deadline and provider link no longer apply.
+  const [sawPartial, setSawPartial] = useState(false);
   const status = payment.payment_status;
+  const newLeg = payment.payment_id !== initial.payment_id;
+  const partPaid = !!followUp || sawPartial || newLeg;
   const terminal = TERMINAL_STATUSES.includes(status);
   const settledRef = useRef(false);
 
@@ -500,7 +506,9 @@ const PayStep: React.FC<{
       api
         .paymentStatus(initial.payment_id)
         .then((next) => {
-          if (!cancelled) setPayment(next);
+          if (cancelled) return;
+          if (next.payment_status === 'partially_paid') setSawPartial(true);
+          setPayment(next);
         })
         .catch((err: unknown) => {
           if (!cancelled && err instanceof ApiError && err.isUnauthorized) onExpired();
@@ -542,10 +550,10 @@ const PayStep: React.FC<{
   }
   if (status === 'failed' || status === 'expired' || status === 'refunded') {
     const copy = {
-      failed: [t.checkout.failedTitle, followUp ? t.checkout.followUpBody : t.checkout.failedBody],
+      failed: [t.checkout.failedTitle, partPaid ? t.checkout.followUpBody : t.checkout.failedBody],
       expired: [
         t.checkout.expiredTitle,
-        followUp ? t.checkout.followUpBody : t.checkout.expiredBody,
+        partPaid ? t.checkout.followUpBody : t.checkout.expiredBody,
       ],
       refunded: [t.checkout.refundedTitle, t.checkout.refundedBody],
     }[status];
@@ -555,7 +563,7 @@ const PayStep: React.FC<{
         title={copy[0]}
         body={copy[1]}
         action={
-          status === 'refunded' || !onRestart ? (
+          status === 'refunded' || !onRestart || partPaid ? (
             <Button onClick={onClose}>{t.checkout.done}</Button>
           ) : (
             <Button onClick={onRestart}>{t.checkout.tryAgain}</Button>
@@ -607,7 +615,7 @@ const PayStep: React.FC<{
             <AlertTriangle className="mt-0.5 size-3.5 shrink-0 text-warning" />
             {format(t.checkout.network, { currency })}
           </p>
-          {expiresAt && <Countdown until={expiresAt} />}
+          {expiresAt && !newLeg && <Countdown until={expiresAt} />}
         </>
       )}
 
@@ -616,7 +624,7 @@ const PayStep: React.FC<{
           <Loader2 className="mt-0.5 size-3.5 shrink-0 animate-spin" aria-hidden="true" />
           {t.checkout.checking}
         </p>
-        {paymentUrl && !partial && (
+        {paymentUrl && !partial && !newLeg && (
           <a
             href={paymentUrl}
             target="_blank"

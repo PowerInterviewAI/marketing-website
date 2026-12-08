@@ -67,7 +67,9 @@ export const BillingView: React.FC<{
   useEffect(() => {
     if (isPassPlan(requested)) setTarget({ kind: 'new', plan: requested });
   }, [requested]);
-  const loaded = credits.data !== undefined && credits.data !== null;
+  // Settled either way: a 401 hands over to sign-in before it sets an error, so only that keeps the
+  // param; a 5xx must not reopen checkout on every reload.
+  const loaded = !!credits.data || !!credits.error;
   useEffect(() => {
     if (requested && loaded) router.replace(pathname, { scroll: false });
   }, [requested, loaded, router, pathname]);
