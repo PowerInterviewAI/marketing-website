@@ -57,16 +57,20 @@ export const BillingView: React.FC<{
   const [target, setTarget] = useState<CheckoutTarget | null>(null);
 
   // `?plan=quarterly` (from the pricing page) opens checkout for that pass once, then leaves
-  // the URL so a reload does not reopen it.
+  // the URL so a reload does not reopen it - but only once the account has loaded: a session that
+  // turns out to be expired sends the user to sign in with this URL as `next`, and stripping it
+  // first would drop the pass they chose.
   const params = useSearchParams();
   const router = useRouter();
   const pathname = usePathname();
   const requested = params.get('plan');
   useEffect(() => {
-    if (!isPassPlan(requested)) return;
-    setTarget({ kind: 'new', plan: requested });
-    router.replace(pathname, { scroll: false });
-  }, [requested, router, pathname]);
+    if (isPassPlan(requested)) setTarget({ kind: 'new', plan: requested });
+  }, [requested]);
+  const loaded = credits.data !== undefined && credits.data !== null;
+  useEffect(() => {
+    if (requested && loaded) router.replace(pathname, { scroll: false });
+  }, [requested, loaded, router, pathname]);
 
   const reloadCredits = credits.reload;
   const reloadHistory = history.reload;
@@ -92,7 +96,12 @@ export const BillingView: React.FC<{
       Date.now() - p.created_at < RESUMABLE_FOR_MS
   );
   const resume = (entry: PaymentHistoryEntry) =>
-    setTarget({ kind: 'resume', paymentId: entry.payment_id!, plan: entry.plan });
+    setTarget({
+      kind: 'resume',
+      paymentId: entry.payment_id!,
+      plan: entry.plan,
+      followUp: !!entry.root_payment_id,
+    });
 
   return (
     <div className="flex flex-col gap-6">

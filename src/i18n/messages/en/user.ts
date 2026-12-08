@@ -252,6 +252,8 @@ export const user = {
     failedBody: 'Nothing was charged for this order. You can start a new payment.',
     expiredTitle: 'This payment expired',
     expiredBody: 'No funds arrived in time. Start a new payment to try again.',
+    followUpBody:
+      'Part of this order is already paid, so do not start a new one. Contact support and we will settle the rest of it.',
     refundedTitle: 'This payment was refunded',
     refundedBody: 'Contact support if you have questions about it.',
     tryAgain: 'Start a new payment',

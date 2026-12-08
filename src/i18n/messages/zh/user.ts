@@ -242,6 +242,7 @@ export const user: User = {
     failedBody: '此订单未产生任何费用。你可以重新发起付款。',
     expiredTitle: '此付款已过期',
     expiredBody: '未在时限内收到资金，请重新发起付款。',
+    followUpBody: '此订单已部分付款，请不要发起新的付款。联系支持团队，我们会处理剩余部分。',
     refundedTitle: '此付款已退款',
     refundedBody: '如有疑问，请联系客服。',
     tryAgain: '重新发起付款',

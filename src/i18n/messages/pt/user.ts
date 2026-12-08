@@ -249,6 +249,8 @@ export const user: User = {
     failedBody: 'Nada foi cobrado por este pedido. Você pode iniciar um novo pagamento.',
     expiredTitle: 'Este pagamento expirou',
     expiredBody: 'Os fundos não chegaram a tempo. Inicie um novo pagamento.',
+    followUpBody:
+      'Parte deste pedido já foi paga, então não comece um novo. Fale com o suporte e resolveremos o restante.',
     refundedTitle: 'Este pagamento foi reembolsado',
     refundedBody: 'Fale com o suporte se tiver dúvidas.',
     tryAgain: 'Iniciar novo pagamento',

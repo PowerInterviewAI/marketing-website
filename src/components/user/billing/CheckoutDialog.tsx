@@ -56,7 +56,9 @@ const POLL_MS = 10_000;
 const POPULAR = ['usdttrc20', 'usdterc20', 'btc', 'eth', 'sol', 'usdc', 'ltc', 'trx'];
 
 export type CheckoutTarget =
-  { kind: 'new'; plan: PassPlan } | { kind: 'resume'; paymentId: string; plan: string };
+  | { kind: 'new'; plan: PassPlan }
+  // `followUp`: the payment collects the rest of an underpaid order, so part of it is paid.
+  | { kind: 'resume'; paymentId: string; plan: string; followUp?: boolean };
 
 /**
  * Buy a pass: pick a coin, pay to the address shown, and watch the status until the order
@@ -170,8 +172,15 @@ const CheckoutFlow: React.FC<{
 
   // A failed or expired resumed payment can start over on the same pass; an order for anything
   // else (a credit pack bought before subscriptions) can only be closed.
+  // Never for the follow-up of an underpaid order: a restart is a new full-price order while
+  // the part already paid is stuck on the old one, which support settles instead.
   const restartPlan: PassPlan | null =
-    target.kind === 'new' ? target.plan : isPassPlan(target.plan) ? target.plan : null;
+    target.kind === 'new'
+      ? target.plan
+      : !target.followUp && isPassPlan(target.plan)
+        ? target.plan
+        : null;
+  const followUp = target.kind === 'resume' && !!target.followUp;
 
   if (loadError) return <FormAlert>{loadError}</FormAlert>;
   if (!state) return <Skeleton className="h-80" />;
@@ -214,6 +223,7 @@ const CheckoutFlow: React.FC<{
         expiresAt={state.expiresAt}
         paymentUrl={state.paymentUrl}
         onRestart={restartPlan ? () => setState({ step: 'currency' }) : null}
+        followUp={followUp}
         onClose={onClose}
         onSettled={onSettled}
       />
@@ -468,9 +478,11 @@ const PayStep: React.FC<{
   paymentUrl: string | null;
   /** `null` when the order cannot be bought again here; the failed state then offers Done. */
   onRestart: (() => void) | null;
+  /** A follow-up payment that failed: part of the order is paid, so support settles the rest. */
+  followUp?: boolean;
   onClose: () => void;
   onSettled: () => void;
-}> = ({ initial, expiresAt, paymentUrl, onRestart, onClose, onSettled }) => {
+}> = ({ initial, expiresAt, paymentUrl, onRestart, followUp, onClose, onSettled }) => {
   const t = useUserMessages();
   const locale = useLocale();
   const onExpired = useSessionExpired();
@@ -530,8 +542,11 @@ const PayStep: React.FC<{
   }
   if (status === 'failed' || status === 'expired' || status === 'refunded') {
     const copy = {
-      failed: [t.checkout.failedTitle, t.checkout.failedBody],
-      expired: [t.checkout.expiredTitle, t.checkout.expiredBody],
+      failed: [t.checkout.failedTitle, followUp ? t.checkout.followUpBody : t.checkout.failedBody],
+      expired: [
+        t.checkout.expiredTitle,
+        followUp ? t.checkout.followUpBody : t.checkout.expiredBody,
+      ],
       refunded: [t.checkout.refundedTitle, t.checkout.refundedBody],
     }[status];
     return (

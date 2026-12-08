@@ -248,6 +248,8 @@ export const user: User = {
     failedBody: '이 주문에 청구된 금액은 없습니다. 새 결제를 시작할 수 있습니다.',
     expiredTitle: '이 결제가 만료되었습니다',
     expiredBody: '제시간에 입금되지 않았습니다. 새 결제를 시작하세요.',
+    followUpBody:
+      '이 주문은 일부가 이미 결제되었으니 새 주문을 시작하지 마세요. 지원팀에 문의하시면 나머지를 처리해 드립니다.',
     refundedTitle: '이 결제가 환불되었습니다',
     refundedBody: '궁금한 점은 고객 지원에 문의하세요.',
     tryAgain: '새 결제 시작',

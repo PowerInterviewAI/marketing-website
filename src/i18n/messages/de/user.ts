@@ -248,6 +248,8 @@ export const user: User = {
     failedBody: 'Für diese Bestellung wurde nichts berechnet. Du kannst eine neue Zahlung starten.',
     expiredTitle: 'Diese Zahlung ist abgelaufen',
     expiredBody: 'Es kam rechtzeitig nichts an. Starte eine neue Zahlung.',
+    followUpBody:
+      'Ein Teil dieser Bestellung ist bereits bezahlt, starte also keine neue. Wende dich an den Support, wir klären den Rest.',
     refundedTitle: 'Diese Zahlung wurde erstattet',
     refundedBody: 'Bei Fragen wende dich an den Support.',
     tryAgain: 'Neue Zahlung starten',
