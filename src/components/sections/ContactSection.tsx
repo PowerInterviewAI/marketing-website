@@ -1,17 +1,18 @@
 import React from 'react';
 
-import { SiDiscord, SiGithub, SiProtonmail, SiTelegram, SiX } from '@icons-pack/react-simple-icons';
-import { ArrowUpRight } from 'lucide-react';
+import { SiDiscord, SiGithub, SiTelegram, SiX } from '@icons-pack/react-simple-icons';
+import { ArrowUpRight, Mail } from 'lucide-react';
 
 import { Reveal } from '@/components/ui/reveal';
 import { Section, SectionHeading } from '@/components/ui/section';
 import { SECTIONS } from '@/config/routes';
+import { SUPPORT_EMAIL } from '@/config/site';
 import type { Locale } from '@/i18n/config';
 import { getMessages } from '@/i18n/messages';
 import type { Contact } from '@/i18n/messages/en/contact';
 
 interface Channel {
-  icon: typeof SiGithub;
+  icon: React.ComponentType<{ className?: string }>;
   name: string;
   handle: string;
   blurb: string;
@@ -45,11 +46,11 @@ const getChannels = (copy: Contact): Channel[] => [
     external: true,
   },
   {
-    icon: SiProtonmail,
+    icon: Mail,
     name: copy.email.name,
-    handle: 'support@powerinterviewai.com',
+    handle: SUPPORT_EMAIL,
     blurb: copy.email.blurb,
-    href: 'mailto:support@powerinterviewai.com',
+    href: `mailto:${SUPPORT_EMAIL}`,
   },
   {
     icon: SiGithub,

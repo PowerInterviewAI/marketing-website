@@ -3,6 +3,7 @@ import type { Metadata } from 'next';
 import { EnglishOnlyNotice } from '@/components/EnglishOnlyNotice';
 import { PageChrome } from '@/components/PageChrome';
 import { Section } from '@/components/ui/section';
+import { SUPPORT_EMAIL } from '@/config/site';
 import { buildMetadata } from '@/lib/metadata';
 
 export const metadata: Metadata = buildMetadata({
@@ -179,7 +180,7 @@ export default function PrivacyPolicyPage() {
               </p>
               <div className="rounded-lg border border-border bg-surface-1 p-4">
                 <p className="text-muted-foreground">
-                  <strong>Email:</strong> support@powerinterviewai.com
+                  <strong>Email:</strong> {SUPPORT_EMAIL}
                 </p>
                 <p className="text-muted-foreground">
                   <strong>Website:</strong> https://www.powerinterviewai.com/

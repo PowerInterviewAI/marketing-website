@@ -108,7 +108,7 @@ export const faq: Faq = {
       question: '환불받을 수 있나요?',
       category: 'billing',
       answer:
-        '환불은 지원팀이 처리합니다. 구매 후 14일 이내에 주문 번호와 함께 support@powerinterviewai.com로 메일을 보내 주세요. 환불이 승인되면 해당 결제로 산 구독 기간을 종료하고 금액을 돌려드립니다.',
+        '환불은 지원팀이 처리합니다. 구매 후 14일 이내에 주문 번호와 함께 support@powerinterviewai.com으로 메일을 보내 주세요. 환불이 승인되면 해당 결제로 산 구독 기간을 종료하고 금액을 돌려드립니다.',
     },
   ],
 };
