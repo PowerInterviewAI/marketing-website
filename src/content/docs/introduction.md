@@ -50,28 +50,28 @@ The model is provided for you - there is nothing to connect or configure. New ac
 - Streams suggestions in real time as the conversation progresses
 - Considers the full conversation context, not just the last question
 - Produces human-like responses based on your profile
-- Optional **Professional Mode** switches suggestions to short hints - a headline plus keyword bullets - instead of full sentences, for a quick glance mid-interview
+- **Hint-only** by default: a headline plus keyword bullets for a quick glance mid-interview, switchable to full sentences at any time
 
 ### AI Code Suggestions
 
-- Captures one or multiple screenshots of your screen (up to 6) to read the problem
+- Captures one or multiple screenshots of your screen (up to 6 per request) to read the problem; earlier screenshots from the session go along too, up to 12 images in all
 - Sends the screenshots to an AI model that generates a suggested solution
 - Displays the result with syntax highlighting inside the app
 - All triggered without ever switching focus away from your interview window
 
 ### Stealth Mode
 
-- By default, the app window is excluded from screen capture to protect the personal details it shows. You can allow capture in Configuration outside stealth mode
+- By default, the app window is excluded from screen capture to protect the personal details it shows. You can allow capture in Configuration, and the setting applies in stealth mode too. On macOS some newer recorders and meeting apps can still capture the window
 - Some employers and assessment platforms do not allow AI assistance. Check the rules for each interview and use live help only where it is permitted
-- Stealth mode keeps the window from receiving focus, so your keyboard and mouse stay locked on your coding challenge or video call
+- Available while a live interview runs, stealth mode makes the window a click-through overlay with no taskbar button, so your keyboard and mouse stay locked on your coding challenge or video call
 - A minimal status bar shows running state, your plan or free time left, and active hotkeys
-- A toggleable low-opacity overlay lets you glance at suggestions without switching focus
+- A hotkey cycles the window through opacity levels, so you can glance at suggestions without switching focus
 - Entire workflow controllable by keyboard shortcuts - no mouse required, no lost focus
 
 ### Smart Meeting Notes & Export
 
-- After a meeting or interview session, export a complete AI-generated report as a Word document (`.docx`)
-- Report includes a summary, timestamped transcript with speaker labels, action items, follow-up notes, and any reply suggestions
+- When you stop a session, save a complete AI-generated report as a Word document (`.docx`) or Markdown
+- Report includes a summary, key strengths and weaknesses, areas for improvement, recommended post-interview actions, the timestamped transcript with speaker labels, and the reply suggestions
 - Works across Google Meet, Zoom, Microsoft Teams, and other meeting platforms, so you can capture notes for both individuals and enterprise workflows
 
 ### Plans & Payments
@@ -86,13 +86,13 @@ The model is provided for you - there is nothing to connect or configure. New ac
 
 Every function in Power Interview AI is accessible from any window via keyboard shortcuts:
 
-| Action                                      | Windows / Linux                 | macOS         |
+| Action                                      | Windows                         | macOS         |
 | ------------------------------------------- | ------------------------------- | ------------- |
 | Stop all & exit stealth                     | `Ctrl+Shift+Q`                  | `⌃⌥Q`         |
 | Toggle stealth mode                         | `Ctrl+Shift+M`                  | `⌃⌥M`         |
-| Toggle window opacity                       | `Ctrl+Shift+N`                  | `⌃⌥N`         |
+| Cycle stealth opacity                       | `Ctrl+Shift+N`                  | `⌃⌥N`         |
 | Toggle transcription dock                   | `Ctrl+Shift+F8`                 | `⌃⌥F8`        |
-| Toggle professional mode                    | `Ctrl+Shift+F7`                 | `⌃⌥F7`        |
+| Switch hint-only / full-sentence            | `Ctrl+Shift+F7`                 | `⌃⌥F7`        |
 | Place window (numpad layout)                | `Ctrl+Shift+1` – `Ctrl+Shift+9` | `⌃⌥1` – `⌃⌥9` |
 | Move window                                 | `Ctrl+Alt+Shift+Arrow`          | `⌃⌥⇧Arrow`    |
 | Resize window                               | `Ctrl+Win+Shift+Arrow`          | `⌃⌥⌘Arrow`    |
@@ -118,7 +118,7 @@ Power Interview AI consists of three layers running together on your machine:
 | Desktop Runtime  | Electron                      | UI, local audio capture, and system integration |
 | Backend Services | Cloud (separate)              | AI/LLM inference and ASR processing             |
 
-The desktop client communicates with local services and with cloud services over secure channels. Transcripts and screenshots are sent to the backend only when you actively request a suggestion, and are not retained afterwards. Your interview configuration (full name, profile/CV, context) is stored with your account so it is available on every device you sign in to.
+The desktop client communicates with local services and with cloud services over secure channels. While a session runs, audio is streamed to the backend for transcription, the transcript goes with each suggestion request, and screenshots are sent only when you trigger a code suggestion. Transcripts and screenshots are not retained afterwards. Your interview configuration (full name, profile/CV, context) is stored with your account so it is available on every device you sign in to.
 
 ---
 
@@ -134,6 +134,6 @@ The desktop client communicates with local services and with cloud services over
 
 Before getting started, ensure you have the following:
 
-- A Power Interview AI account (sign up from within the application)
-- A Windows 10/11 PC or a Mac on macOS 13 or later (Apple Silicon or Intel)
+- A Power Interview AI account (sign up in the application or on the website)
+- A Windows 10/11 PC or a Mac on macOS 14.4 or later (Apple Silicon or Intel)
 - A working microphone and (optionally) webcam

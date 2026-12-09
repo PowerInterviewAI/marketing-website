@@ -42,7 +42,7 @@ export const faq: Faq = {
       question: 'Welche Plattformen werden unterstützt?',
       category: 'gettingStarted',
       answer:
-        'Power Interview AI läuft unter Windows 10/11 und macOS 13 oder neuer, auf Macs mit Apple Silicon und mit Intel.',
+        'Power Interview AI läuft unter Windows 10/11 und macOS 14.4 oder neuer, auf Macs mit Apple Silicon und mit Intel.',
     },
     {
       question: 'In welchen Sprachen kann ich Interviews führen?',
@@ -90,7 +90,7 @@ export const faq: Faq = {
       question: 'Welche Zahlungsmethoden akzeptiert ihr?',
       category: 'billing',
       answer:
-        'Wir akzeptieren ausschließlich Kryptowährungen. Keine Kreditkarte, kein PayPal und keine klassische Banküberweisung nötig. Das sorgt für maximale Privatsphäre und Sicherheit deiner Transaktionen. Kauf einfach Coins und bezahle damit in der App einen Monats-, Quartals- oder Jahrespass.',
+        'Wir akzeptieren ausschließlich Kryptowährungen. Keine Kreditkarte, kein PayPal und keine klassische Banküberweisung nötig. Das sorgt für maximale Privatsphäre und Sicherheit deiner Transaktionen. Kauf einfach Coins und bezahle damit einen Monats-, Quartals- oder Jahrespass in deinem Konto auf unserer Website, das die App für dich öffnet.',
     },
     {
       question: 'Gibt es eine kostenlose Testphase?',

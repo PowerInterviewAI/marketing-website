@@ -42,7 +42,7 @@ export const faq: Faq = {
       question: '対応プラットフォームは何ですか？',
       category: 'gettingStarted',
       answer:
-        'Power Interview AI は Windows 10/11 と macOS 13 以降で動作し、Apple シリコン搭載 Mac と Intel 搭載 Mac の両方に対応しています。',
+        'Power Interview AI は Windows 10/11 と macOS 14.4 以降で動作し、Apple シリコン搭載 Mac と Intel 搭載 Mac の両方に対応しています。',
     },
     {
       question: 'どの言語で面接できますか？',
@@ -90,7 +90,7 @@ export const faq: Faq = {
       question: 'どの支払い方法が使えますか？',
       category: 'billing',
       answer:
-        'お支払いは暗号資産のみです。クレジットカード、PayPal、銀行振込などは不要です。これにより、取引のプライバシーとセキュリティを最大限に守れます。暗号資産を用意して、アプリ内で月額、3 か月、年額のパスを購入するだけです。',
+        'お支払いは暗号資産のみです。クレジットカード、PayPal、銀行振込などは不要です。これにより、取引のプライバシーとセキュリティを最大限に守れます。暗号資産を用意して、当サイトのアカウントページ (アプリから開けます) で月額、3 か月、年額のパスを購入するだけです。',
     },
     {
       question: '無料トライアルはありますか？',

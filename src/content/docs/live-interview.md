@@ -10,11 +10,11 @@ If the interview has not happened yet, start with the [Mock Interview](/docs/moc
 
 1. Launch Power Interview AI.
 2. Review configuration and settings to ensure your profile is complete and devices are set up correctly.
-3. Click the **Start** button to activate transcription and AI assistance.
+3. Click **Start live assistant** on the home screen to activate transcription and AI assistance. The app asks you to confirm your headphones are on first: on speakers the microphone hears the interviewer too, and suggestions for that question can silently fail to appear.
 
 Once started, the app begins capturing audio from your configured microphone (your voice) and the system audio loopback (the interviewer's voice). Both channels are streamed for real-time transcription and displayed in the transcript panel.
 
-To stop the session at any time, click **Stop** in the UI or press `Ctrl+Shift+Q` from any window (this also exits stealth mode if active).
+To stop the session at any time, click **Stop** on the control bar or press `Ctrl+Shift+Q` from any window (this also exits stealth mode if active). The **Stop** button ends the session, offers to save the interview and returns to the home screen; the hotkey stops without a prompt, and the next start asks about the transcript it left behind.
 
 ![Power Interview AI during a sample live session](/media/docs/app/overview.jpg)
 
@@ -67,7 +67,7 @@ Arabic, Hebrew, Persian, Urdu and the other right-to-left scripts render right-t
 
 ### The App's Own Interface
 
-Buttons, menus, and dialogs stay in English regardless of the interview language. This is deliberate: an English button on a Spanish interview is a small inconvenience, while an English transcript of Spanish speech would be a wrong answer read out loud.
+Buttons, menus and dialogs follow a separate **App language** setting: English, German, Spanish, French, Portuguese, Russian, Japanese, Korean or Simplified Chinese. It is the first step of the first-run setup and the first row in **Configuration**, and it is never derived from the interview language: a Russian speaker interviewing in English wants an English transcript and a Russian app.
 
 ---
 
@@ -77,7 +77,7 @@ Reply suggestions are generated based on the current transcript, your profile (n
 
 ### Getting a Suggestion
 
-Suggestions are triggered automatically as the AI determines a response is useful, or you can request one manually through the UI. The suggestion streams into the reply panel word by word in real time.
+Suggestions are triggered automatically when the interviewer says something that needs an answer; filler such as "mm-hm" produces no card. The suggestion streams into the reply panel word by word in real time.
 
 ![Video tutorial: a live interview session and every control on the bar](/media/tutorials/03-live-interview.mp4)
 
@@ -85,7 +85,7 @@ Suggestions are triggered automatically as the AI determines a response is usefu
 
 You can use the keyboard to scroll through reply suggestion content without leaving your video call window (use J/K for line‑by‑line movement or L to jump to the end):
 
-| Action        | Windows / Linux | macOS |
+| Action        | Windows | macOS |
 | ------------- | --------------- | ----- |
 | Scroll up     | `Ctrl+Shift+K`  | `⌃⌥K` |
 | Scroll down   | `Ctrl+Shift+J`  | `⌃⌥J` |
@@ -113,7 +113,7 @@ For coding practice and technical interviews that allow AI tools, Power Intervie
 
 You can also jump to the end of the code panel using the third shortcut (O).
 
-| Action        | Windows / Linux | macOS |
+| Action        | Windows | macOS |
 | ------------- | --------------- | ----- |
 | Scroll up     | `Ctrl+Shift+I`  | `⌃⌥I` |
 | Scroll down   | `Ctrl+Shift+U`  | `⌃⌥U` |
@@ -123,23 +123,23 @@ You can also jump to the end of the code panel using the third shortcut (O).
 
 ## Stealth Mode
 
-By default, the app window is excluded from screen capture to protect the personal details it shows. You can allow capture in Configuration outside stealth mode. This setting does not change an employer's rules: use live help only where AI assistance is permitted.
+By default, the app window is excluded from screen capture to protect the personal details it shows. You can allow capture with **Allow screen capture** in Configuration, and the setting applies in stealth mode too. On macOS the protection is limited: newer recorders and some meeting apps can still capture the window. This setting does not change an employer's rules: use live help only where AI assistance is permitted.
 
-Stealth mode is about **focus control**. When active, the window will not steal focus from your coding challenge, IDE, or video call. You stay in full control of your keyboard and mouse at all times.
+Stealth mode is about **focus control**. It is available once a live interview is running. When active, the window becomes a click-through overlay that will not steal focus from your coding challenge, IDE, or video call, and its taskbar button (the Dock icon on macOS) is hidden. You stay in full control of your keyboard and mouse at all times.
 
 ### Activating Stealth Mode
 
-Press `Ctrl+Shift+M` to toggle stealth mode on or off.
+Click the stealth button on the control bar or press `Ctrl+Shift+M` to enter stealth mode. The same shortcut brings the window back, since the control bar is hidden while stealth is on. Stealth also ends with the session.
 
 When active, the window collapses to a minimal status bar showing running state, your plan or free time left, and active hotkeys.
 
-### Opacity Toggle
+### Opacity
 
-Press `Ctrl+Shift+N` to toggle a low-opacity overlay, letting you glance at suggestions through a semi-transparent window without switching focus away from your active window.
+Press `Ctrl+Shift+N` to cycle the window's opacity in stealth mode, letting you glance at suggestions through a semi-transparent window without switching focus away from your active window. Outside stealth, the opacity during a live interview is set from the control bar or in Configuration.
 
-### Professional Mode
+### Hint-only and Full-sentence Suggestions
 
-Press `Ctrl+Shift+F7` (or click the toggle in the control panel toolbar, next to the transcription/Clear/Export buttons) to switch AI reply suggestions between full sentences and short hints - a headline plus keyword bullets you can read at a glance. This works in stealth mode too.
+Suggestions arrive as **hint-only** by default: a headline plus keyword bullets you can read at a glance. Press `Ctrl+Shift+F7` (or click the toggle on the control bar) to switch to **full sentences**, the answer written out as you would say it. This works in stealth mode too. Suggestions already on screen keep the style they were generated in.
 
 ---
 
@@ -155,7 +155,7 @@ Use a numpad-style layout to snap the window to any screen position:
 
 ### Fine-Tuning Position and Size
 
-| Action        | Windows / Linux        | macOS      |
+| Action        | Windows                | macOS      |
 | ------------- | ---------------------- | ---------- |
 | Move window   | `Ctrl+Alt+Shift+Arrow` | `⌃⌥⇧Arrow` |
 | Resize window | `Ctrl+Win+Shift+Arrow` | `⌃⌥⌘Arrow` |
@@ -189,28 +189,25 @@ Both can be changed **while a session is running**. The microphone swap is insta
 
 If a microphone you pick cannot be opened - unplugged, held by another app, or refused by permissions - the session stays on the one it was already using, and the control bar flags the device that failed rather than leaving you to work it out from silence.
 
-### Menu
+### Navigation
 
-Click the **menu icon** (☰) in the titlebar to access:
+The **navigation rail** on the left of the window holds:
 
-- Your account email
-- **Configuration** - open the profile/settings dialog
-- **Change password** - update your account password
-- **Subscription** - go to the plans and payments page
-- **Stealth mode** - toggle stealth mode on or off
-- **Light mode / Dark mode** - toggle the app theme
-- **Documentation** - open this documentation in-app
-- **Sign out** - log out of your account
+- **Home** - start a mock interview or the live assistant
+- **Account** - your profile, plus a link to change your password and see your payments on the website
+- **Configuration** - app language, microphone, interview language, suggestion style and window settings
+- **Subscription** - your plan and the passes you can buy
+- **Documentation** - in-app help
+- **Theme** - light, dark or match system
+- **Your initial** - the account menu, with the app language and **Sign out**
+
+Press `Cmd/Ctrl+K` anywhere in the app to search for an action, page or setting. None of these are available while an interview is running.
 
 ---
 
-## Session Tools
+## Saving the Interview
 
-The control panel toolbar includes three utility buttons (at the right edge): toggle transcription, Clear, and Export.
-
-### Export Interview
-
-The **Export** button offers a choice of two formats - **Word Document (.docx)** or **Markdown (.md)** - each containing:
+The transcript and suggestions are kept only in memory until you save them. When you press **Stop**, the app offers to save the interview; it asks the same before anything would discard it: starting a new session, signing out, closing the app or installing an update. Choose **Save as Word** (.docx) or **Save as Markdown** (.md), each containing:
 
 - An AI-generated summary of the interview
 - Full timestamped transcript with speaker labels
@@ -218,14 +215,9 @@ The **Export** button offers a choice of two formats - **Word Document (.docx)**
 
 A save dialog appears so you can choose where to save the file.
 
-| ![Export menu with Word and Markdown options](/media/docs/app/export-menu.png) | ![Example report generated in Word](/media/docs/export/example.png) |
-| --- | --- |
+![Example report generated in Word](/media/docs/export/example.png)
 
 [Export Example - generated interview report in Word](/media/docs/export/example.docx)
-
-### Clear Session
-
-The **Clear** button removes all transcripts, reply suggestions, and code suggestions from the current session. This does not affect your saved profile, credentials, or settings.
 
 ---
 
@@ -238,7 +230,7 @@ On the free trial, a session needs at least a minute of free time to start. The 
 To subscribe:
 
 1. Open **Subscription** from the app's navigation rail.
-2. Choose **Monthly** ($25), **Quarterly** ($60, $20 a month) or **Annual** ($180, $15 a month). Checkout opens in your account on the website, already signed in.
+2. Choose **Monthly** ($25), **Quarterly** ($60, $20 a month) or **Annual** ($180, $15 a month). Checkout opens in your account on the website, where you confirm your account to continue.
 3. Complete payment in coins, and the subscription is applied automatically. Passes never renew on their own; buying another while one is running adds its time after the current end date.
 
 Your payment history, any payment still in progress and your password are in your [account](/account) on the website, which you can also open in any browser by signing in.
@@ -249,13 +241,13 @@ Your payment history, any payment still in progress and your password are in you
 
 On macOS the base modifier is **Control+Option** (`⌃⌥`) rather than `Ctrl+Shift`, because `Ctrl+Shift` combinations collide with system shortcuts there. `⇧` is Shift and `⌘` is Command. Every `Ctrl+Shift+…` shortcut mentioned elsewhere on this page follows the same mapping.
 
-| Action                                      | Windows / Linux                 | macOS         |
+| Action                                      | Windows                         | macOS         |
 | ------------------------------------------- | ------------------------------- | ------------- |
 | Stop all & exit stealth                     | `Ctrl+Shift+Q`                  | `⌃⌥Q`         |
 | Toggle stealth mode                         | `Ctrl+Shift+M`                  | `⌃⌥M`         |
-| Toggle window opacity                       | `Ctrl+Shift+N`                  | `⌃⌥N`         |
+| Cycle stealth opacity                       | `Ctrl+Shift+N`                  | `⌃⌥N`         |
 | Toggle transcription dock                   | `Ctrl+Shift+F8`                 | `⌃⌥F8`        |
-| Toggle professional mode                    | `Ctrl+Shift+F7`                 | `⌃⌥F7`        |
+| Switch hint-only / full-sentence            | `Ctrl+Shift+F7`                 | `⌃⌥F7`        |
 | Position window (numpad)                    | `Ctrl+Shift+1` – `Ctrl+Shift+9` | `⌃⌥1` – `⌃⌥9` |
 | Move window                                 | `Ctrl+Alt+Shift+Arrow`          | `⌃⌥⇧Arrow`    |
 | Resize window                               | `Ctrl+Win+Shift+Arrow`          | `⌃⌥⌘Arrow`    |

@@ -81,8 +81,9 @@ Where the interview language has no voice available, synthesis is skipped entire
 Persistent local data includes:
 
 - Login/session tokens
-- Profile information (name, CV, context)
-- User preferences (theme, selected devices, UI behavior)
+- User preferences (theme, app language, selected devices, UI behavior)
+
+Your profile information (name, CV, context) is not kept locally: it is saved to your account and pulled when you sign in.
 
 Session transcript/suggestion content is retained in memory for the active app session and exported only when requested.
 
@@ -90,12 +91,12 @@ Session transcript/suggestion content is retained in memory for the active app s
 
 ## Session Lifecycle
 
-1. User clicks **Start**
+1. User clicks **Start live assistant** on the home screen
 2. App validates required configuration
 3. Audio capture and transcription begin
 4. Transcript and suggestions stream live into the UI
-5. User clicks **Stop** (or uses hotkey)
-6. Session stops and UI returns to idle state
+5. User clicks **Stop** (or presses the stop hotkey)
+6. Session stops; **Stop** offers to save the interview and returns to the home screen, while the hotkey stops without a prompt
 
 ---
 

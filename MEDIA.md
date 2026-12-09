@@ -39,7 +39,7 @@ public/
 `media/tutorials/NN-<slug>.mp4` are the ten narrated tutorials on `/docs/video-tutorials`, three of
 which are also embedded in the Live Interview and Mock Interview docs. They are screen recordings of
 the real desktop app driven by the real mouse and keyboard against a local backend with sample
-accounts (the pia-diary recorder, `scripts/videos/client-app/`), with Deepgram narration and
+accounts (the recorder at `scripts/videos/client-app/` in the pia-diary repo, not this one), with Deepgram narration and
 burned-in subtitles. Re-encoded for the web at 1280x720, H.264 CRF 30, mono AAC 64k, faststart.
 Each `NN-<slug>.webp` is the frame of the video's opening card, used as its poster.
 
@@ -110,4 +110,5 @@ Each role has a 16:9 desktop video and a 4:5 phone video.
 `media/testimonials/*.jpg` are fictional 700x900 phone-style selfies generated
 locally in ComfyUI (Qwen Image Edit 2511, Lightning 4-step, text-to-image), with
 light grain added in ffmpeg. They pair with the fictional entries in `src/config/testimonials.ts`,
-are used for a school demo, render with a "Fictional example" badge, and must never reach `main`.
+are used for a school demo and must never reach `main`. They currently render with no
+"Fictional example" badge (the `sample` flag that drove it was removed), so they read as real quotes.

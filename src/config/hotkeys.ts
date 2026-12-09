@@ -72,12 +72,13 @@ export const HOTKEYS: Record<Hotkey, HotkeyInfo> = {
   [Hotkey.ToggleStealth]: {
     combo: 'Ctrl+Shift+M',
     title: 'Toggle Stealth',
-    description: 'Toggle stealth mode ON or OFF',
+    description:
+      'Make the window a click-through overlay with no taskbar button during a live interview. The same keys bring it back.',
   },
   [Hotkey.Opacity]: {
     combo: 'Ctrl+Shift+N',
-    title: 'Toggle Opacity',
-    description: 'Toggle window opacity in stealth mode',
+    title: 'Stealth Opacity',
+    description: 'Cycle the window opacity in stealth mode',
   },
   [Hotkey.ToggleTranscript]: {
     combo: 'Ctrl+Shift+F8',
@@ -86,9 +87,9 @@ export const HOTKEYS: Record<Hotkey, HotkeyInfo> = {
   },
   [Hotkey.ToggleProfessionalMode]: {
     combo: 'Ctrl+Shift+F7',
-    title: 'Toggle Professional Mode',
+    title: 'Hint-only / Full-sentence',
     description:
-      'Switch suggestions between full sentences and short hints - a headline plus keyword bullets you can read at a glance. Works in stealth mode too.',
+      'Switch suggestions between hint-only - a headline plus keyword bullets you can read at a glance - and full sentences. Works in stealth mode too.',
   },
   [Hotkey.PlaceWin]: {
     combo: 'Ctrl+Shift+1-9',

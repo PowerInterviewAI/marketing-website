@@ -42,7 +42,7 @@ export const faq: Faq = {
       question: '支持哪些平台？',
       category: 'gettingStarted',
       answer:
-        'Power Interview AI 支持 Windows 10/11 和 macOS 13 及更高版本，Apple 芯片和 Intel 芯片的 Mac 均可使用。',
+        'Power Interview AI 支持 Windows 10/11 和 macOS 14.4 及更高版本，Apple 芯片和 Intel 芯片的 Mac 均可使用。',
     },
     {
       question: '我可以用哪些语言面试？',
@@ -90,7 +90,7 @@ export const faq: Faq = {
       question: '你们接受哪些支付方式？',
       category: 'billing',
       answer:
-        '我们只接受加密货币。无需信用卡、PayPal 或传统银行支付。这能最大限度保护你交易的隐私和安全。只需购买加密货币，在应用内用它支付月度、季度或年度通行证即可。',
+        '我们只接受加密货币。无需信用卡、PayPal 或传统银行支付。这能最大限度保护你交易的隐私和安全。只需购买加密货币，在我们网站上的账户中（应用会为你打开）用它支付月度、季度或年度通行证即可。',
     },
     {
       question: '有免费试用吗？',

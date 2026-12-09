@@ -42,7 +42,7 @@ export const faq: Faq = {
       question: '어떤 플랫폼을 지원하나요?',
       category: 'gettingStarted',
       answer:
-        'Power Interview AI는 Windows 10/11과 macOS 13 이상에서 실행되며, Apple 실리콘 Mac과 Intel Mac을 모두 지원합니다.',
+        'Power Interview AI는 Windows 10/11과 macOS 14.4 이상에서 실행되며, Apple 실리콘 Mac과 Intel Mac을 모두 지원합니다.',
     },
     {
       question: '어떤 언어로 면접을 볼 수 있나요?',
@@ -90,7 +90,7 @@ export const faq: Faq = {
       question: '어떤 결제 수단을 받나요?',
       category: 'billing',
       answer:
-        '암호화폐만 받습니다. 신용카드, PayPal, 일반 은행 결제는 필요 없습니다. 덕분에 거래의 개인정보와 보안이 최대한 지켜집니다. 암호화폐를 준비해 앱 안에서 월간, 3개월, 연간 이용권을 결제하면 됩니다.',
+        '암호화폐만 받습니다. 신용카드, PayPal, 일반 은행 결제는 필요 없습니다. 덕분에 거래의 개인정보와 보안이 최대한 지켜집니다. 암호화폐를 준비해 웹사이트의 내 계정(앱에서 바로 열립니다)에서 월간, 3개월, 연간 이용권을 결제하면 됩니다.',
     },
     {
       question: '무료 체험이 있나요?',

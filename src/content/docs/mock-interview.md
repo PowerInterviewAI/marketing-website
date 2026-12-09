@@ -28,12 +28,12 @@ If your name or profile is missing, the app says so and sends you to **Account**
 
 ## Starting a Session
 
-Choose **Mock interview** on the home screen. The setup dialog asks for three things:
+Choose **Start mock interview** on the home screen. The setup dialog asks for three things:
 
 | Setting        | Options                          | Notes                                                                                  |
 | -------------- | -------------------------------- | -------------------------------------------------------------------------------------- |
-| **Seniority**  | Junior, Mid, Senior, Staff       | Sets how deep the questions go and how much the answers are expected to carry.          |
-| **Difficulty** | Easy, Standard, Hard             | Independent of seniority - a hard junior interview is a real thing.                     |
+| **Seniority**  | Junior, Mid-level, Senior, Staff+ | Sets how deep the questions go and how much the answers are expected to carry.          |
+| **Difficulty** | Warm-up, Standard, Hard          | Independent of seniority - a hard junior interview is a real thing.                     |
 | **Questions**  | 3, 5, 8 or 12                    | Each length shows roughly how long it runs; the dialog says how far your balance goes. |
 
 The interview language is the same setting the live assistant uses, edited in the same place - change it here and the live assistant follows, and the other way round.
@@ -62,13 +62,13 @@ Questions come in four kinds - **behavioural**, **technical**, **situational** a
 | Control                | What it does                                                                                  |
 | ---------------------- | ---------------------------------------------------------------------------------------------- |
 | **Done answering**     | Submits the answer and moves the interview on. Available while it is listening.                 |
-| **Live suggestions** (bulb) | Shows what the live assistant would have answered, beside the question. **Off by default** - the point of a mock session is that you do the thinking. Turn it on for a run where comparing the two is the exercise. |
+| **Live suggestions** (bulb) | Shows what the live assistant would have answered, beside the question. **On by default**, and also set in Configuration and the first-run setup. Turn it off for a run where composing your own answer unaided is the point. |
 | **End interview**      | Stops the session. Whatever was answered is still scored; the rest is dropped.                  |
 | **I'm ready**          | Appears only for a question the interviewer wrote instead of speaking (see [Languages](#languages)). Your answer is recorded from when you press it, so you can read the question first. |
 
 A question met with silence is recorded as skipped and scored as one, the way it would be in a real interview. There is no skip button and no repeat button, for the same reason.
 
-Stealth mode is not available during a mock interview - it exists to hide the assistant from a screen share on a live call, and there is no call here. Navigating away from the session ends it, so the app asks first.
+Stealth mode is not available during a mock interview - it exists to hide the assistant from a screen share on a live call, and there is no call here. Navigation is locked while the session runs: use **End interview** to leave.
 
 ---
 
@@ -121,7 +121,7 @@ A language marked **text only** in the setup dialog has no voice available. The 
 - **Treat a follow-up as the signal it is.** It means the answer left something open. Notice what you keep being asked twice.
 - **Run the same setup twice.** The questions are generated fresh each time, so a second run at the same seniority and difficulty is new material, not a re-read.
 - **Read the stronger answer, then say it back.** The gap between yours and it is the practice.
-- **Keep live suggestions off for the first run.** Turn them on for a later one, when the exercise is comparing your answer with the assistant's rather than producing your own.
+- **Turn live suggestions off for a run.** They are on by default; switch them off from the session bar when the exercise is producing your own answer rather than comparing it with the assistant's.
 
 ---
 

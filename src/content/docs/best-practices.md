@@ -6,7 +6,7 @@
 >
 > Getting the most from Power Interview AI requires more than just turning it on. The following practices will help you achieve accurate transcription, relevant AI suggestions, and a seamless interview experience.
 >
-> Shortcuts below are written in their Windows and Linux form. On macOS the base modifier is **Control+Option** (`⌃⌥`) instead of `Ctrl+Shift`, so `Ctrl+Shift+M` is `⌃⌥M`. See the [complete hotkey reference](/docs/live-interview) for both columns side by side.
+> Shortcuts below are written in their Windows form. On macOS the base modifier is **Control+Option** (`⌃⌥`) instead of `Ctrl+Shift`, so `Ctrl+Shift+M` is `⌃⌥M`. See the [complete hotkey reference](/docs/live-interview) for both columns side by side.
 
 ---
 
@@ -58,7 +58,7 @@ Run a short test session a few minutes before the interview starts:
 
 - Speak a few sentences and verify your voice appears in the transcript.
 - Play a short audio clip through your speakers and verify the loopback channel picks it up.
-- If the microphone channel is missing, re-check that your physical microphone is selected in **Audio Options**.
+- If the microphone channel is missing, re-check that your physical microphone is selected in **Audio Options**. The **Test** button beside the microphone in **Configuration** shows a level meter before any session starts.
 
 ![Audio Options - verify the correct microphone is selected](/media/docs/app/audio-options.png)
 
@@ -128,7 +128,7 @@ The assistant is at its best when it is confirming an answer you were already go
 - **Run one against the same context you will interview with.** A mock session for the job description you just pasted in rehearses that role, not interviewing in general.
 - **Run it at the seniority on the job ad, not the one you hold.** The gap between the two is the thing to practice.
 - **Read the report before the checklist below.** Its gaps section is a list of what to prepare, written from what you actually said.
-- **Keep live suggestions off the first time.** They show what the assistant would have answered, which is worth comparing against your own answer - but only after you have produced one.
+- **Turn live suggestions off the first time.** They are on by default and show what the assistant would have answered, which is worth comparing against your own answer - but only after you have produced one.
 
 ---
 
