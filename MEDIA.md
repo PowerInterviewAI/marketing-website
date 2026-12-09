@@ -77,7 +77,7 @@ narration is Kokoro-82M. The copy beside it says so, and it must never be captio
 report and live session windows (labelled Before / During) beside the presenter, with no headline
 because it sits under the hero's `h1`. `TourPlayer` centres its play button on the empty middle of
 the live window, so re-place the button if the cover layout changes. Production files, prompts,
-seeds and the full report live in `../pia-advertise/2026-11-26/assets/ad-90s/`.
+seeds and the full report live in `../pia-advertise/2026-11-26/assets/ad-90s/`. Its last 17 seconds (offer and end card) were rebuilt on 2026-12-09 for the 15-minute trial and state no trial length (`ad-90s/source/ending/`).
 
 ## Open Graph image
 
