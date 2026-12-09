@@ -6,8 +6,10 @@
  * and `src/proxy.ts` send a signed-out visitor to sign-in without a request to the API. It
  * proves nothing: a stale hint meets a 401 on the first API call, which clears it.
  *
- * Imports only the import-free `@/i18n/config`: `src/proxy.ts` reads `SIGNED_IN_COOKIE`.
+ * Imports only the import-free `@/i18n/config` and `@/config/routes`: `src/proxy.ts` reads
+ * `SIGNED_IN_COOKIE`.
  */
+import { ROUTES } from '@/config/routes';
 import { stripLocale } from '@/i18n/config';
 
 export const SIGNED_IN_COOKIE = 'pia_signed_in';
@@ -48,6 +50,14 @@ export function isMarkedSignedIn(): boolean {
 /** Fired on this window when the hint changes, so the header updates without a reload. */
 export const SIGNED_IN_EVENT = 'pia:signed-in-change';
 
+// The sign-in steps, which a `next` never leads back into (see `safeNextPath`).
+const AUTH_PATHS = new Set<string>([
+  ROUTES.signIn,
+  ROUTES.signUp,
+  ROUTES.forgotPassword,
+  ROUTES.appSignIn,
+]);
+
 /**
  * A `next` parameter is only ever a path on this site. Anything else - an absolute URL, a
  * protocol-relative `//evil.example`, a backslash trick, or `/\t/evil.example` (URL parsing drops
@@ -68,6 +78,9 @@ export function safeNextPath(value: string | null | undefined, fallback: string)
     // follows one off-site.
     const path = stripLocale(url.pathname);
     if (/^\/[/\\]/.test(path)) return fallback;
+    // Never back into a sign-in step: the page that read `next` would replace itself with itself
+    // and keep its spinner up (`/app-sign-in`), or forward a signed-in reader to a form again.
+    if (AUTH_PATHS.has(path.replace(/\/+$/, ''))) return fallback;
     return path + url.search + url.hash;
   } catch {
     return fallback;
