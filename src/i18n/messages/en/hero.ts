@@ -1,4 +1,4 @@
-/** The hero block, its demo carousel, trust strip and the install panel below it. */
+/** The hero block, its tutorials dialog, trust strip and the install panel below it. */
 export const hero = {
   title: 'Practice the interview. Get backup in the real one.',
   subtitle:
@@ -56,29 +56,27 @@ export const hero = {
     allLanguages: 'All {count} languages',
   },
 
+  // The narrated tutorials, in the order of /docs/video-tutorials and `TUTORIALS` in
+  // `sections/hero/constants.ts`. The narration is English in every locale.
   demo: {
-    watch: 'Watch demo',
-    title: 'Product demos',
-    close: 'Close demo',
-    clips: {
-      mock: {
-        title: 'Mock interview in Spanish',
-        description:
-          'The AI interviewer asks, you answer aloud, and your words appear as you speak.',
-      },
-      report: {
-        title: 'Scored report',
-        description: 'See your score, gaps, and a stronger version of each answer.',
-      },
-      live: {
-        title: 'Live help in Japanese',
-        description: 'Short talking points in your language beside the conversation.',
-      },
-      coding: {
-        title: 'Coding walkthrough',
-        description: 'Turn a coding problem into an approach, code, and complexity.',
-      },
-    },
+    watch: 'Watch tutorials',
+    title: 'Video tutorials',
+    close: 'Close tutorials',
+    counter: 'Tutorial {n} of {total}',
+    all: 'All video tutorials',
+    narration: 'Narrated in English, with subtitles.',
+    tutorials: [
+      'Your account',
+      'Setup and the home screen',
+      'The live interview',
+      'Saving an interview',
+      'A coding practice round',
+      'Describing a diagram',
+      'Mock interview and report',
+      'Languages and settings',
+      'Window shortcuts and hotkeys',
+      'Plans, website and notices',
+    ],
   },
 
   install: {

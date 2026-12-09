@@ -58,28 +58,24 @@ export const hero: Hero = {
   },
 
   demo: {
-    watch: 'Ver demo',
-    title: 'Demos del producto',
-    close: 'Cerrar demo',
-    clips: {
-      mock: {
-        title: 'Entrevista simulada en español',
-        description:
-          'El entrevistador de IA pregunta, respondes en voz alta y tus palabras aparecen al hablar.',
-      },
-      report: {
-        title: 'Informe con puntuación',
-        description: 'Consulta tu puntuación, tus carencias y una versión mejor de cada respuesta.',
-      },
-      live: {
-        title: 'Ayuda en directo en japonés',
-        description: 'Ideas breves en tu idioma junto a la conversación.',
-      },
-      coding: {
-        title: 'Recorrido de código',
-        description: 'Convierte un problema de código en enfoque, solución y complejidad.',
-      },
-    },
+    watch: 'Ver tutoriales',
+    title: 'Tutoriales en video',
+    close: 'Cerrar tutoriales',
+    counter: 'Tutorial {n} de {total}',
+    all: 'Todos los tutoriales en video',
+    narration: 'Narrado en inglés, con subtítulos.',
+    tutorials: [
+      'Tu cuenta',
+      'Configuración y pantalla de inicio',
+      'La entrevista en directo',
+      'Guardar una entrevista',
+      'Una ronda de práctica de código',
+      'Describir un diagrama',
+      'Entrevista simulada e informe',
+      'Idiomas y ajustes',
+      'Atajos de ventana y teclado',
+      'Planes, sitio web y avisos',
+    ],
   },
 
   install: {

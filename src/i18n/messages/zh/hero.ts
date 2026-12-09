@@ -58,27 +58,24 @@ export const hero: Hero = {
   },
 
   demo: {
-    watch: '观看演示',
-    title: '产品演示',
-    close: '关闭演示',
-    clips: {
-      mock: {
-        title: '西班牙语模拟面试',
-        description: 'AI 面试官提问，你开口回答，文字随语音显示。',
-      },
-      report: {
-        title: '评分报告',
-        description: '查看评分、不足之处和每个回答的改进版本。',
-      },
-      live: {
-        title: '日语实时帮助',
-        description: '在对话旁用你的语言显示简短要点。',
-      },
-      coding: {
-        title: '编程讲解',
-        description: '将编程题整理为思路、代码和复杂度。',
-      },
-    },
+    watch: '观看教程',
+    title: '视频教程',
+    close: '关闭教程',
+    counter: '教程 {n} / {total}',
+    all: '全部视频教程',
+    narration: '英文旁白，带字幕。',
+    tutorials: [
+      '你的账户',
+      '初始设置与主屏幕',
+      '实时面试',
+      '保存面试',
+      '编程练习',
+      '讲解架构图',
+      '模拟面试与报告',
+      '语言与设置',
+      '窗口操作与快捷键',
+      '套餐、网站与通知',
+    ],
   },
 
   install: {

@@ -1,26 +1,40 @@
 'use client';
 
-import React, { useState } from 'react';
+import React, { useCallback, useState } from 'react';
 
 import * as DialogPrimitive from '@radix-ui/react-dialog';
-import { Play, X } from 'lucide-react';
+import { ArrowRight, Play, X } from 'lucide-react';
 
 import { Button } from '@/components/ui/button';
+import { docPath } from '@/config/routes';
 import { useMessages } from '@/i18n/LocaleProvider';
+import { LocalizedLink } from '@/i18n/LocalizedLink';
+import { format } from '@/i18n/format';
 import { track } from '@/lib/analytics';
 import { cn } from '@/lib/utils';
 
-import { DEMO_CLIPS } from './constants';
+import { TUTORIALS } from './constants';
 
 /**
- * Product demos, recorded from the real app UI with scripted sample data.
- * Nothing downloads until the visitor opens the player.
+ * The narrated video tutorials, recorded on the real app with a sample account. Nothing
+ * downloads until the visitor opens the player. Each one plays with its sound on: the dialog
+ * opens on a click, and play() runs as each video mounts, close enough to that click or to a pick
+ * in the list to count as the gesture browsers ask before playing with sound. (The `autoplay`
+ * attribute does not count it in a strict policy, and an effect runs before the dialog's content
+ * has mounted.) A browser that still refuses leaves the poster and the controls. One finishing moves on to the next, and the
+ * last one stops there.
  */
 export const DemoDialog: React.FC<{ className?: string }> = ({ className }) => {
   const t = useMessages().hero.demo;
   const [open, setOpen] = useState(false);
   const [index, setIndex] = useState(0);
-  const clip = DEMO_CLIPS[index];
+  const tutorial = TUTORIALS[index];
+  const title = t.tutorials[index];
+  // Stable, so it runs once per mounted video (each source is its own element, by `key`) and a
+  // re-render never restarts one the visitor paused.
+  const playOnMount = useCallback((video: HTMLVideoElement | null) => {
+    video?.play().catch(() => undefined);
+  }, []);
 
   const changeOpen = (next: boolean) => {
     setOpen(next);
@@ -32,7 +46,7 @@ export const DemoDialog: React.FC<{ className?: string }> = ({ className }) => {
 
   const choose = (next: number) => {
     setIndex(next);
-    track('demo_select', { clip: DEMO_CLIPS[next].id });
+    track('demo_select', { clip: TUTORIALS[next].id });
   };
 
   return (
@@ -46,14 +60,16 @@ export const DemoDialog: React.FC<{ className?: string }> = ({ className }) => {
 
       <DialogPrimitive.Portal>
         <DialogPrimitive.Overlay className="fixed inset-0 z-50 bg-black/85 backdrop-blur-sm data-[state=open]:animate-in data-[state=closed]:animate-out data-[state=closed]:fade-out-0 data-[state=open]:fade-in-0" />
-        <DialogPrimitive.Content className="fixed left-1/2 top-1/2 z-50 max-h-[94dvh] w-[min(96vw,1120px,calc((94dvh-190px)*16/9))] min-w-[min(96vw,340px)] -translate-x-1/2 -translate-y-1/2 overflow-y-auto rounded-xl border border-border-strong bg-card shadow-elevation-3 focus:outline-none">
+        <DialogPrimitive.Content className="fixed left-1/2 top-1/2 z-50 max-h-[94dvh] w-[min(96vw,1120px,calc((94dvh-290px)*16/9))] min-w-[min(96vw,340px)] -translate-x-1/2 -translate-y-1/2 overflow-y-auto rounded-xl border border-border-strong bg-card shadow-elevation-3 focus:outline-none">
           <div className="flex items-start justify-between gap-4 p-4">
             <div className="min-w-0">
               <DialogPrimitive.Title className="text-lg font-semibold">
-                {t.clips[clip.id].title}
+                {title}
               </DialogPrimitive.Title>
               <DialogPrimitive.Description className="mt-0.5 text-sm text-muted-foreground">
-                {t.clips[clip.id].description}
+                {format(t.counter, { n: index + 1, total: TUTORIALS.length })}
+                {' · '}
+                {t.narration}
               </DialogPrimitive.Description>
             </div>
             <DialogPrimitive.Close
@@ -66,41 +82,53 @@ export const DemoDialog: React.FC<{ className?: string }> = ({ className }) => {
 
           <div className="aspect-video bg-black">
             <video
-              key={clip.src}
-              src={clip.src}
-              poster={clip.poster}
-              title={t.clips[clip.id].title}
+              ref={playOnMount}
+              key={tutorial.src}
+              src={tutorial.src}
+              poster={tutorial.poster}
+              title={title}
               className="size-full"
               preload="metadata"
-              autoPlay
-              muted
               playsInline
               controls
-              onEnded={() => setIndex((current) => (current + 1) % DEMO_CLIPS.length)}
+              onEnded={() => {
+                if (index + 1 < TUTORIALS.length) setIndex(index + 1);
+              }}
             />
           </div>
 
-          <div
-            role="group"
-            aria-label={t.title}
-            className="grid grid-cols-2 gap-2 p-3 lg:grid-cols-4"
-          >
-            {DEMO_CLIPS.map((item, itemIndex) => (
-              <button
-                key={item.id}
-                type="button"
-                aria-pressed={itemIndex === index}
-                onClick={() => choose(itemIndex)}
-                className={cn(
-                  'min-h-10 rounded-lg border px-3 py-2 text-left text-xs font-semibold leading-snug transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring sm:text-sm',
-                  itemIndex === index
-                    ? 'border-primary bg-primary/10'
-                    : 'border-border hover:border-border-strong hover:bg-accent'
-                )}
-              >
-                {t.clips[item.id].title}
-              </button>
+          <ol aria-label={t.title} className="grid grid-cols-2 gap-2 p-3 lg:grid-cols-5">
+            {TUTORIALS.map((item, itemIndex) => (
+              <li key={item.id} className="min-w-0">
+                <button
+                  type="button"
+                  aria-current={itemIndex === index ? 'true' : undefined}
+                  onClick={() => choose(itemIndex)}
+                  className={cn(
+                    'flex size-full min-h-10 items-start gap-2 rounded-lg border px-3 py-2 text-left text-xs font-semibold leading-snug transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring sm:text-sm',
+                    itemIndex === index
+                      ? 'border-primary bg-primary/10'
+                      : 'border-border hover:border-border-strong hover:bg-accent'
+                  )}
+                >
+                  <span className="shrink-0 tabular-nums text-muted-foreground">
+                    {itemIndex + 1}.
+                  </span>
+                  <span className="min-w-0">{t.tutorials[itemIndex]}</span>
+                </button>
+              </li>
             ))}
+          </ol>
+
+          <div className="flex justify-end px-4 pb-4">
+            <LocalizedLink
+              href={docPath('video-tutorials')}
+              prefetch={false}
+              className="inline-flex items-center gap-1.5 rounded-md text-sm font-semibold text-primary hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+            >
+              {t.all}
+              <ArrowRight className="size-4 rtl:rotate-180" aria-hidden="true" />
+            </LocalizedLink>
           </div>
         </DialogPrimitive.Content>
       </DialogPrimitive.Portal>

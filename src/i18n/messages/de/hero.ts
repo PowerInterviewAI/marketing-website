@@ -58,28 +58,24 @@ export const hero: Hero = {
   },
 
   demo: {
-    watch: 'Demo ansehen',
-    title: 'Produktdemos',
-    close: 'Demo schließen',
-    clips: {
-      mock: {
-        title: 'Probeinterview auf Spanisch',
-        description:
-          'Der KI-Interviewer fragt, du antwortest laut, und deine Worte erscheinen beim Sprechen.',
-      },
-      report: {
-        title: 'Bewerteter Bericht',
-        description: 'Sieh Bewertung, Lücken und eine stärkere Version jeder Antwort.',
-      },
-      live: {
-        title: 'Live-Hilfe auf Japanisch',
-        description: 'Kurze Gesprächspunkte in deiner Sprache neben dem Gespräch.',
-      },
-      coding: {
-        title: 'Coding-Durchgang',
-        description: 'Mach aus einer Coding-Aufgabe Ansatz, Code und Komplexität.',
-      },
-    },
+    watch: 'Tutorials ansehen',
+    title: 'Video-Tutorials',
+    close: 'Tutorials schließen',
+    counter: 'Tutorial {n} von {total}',
+    all: 'Alle Video-Tutorials',
+    narration: 'Auf Englisch gesprochen, mit Untertiteln.',
+    tutorials: [
+      'Dein Konto',
+      'Einrichtung und Startseite',
+      'Das Live-Interview',
+      'Ein Interview speichern',
+      'Eine Coding-Übungsrunde',
+      'Ein Diagramm erklären',
+      'Probeinterview und Bericht',
+      'Sprachen und Einstellungen',
+      'Fenster-Shortcuts und Hotkeys',
+      'Pläne, Website und Hinweise',
+    ],
   },
 
   install: {

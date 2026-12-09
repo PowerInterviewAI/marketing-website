@@ -7,13 +7,27 @@ export const RELEASES_API_URL =
 export type InstallPlatform = 'windows' | 'macos';
 export type WindowsShell = 'cmd' | 'powershell';
 
-/** Recorded from the real app UI with scripted sample data. Titles live in `hero.demo.clips`. */
-export const DEMO_CLIPS = [
-  { id: 'mock', src: '/media/demos/mock.mp4', poster: '/media/demos/mock.webp' },
-  { id: 'report', src: '/media/demos/report.mp4', poster: '/media/demos/report.webp' },
-  { id: 'live', src: '/media/demos/live.mp4', poster: '/media/demos/live.webp' },
-  { id: 'coding', src: '/media/demos/coding.mp4', poster: '/media/demos/coding.webp' },
-] as const;
+/**
+ * The narrated tutorials the hero's "Watch tutorials" dialog plays, in the order of
+ * /docs/video-tutorials. Titles live in `hero.demo.tutorials`, by index; each poster is the
+ * frame of its opening card (`getVideoPoster` in `src/lib/media.ts`).
+ */
+export const TUTORIALS = [
+  '01-your-account',
+  '02-setup-and-home',
+  '03-live-interview',
+  '04-saving-an-interview',
+  '05-coding-round-stealth',
+  '06-diagram-triggered-suggestion',
+  '07-mock-interview',
+  '08-languages-and-settings',
+  '09-window-and-stealth',
+  '10-plans-website-notices',
+].map((name) => ({
+  id: name,
+  src: `/media/tutorials/${name}.mp4`,
+  poster: `/media/tutorials/${name}.webp`,
+}));
 
 /** Generate the install command by platform (and, for Windows, by shell). */
 export const getInstallCommand = (
