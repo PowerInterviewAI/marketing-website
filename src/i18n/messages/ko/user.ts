@@ -204,7 +204,7 @@ export const user: User = {
       action: '작업',
     },
     copyOrder: '주문 번호 복사',
-    orderHint: '결제에 대해 궁금한 점이 있으면 주문 ID와 함께 {email}로 문의하세요.',
+    orderHint: '결제에 대해 궁금한 점이 있으면 주문 ID와 함께 {email}으로 문의하세요.',
   },
   status: {
     waiting: '결제 대기 중',
