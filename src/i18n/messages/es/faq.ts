@@ -108,7 +108,7 @@ export const faq: Faq = {
       question: '¿Puedo pedir un reembolso?',
       category: 'billing',
       answer:
-        'Los reembolsos los gestiona nuestro equipo de soporte. Escribe a support@powerinterviewai.com en los 14 días siguientes a la compra con tu número de pedido. Si se aprueba el reembolso, cerramos el tiempo de suscripción que pagaste y te devolvemos el dinero.',
+        'Los reembolsos los gestiona nuestro equipo de soporte. Escribe a {email} en los 14 días siguientes a la compra con tu número de pedido. Si se aprueba el reembolso, cerramos el tiempo de suscripción que pagaste y te devolvemos el dinero.',
     },
   ],
 };

@@ -108,7 +108,7 @@ export const faq: Faq = {
       question: 'Kann ich eine Erstattung bekommen?',
       category: 'billing',
       answer:
-        'Erstattungen bearbeitet unser Support-Team. Schreib innerhalb von 14 Tagen nach dem Kauf mit deiner Bestellnummer an support@powerinterviewai.com. Wird die Erstattung genehmigt, beenden wir die damit bezahlte Abonnementzeit und überweisen dir das Geld zurück.',
+        'Erstattungen bearbeitet unser Support-Team. Schreib innerhalb von 14 Tagen nach dem Kauf mit deiner Bestellnummer an {email}. Wird die Erstattung genehmigt, beenden wir die damit bezahlte Abonnementzeit und überweisen dir das Geld zurück.',
     },
   ],
 };
