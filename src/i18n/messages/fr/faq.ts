@@ -108,7 +108,7 @@ export const faq: Faq = {
       question: 'Puis-je être remboursé ?',
       category: 'billing',
       answer:
-        'Les remboursements sont gérés par notre équipe d’assistance. Écrivez à team@vectorleappulse.xyz dans les 14 jours suivant l’achat, avec votre numéro de commande. Si le remboursement est accepté, nous mettons fin au temps d’abonnement correspondant et vous renvoyons l’argent.',
+        'Les remboursements sont gérés par notre équipe d’assistance. Écrivez à {email} dans les 14 jours suivant l’achat, avec votre numéro de commande. Si le remboursement est accepté, nous mettons fin au temps d’abonnement correspondant et vous renvoyons l’argent.',
     },
   ],
 };

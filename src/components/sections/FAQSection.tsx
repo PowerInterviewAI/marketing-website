@@ -1,7 +1,6 @@
 import React from 'react';
 
-import { SiProtonmail } from '@icons-pack/react-simple-icons';
-import { ArrowRight } from 'lucide-react';
+import { ArrowRight, Mail } from 'lucide-react';
 
 import {
   Accordion,
@@ -59,7 +58,7 @@ export const FAQSection: React.FC<FAQSectionProps> = ({ locale, standalone = fal
             )}
             <Button variant="ghost" asChild>
               <LocalizedLink href={homeAnchor(SECTIONS.contact)}>
-                <SiProtonmail className="size-4" />
+                <Mail className="size-4" />
                 {copy.contact}
               </LocalizedLink>
             </Button>

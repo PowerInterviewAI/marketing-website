@@ -1,3 +1,4 @@
+import { getFaqItems } from '@/config/faq';
 import { INTERVIEW_LANGUAGES, LANGUAGE_COUNT, VOICE_LANGUAGE_COUNT } from '@/config/languages';
 import { ROUTES, docPath } from '@/config/routes';
 import { SITE_NAME, SITE_URL, SOCIAL_PROFILES, SUPPORT_EMAIL, absoluteUrl } from '@/config/site';
@@ -61,7 +62,7 @@ export async function GET() {
       `- ${language.name} (${language.nativeName})${language.hasVoice ? ' - spoken mock interviewer' : ''}`
   ).join('\n');
 
-  const faq = messages.faq.items
+  const faq = getFaqItems('en')
     .map((item) => `### ${item.question}\n\n${item.answer}`)
     .join('\n\n');
 

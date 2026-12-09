@@ -10,9 +10,11 @@
  *
  * Plain data, no imports.
  */
-export const SITE_URL = 'https://www.powerinterviewai.com';
+/** The domain, written once: every site URL and email address in code is built from it. */
+export const SITE_DOMAIN = 'powerinterviewai.com';
+export const SITE_URL = `https://www.${SITE_DOMAIN}`;
 export const SITE_NAME = 'Power Interview AI';
-export const SUPPORT_EMAIL = 'team@vectorleappulse.xyz';
+export const SUPPORT_EMAIL = `support@${SITE_DOMAIN}`;
 
 /** Every public profile the Contact section links to. */
 export const SOCIAL_PROFILES = [

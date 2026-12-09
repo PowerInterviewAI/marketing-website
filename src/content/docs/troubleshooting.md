@@ -228,7 +228,7 @@ Your session token may have expired. Log in again. If this happens repeatedly, c
 
 If none of the above resolves your issue:
 
-- **Email**: [team@vectorleappulse.xyz](mailto:team@vectorleappulse.xyz)
+- **Email**: [support@powerinterviewai.com](mailto:support@powerinterviewai.com)
 - **Discord**: [discord.gg/TJJp5azK7Z](https://discord.gg/TJJp5azK7Z)
 - **Telegram**: [t.me/power_interview_ai](https://t.me/power_interview_ai)
 - **GitHub Issues**: Open an issue at [github.com/PowerInterviewAI/client-app](https://github.com/PowerInterviewAI/client-app)

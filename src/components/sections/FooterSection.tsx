@@ -2,14 +2,15 @@
 
 import React from 'react';
 
-import { SiDiscord, SiGithub, SiProtonmail, SiTelegram, SiX } from '@icons-pack/react-simple-icons';
-import { ArrowRight } from 'lucide-react';
+import { SiDiscord, SiGithub, SiTelegram, SiX } from '@icons-pack/react-simple-icons';
+import { ArrowRight, Mail } from 'lucide-react';
 import Image from 'next/image';
 
 import Container from '@/components/Container';
 import { DownloadCta } from '@/components/DownloadCta';
 import { NavLink } from '@/components/NavLink';
 import { DOWNLOAD_HREF, ROUTES, SECTIONS, docPath, homeAnchor } from '@/config/routes';
+import { SUPPORT_EMAIL } from '@/config/site';
 import { useMessages } from '@/i18n/LocaleProvider';
 import { LocalizedLink } from '@/i18n/LocalizedLink';
 
@@ -20,7 +21,7 @@ const SOCIALS = [
   { icon: SiTelegram, label: 'Telegram', href: 'https://t.me/power_interview_ai' },
   { icon: SiX, label: 'X', href: 'https://x.com/power_interview' },
   { icon: SiDiscord, label: 'Discord', href: 'https://discord.gg/TJJp5azK7Z' },
-  { icon: SiProtonmail, label: 'Email', href: 'mailto:team@vectorleappulse.xyz' },
+  { icon: Mail, label: 'Email', href: `mailto:${SUPPORT_EMAIL}` },
 ] as const;
 
 const RESOURCE_LINKS = [

@@ -120,7 +120,7 @@ export const faq = {
       question: 'Can I get a refund?',
       category: 'billing',
       answer:
-        'Refunds are handled by our support team. Email team@vectorleappulse.xyz within 14 days of purchase with your order ID. If your refund is approved, we end the subscription time it paid for and send the money back to you.',
+        'Refunds are handled by our support team. Email {email} within 14 days of purchase with your order ID. If your refund is approved, we end the subscription time it paid for and send the money back to you.',
     },
   ] as FaqEntry[],
 };
