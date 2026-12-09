@@ -14,7 +14,7 @@ Power Interview AI is a privacy-first AI interview coach that works in two stage
 
 Both stages read the same profile, so the questions you rehearse against and the answers you are prompted with are about the role you are actually interviewing for.
 
-The model is provided for you - there is nothing to connect or configure. New accounts start on the Lite model for their free 30 minutes, and a subscription moves you to the Max model with unlimited interview time and no practical rate limit.
+The model is provided for you - there is nothing to connect or configure. New accounts start on the Lite model for their free 15 minutes, and a subscription moves you to the Max model with unlimited interview time and no practical rate limit.
 
 ---
 
@@ -76,7 +76,7 @@ The model is provided for you - there is nothing to connect or configure. New ac
 
 ### Plans & Payments
 
-- 30 free minutes for every new account, on the Lite model with every feature, spent by the minute across live and mock sessions
+- 15 free minutes for every new account, on the Lite model with every feature, spent by the minute across live and mock sessions
 - A subscription - $25 a month, $60 a quarter or $180 a year - makes every session unlimited on the Max model
 - Passes are prepaid in coins and never renew on their own
 - Your plan and its end date, or your free time left, are shown live inside the app

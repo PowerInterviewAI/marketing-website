@@ -36,7 +36,7 @@ export const faq: Faq = {
       question: 'Quel modèle d’IA génère les suggestions ?',
       category: 'product',
       answer:
-        'Le modèle est fourni pour vous : rien à connecter ni à configurer. Les nouveaux comptes utilisent notre modèle Lite pendant leurs 30 minutes offertes, et un abonnement vous fait passer à notre modèle Max, sans limite d’usage en pratique.',
+        'Le modèle est fourni pour vous : rien à connecter ni à configurer. Les nouveaux comptes utilisent notre modèle Lite pendant leurs 15 minutes offertes, et un abonnement vous fait passer à notre modèle Max, sans limite d’usage en pratique.',
     },
     {
       question: 'Quelles plateformes sont prises en charge ?',
@@ -78,13 +78,13 @@ export const faq: Faq = {
       question: 'Combien coûte un entretien d’entraînement ?',
       category: 'billing',
       answer:
-        'Rien en plus de votre formule. Avec un abonnement, les entretiens d’entraînement sont illimités. Pendant l’essai gratuit, un entraînement consomme le temps à la minute, comme l’assistant en direct : une séance de 5 questions dure en général environ 13 minutes et une de 8 environ 20, les 30 minutes offertes suffisent donc pour une séance complète de 8 questions. Si votre temps gratuit s’épuise en plein entretien, il s’arrête là et vous recevez quand même votre rapport.',
+        'Rien en plus de votre formule. Avec un abonnement, les entretiens d’entraînement sont illimités. Pendant l’essai gratuit, un entraînement consomme le temps à la minute, comme l’assistant en direct : une séance de 5 questions dure en général environ 13 minutes et une de 8 environ 20, les 15 minutes offertes suffisent donc pour une séance complète de 5 questions. Si votre temps gratuit s’épuise en plein entretien, il s’arrête là et vous recevez quand même votre rapport.',
     },
     {
       question: 'Comment fonctionne l’abonnement ?',
       category: 'billing',
       answer:
-        'Chaque compte commence avec 30 minutes offertes avec le modèle Lite. Ensuite, un abonnement vous donne des entretiens en direct et d’entraînement illimités avec le modèle Max : 25 $ pour un mois, 60 $ pour un trimestre (20 $ par mois) ou 180 $ pour un an (15 $ par mois). C’est un pass prépayé, pas un prélèvement récurrent : rien ne se renouvelle tout seul, et l’achat d’un autre pass pendant qu’un premier est actif ajoute sa durée après la date de fin actuelle.',
+        'Chaque compte commence avec 15 minutes offertes avec le modèle Lite. Ensuite, un abonnement vous donne des entretiens en direct et d’entraînement illimités avec le modèle Max : 25 $ pour un mois, 60 $ pour un trimestre (20 $ par mois) ou 180 $ pour un an (15 $ par mois). C’est un pass prépayé, pas un prélèvement récurrent : rien ne se renouvelle tout seul, et l’achat d’un autre pass pendant qu’un premier est actif ajoute sa durée après la date de fin actuelle.',
     },
     {
       question: 'Quels moyens de paiement acceptez-vous ?',
@@ -96,7 +96,7 @@ export const faq: Faq = {
       question: 'Existe-t-il un essai gratuit ?',
       category: 'billing',
       answer:
-        'Oui ! Les nouveaux utilisateurs disposent de 30 minutes offertes avec notre modèle Lite, sans limite d’usage en pratique et sans interruption. Elles incluent toutes les fonctionnalités : suggestions en direct, suggestions à la demande et entretiens d’entraînement. Un abonnement vous fait passer au modèle Max avec un temps d’entretien illimité.',
+        'Oui ! Les nouveaux utilisateurs disposent de 15 minutes offertes avec notre modèle Lite, sans limite d’usage en pratique et sans interruption. Elles incluent toutes les fonctionnalités : suggestions en direct, suggestions à la demande et entretiens d’entraînement. Un abonnement vous fait passer au modèle Max avec un temps d’entretien illimité.',
     },
     {
       question: 'Puis-je utiliser mon compte sur plusieurs ordinateurs ?',

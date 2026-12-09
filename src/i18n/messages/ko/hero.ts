@@ -4,7 +4,7 @@ export const hero: Hero = {
   title: '면접은 연습으로 준비하고, 실전은 도움을 받으세요.',
   subtitle:
     '모든 답변을 채점하는 AI 면접관과 소리 내어 연습하고, 실제 통화에서는 Zoom, Meet, Teams 옆에 실시간 자막과 답변 포인트를 띄우세요. 모든 직무, 내 언어로.',
-  free: '30분 무료',
+  free: '15분 무료',
   noCard: '신용카드 불필요',
 
   trust: {
@@ -29,7 +29,7 @@ export const hero: Hero = {
     macArm: 'Apple 실리콘 Mac',
     macIntel: 'Intel Mac',
     free: '무료 다운로드',
-    stickyNote: '30분 무료',
+    stickyNote: '15분 무료',
     mobileNote: 'Power Interview AI는 Windows PC와 Mac에서 실행됩니다.',
     shareLink: 'PC로 링크 보내기',
     copyLink: 'PC용 링크 복사',
@@ -87,7 +87,7 @@ export const hero: Hero = {
 
   install: {
     eyebrow: '설치',
-    title: '무료 30분 시작하기',
+    title: '무료 15분 시작하기',
     description: '앱을 다운로드하고 이력서를 추가한 뒤 오늘 밤 첫 모의 면접을 시작하세요.',
     more: '다른 설치 방법',
     tabCli: '명령줄',

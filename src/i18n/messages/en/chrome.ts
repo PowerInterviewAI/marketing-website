@@ -31,7 +31,7 @@ export const chrome = {
   },
   footer: {
     ctaTitle: 'Your next interview is the one to get right',
-    ctaBody: 'Start with 30 free minutes on Windows or macOS. No credit card needed.',
+    ctaBody: 'Start with 15 free minutes on Windows or macOS. No credit card needed.',
     ctaButton: 'Download Power Interview AI',
     tagline: 'Practice interviews out loud in your language, with privacy built in.',
     product: 'Product',
@@ -67,7 +67,7 @@ export const chrome = {
     pricing: {
       aria: 'Loading pricing',
       eyebrow: 'Pricing',
-      title: '30 free minutes, then unlimited',
+      title: '15 free minutes, then unlimited',
     },
     team: {
       aria: 'Loading team',

@@ -4,7 +4,7 @@ export const hero: Hero = {
   title: '先练好面试，真正面试时有人帮。',
   subtitle:
     '与会为每个回答打分的 AI 面试官开口练习；真正通话时，在 Zoom、Meet 或 Teams 旁显示实时转写和回答要点。适用于各类岗位，用你的语言。',
-  free: '30 分钟免费',
+  free: '15 分钟免费',
   noCard: '无需信用卡',
 
   trust: {
@@ -29,7 +29,7 @@ export const hero: Hero = {
     macArm: 'Apple 芯片 Mac',
     macIntel: 'Intel Mac',
     free: '免费下载',
-    stickyNote: '30 分钟免费',
+    stickyNote: '15 分钟免费',
     mobileNote: 'Power Interview AI 可在 Windows 电脑和 Mac 上运行。',
     shareLink: '发送链接到我的电脑',
     copyLink: '复制电脑下载链接',
@@ -87,7 +87,7 @@ export const hero: Hero = {
 
   install: {
     eyebrow: '安装',
-    title: '开始你的免费 30 分钟',
+    title: '开始你的免费 15 分钟',
     description: '下载应用，添加简历，今晚就开始第一场模拟面试。',
     more: '更多安装方式',
     tabCli: '命令行',

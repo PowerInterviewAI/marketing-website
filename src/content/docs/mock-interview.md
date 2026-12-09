@@ -101,7 +101,7 @@ On the free trial, a mock interview spends it by the minute like a live one, fro
 | 8 questions  | 20 minutes   |
 | 12 questions | 30 minutes   |
 
-These are estimates: long answers and follow-ups make a session longer. The setup dialog shows the estimate and how many minutes your free time covers. The free 30 minutes cover one full 8-question session.
+These are estimates: long answers and follow-ups make a session longer. The setup dialog shows the estimate and how many minutes your free time covers. The free 15 minutes cover one full 5-question session.
 
 On the free trial you need at least a minute left to start. The app warns you when about five minutes and one minute are left, and if it runs out mid-interview the session ends there, keeps the answer you were giving, and still produces your report.
 

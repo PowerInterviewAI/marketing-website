@@ -10,12 +10,12 @@ export const meta = {
   site: {
     title: 'Power Interview AI - AI Mock Interview & Live Interview Help',
     description:
-      'Privacy-first AI interview coach for Zoom, Google Meet and Teams: mock interviews, real-time transcription and reply suggestions. 30 minutes free.',
+      'Privacy-first AI interview coach for Zoom, Google Meet and Teams: mock interviews, real-time transcription and reply suggestions. 15 minutes free.',
     ogTitle: 'Power Interview AI - AI Mock Interview & Live Interview Help',
     ogAlt: 'Power Interview AI - AI mock interviews and live interview help',
     twitterTitle: 'Power Interview AI - AI Mock Interview & Live Interview Help',
     twitterDescription:
-      'New users get a 30-minute free trial on our Lite model - every feature, no practical rate limit, no interruptions. Privacy-first AI interview coach for Zoom, Google Meet, Teams. Real-time transcription, AI suggestions, mock interviews, and smart exports.',
+      'New users get a 15-minute free trial on our Lite model - every feature, no practical rate limit, no interruptions. Privacy-first AI interview coach for Zoom, Google Meet, Teams. Real-time transcription, AI suggestions, mock interviews, and smart exports.',
     keywords: [
       'AI interview assistant',
       'interview coach',
@@ -23,7 +23,7 @@ export const meta = {
       'AI note taker',
       'mock interview',
       'free trial',
-      '30-minute free trial',
+      '15-minute free trial',
       'Lite model',
       'no practical rate limit',
       'technical interview help',
@@ -56,7 +56,7 @@ export const meta = {
   home: {
     title: 'Power Interview AI - AI Mock Interview & Live Interview Help',
     description:
-      'Two features, any job: a spoken AI mock interview that scores every answer, then live suggestions on the real Zoom, Meet or Teams call. 30 min free.',
+      'Two features, any job: a spoken AI mock interview that scores every answer, then live suggestions on the real Zoom, Meet or Teams call. 15 min free.',
   },
   howItWorks: {
     title: 'How It Works: Rehearse, Then Live Help',
@@ -72,12 +72,12 @@ export const meta = {
     title: 'Interview in {count} Languages',
     /** `{count}` and `{voices}` are derived from src/config/languages.ts. */
     description:
-      'Practice and sit interviews in {count} languages, with {voices} spoken aloud by the AI mock interviewer. Check yours and start with 30 free minutes.',
+      'Practice and sit interviews in {count} languages, with {voices} spoken aloud by the AI mock interviewer. Check yours and start with 15 free minutes.',
   },
   pricing: {
-    title: 'Plans & Pricing: 30 Minutes Free',
+    title: 'Plans & Pricing: 15 Minutes Free',
     description:
-      'Power Interview AI pricing: 30 free minutes, then unlimited interviews for $25 a month, $60 a quarter or $180 a year. Prepaid in crypto, never auto-renewed.',
+      'Power Interview AI pricing: 15 free minutes, then unlimited interviews for $25 a month, $60 a quarter or $180 a year. Prepaid in crypto, never auto-renewed.',
   },
   faq: {
     title: 'FAQ: Mock Interviews, Live Help, Plans',
@@ -104,7 +104,7 @@ export const meta = {
       'Works for any role, not just software engineering - questions and scoring come from the job description you paste in',
       'AI meeting note taker for Zoom, Google Meet and Microsoft Teams, with AI summaries and action items',
       '{languages} interview languages across both the mock session and the live call, {voices} of them spoken aloud by the mock interviewer',
-      '30-minute free trial on our Lite model with every feature - no practical rate limit, no interruptions',
+      '15-minute free trial on our Lite model with every feature - no practical rate limit, no interruptions',
       'Privacy-first: transcripts never retained after the session',
     ],
   },

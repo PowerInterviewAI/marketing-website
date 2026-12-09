@@ -49,7 +49,7 @@ export async function GET() {
   const plans = getPlans()
     .map((plan) =>
       plan.price_usd === 0
-        ? `- ${planNames[plan.plan]}: 30 free minutes of interviews, once, on the Lite model, with every feature.`
+        ? `- ${planNames[plan.plan]}: 15 free minutes of interviews, once, on the Lite model, with every feature.`
         : `- ${planNames[plan.plan]}: $${plan.price_usd} prepaid for ${plan.months} month${
             plan.months === 1 ? '' : 's'
           } ($${plan.price_per_month_usd} a month), unlimited live and mock interviews on the Max model, never auto-renewed.`

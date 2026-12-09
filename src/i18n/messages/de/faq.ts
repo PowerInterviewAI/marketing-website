@@ -36,7 +36,7 @@ export const faq: Faq = {
       question: 'Welches KI-Modell steckt hinter den Vorschlägen?',
       category: 'product',
       answer:
-        'Das Modell wird für dich bereitgestellt - nichts zu verbinden oder einzurichten. Neue Konten nutzen in ihren 30 Gratisminuten unser Lite-Modell, und ein Abonnement bringt dich zu unserem Max-Modell, praktisch ohne Ratenlimit.',
+        'Das Modell wird für dich bereitgestellt - nichts zu verbinden oder einzurichten. Neue Konten nutzen in ihren 15 Gratisminuten unser Lite-Modell, und ein Abonnement bringt dich zu unserem Max-Modell, praktisch ohne Ratenlimit.',
     },
     {
       question: 'Welche Plattformen werden unterstützt?',
@@ -78,13 +78,13 @@ export const faq: Faq = {
       question: 'Was kostet ein Probeinterview?',
       category: 'billing',
       answer:
-        'Nichts zusätzlich zu deinem Tarif. Mit einem Abonnement sind Probeinterviews unbegrenzt. In der Gratiszeit verbraucht ein Probeinterview sie minutenweise, wie der Live-Assistent: Eine Sitzung mit 5 Fragen dauert meist etwa 13 Minuten, eine mit 8 Fragen etwa 20, die 30 Gratisminuten reichen also für eine vollständige Sitzung mit 8 Fragen. Läuft deine Gratiszeit mitten im Interview ab, endet es dort, und du bekommst trotzdem deinen Bericht.',
+        'Nichts zusätzlich zu deinem Tarif. Mit einem Abonnement sind Probeinterviews unbegrenzt. In der Gratiszeit verbraucht ein Probeinterview sie minutenweise, wie der Live-Assistent: Eine Sitzung mit 5 Fragen dauert meist etwa 13 Minuten, eine mit 8 Fragen etwa 20, die 15 Gratisminuten reichen also für eine vollständige Sitzung mit 5 Fragen. Läuft deine Gratiszeit mitten im Interview ab, endet es dort, und du bekommst trotzdem deinen Bericht.',
     },
     {
       question: 'Wie funktioniert das Abonnement?',
       category: 'billing',
       answer:
-        'Jedes Konto startet mit 30 Gratisminuten mit dem Lite-Modell. Danach bekommst du mit einem Abonnement unbegrenzte Live- und Probeinterviews mit dem Max-Modell: $25 für einen Monat, $60 für ein Quartal ($20 im Monat) oder $180 für ein Jahr ($15 im Monat). Es ist ein vorausbezahlter Pass, keine wiederkehrende Abbuchung - nichts verlängert sich von selbst, und wenn du einen weiteren Pass kaufst, während einer läuft, wird seine Laufzeit an das aktuelle Enddatum angehängt.',
+        'Jedes Konto startet mit 15 Gratisminuten mit dem Lite-Modell. Danach bekommst du mit einem Abonnement unbegrenzte Live- und Probeinterviews mit dem Max-Modell: $25 für einen Monat, $60 für ein Quartal ($20 im Monat) oder $180 für ein Jahr ($15 im Monat). Es ist ein vorausbezahlter Pass, keine wiederkehrende Abbuchung - nichts verlängert sich von selbst, und wenn du einen weiteren Pass kaufst, während einer läuft, wird seine Laufzeit an das aktuelle Enddatum angehängt.',
     },
     {
       question: 'Welche Zahlungsmethoden akzeptiert ihr?',
@@ -96,7 +96,7 @@ export const faq: Faq = {
       question: 'Gibt es eine kostenlose Testphase?',
       category: 'billing',
       answer:
-        'Ja! Neue Nutzer:innen bekommen 30 Gratisminuten mit unserem Lite-Modell - praktisch ohne Ratenlimit und ohne Unterbrechungen. Sie enthalten alle Funktionen: Live-Vorschläge, Vorschläge auf Abruf und Probeinterviews. Ein Abonnement bringt dich zum Max-Modell mit unbegrenzter Interviewzeit.',
+        'Ja! Neue Nutzer:innen bekommen 15 Gratisminuten mit unserem Lite-Modell - praktisch ohne Ratenlimit und ohne Unterbrechungen. Sie enthalten alle Funktionen: Live-Vorschläge, Vorschläge auf Abruf und Probeinterviews. Ein Abonnement bringt dich zum Max-Modell mit unbegrenzter Interviewzeit.',
     },
     {
       question: 'Kann ich mein Konto auf mehreren Computern nutzen?',

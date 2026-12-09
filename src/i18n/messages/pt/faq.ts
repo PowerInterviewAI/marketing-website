@@ -36,7 +36,7 @@ export const faq: Faq = {
       question: 'Qual modelo de IA gera as sugestões?',
       category: 'product',
       answer:
-        'O modelo é fornecido para você: não há nada para conectar ou configurar. Contas novas usam nosso modelo Lite nos 30 minutos grátis, e uma assinatura leva você ao nosso modelo Max, sem limite de uso na prática.',
+        'O modelo é fornecido para você: não há nada para conectar ou configurar. Contas novas usam nosso modelo Lite nos 15 minutos grátis, e uma assinatura leva você ao nosso modelo Max, sem limite de uso na prática.',
     },
     {
       question: 'Quais plataformas são compatíveis?',
@@ -78,13 +78,13 @@ export const faq: Faq = {
       question: 'Quanto custa uma entrevista simulada?',
       category: 'billing',
       answer:
-        'Nada além do seu plano. Com uma assinatura, as entrevistas simuladas são ilimitadas. No teste grátis, uma simulação consome o tempo por minuto, como o assistente ao vivo: uma sessão de 5 perguntas costuma levar uns 13 minutos e uma de 8 uns 20, então os 30 minutos grátis dão para uma sessão completa de 8 perguntas. Se o seu tempo grátis acabar no meio da entrevista, ela termina ali e você ainda recebe o relatório.',
+        'Nada além do seu plano. Com uma assinatura, as entrevistas simuladas são ilimitadas. No teste grátis, uma simulação consome o tempo por minuto, como o assistente ao vivo: uma sessão de 5 perguntas costuma levar uns 13 minutos e uma de 8 uns 20, então os 15 minutos grátis dão para uma sessão completa de 5 perguntas. Se o seu tempo grátis acabar no meio da entrevista, ela termina ali e você ainda recebe o relatório.',
     },
     {
       question: 'Como funciona a assinatura?',
       category: 'billing',
       answer:
-        'Toda conta começa com 30 minutos grátis no modelo Lite. Depois disso, uma assinatura dá entrevistas ao vivo e simuladas ilimitadas no modelo Max: US$ 25 por um mês, US$ 60 por um trimestre (US$ 20 ao mês) ou US$ 180 por um ano (US$ 15 ao mês). É um passe pré-pago, não uma cobrança recorrente: nada renova sozinho, e comprar outro passe enquanto um está ativo soma o tempo dele depois da data de término atual.',
+        'Toda conta começa com 15 minutos grátis no modelo Lite. Depois disso, uma assinatura dá entrevistas ao vivo e simuladas ilimitadas no modelo Max: US$ 25 por um mês, US$ 60 por um trimestre (US$ 20 ao mês) ou US$ 180 por um ano (US$ 15 ao mês). É um passe pré-pago, não uma cobrança recorrente: nada renova sozinho, e comprar outro passe enquanto um está ativo soma o tempo dele depois da data de término atual.',
     },
     {
       question: 'Quais formas de pagamento vocês aceitam?',
@@ -96,7 +96,7 @@ export const faq: Faq = {
       question: 'Tem teste grátis?',
       category: 'billing',
       answer:
-        'Sim! Novos usuários ganham 30 minutos grátis com nosso modelo Lite, sem limite de uso na prática e sem interrupções. Eles incluem todos os recursos: sugestões ao vivo, sugestões sob demanda e treino com entrevista simulada. Uma assinatura leva você ao modelo Max com tempo de entrevista ilimitado.',
+        'Sim! Novos usuários ganham 15 minutos grátis com nosso modelo Lite, sem limite de uso na prática e sem interrupções. Eles incluem todos os recursos: sugestões ao vivo, sugestões sob demanda e treino com entrevista simulada. Uma assinatura leva você ao modelo Max com tempo de entrevista ilimitado.',
     },
     {
       question: 'Posso usar minha conta em mais de um computador?',

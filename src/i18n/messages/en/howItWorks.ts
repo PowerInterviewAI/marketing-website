@@ -6,7 +6,7 @@ export const howItWorks = {
   steps: [
     {
       title: 'Install and start your trial',
-      body: 'Download the desktop app for Windows or macOS and sign in. New accounts get 30 minutes on the Lite model, with every feature.',
+      body: 'Download the desktop app for Windows or macOS and sign in. New accounts get 15 minutes on the Lite model, with every feature.',
     },
     {
       title: 'Add your CV and the job description',

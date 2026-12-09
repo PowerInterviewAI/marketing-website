@@ -4,12 +4,12 @@ export const meta: Meta = {
   site: {
     title: 'Power Interview AI - Entretiens simulés et aide en direct',
     description:
-      'Coach d’entretien IA respectueux de la vie privée pour Zoom, Meet et Teams : entretiens d’entraînement, transcription en direct et suggestions. 30 min offertes.',
+      'Coach d’entretien IA respectueux de la vie privée pour Zoom, Meet et Teams : entretiens d’entraînement, transcription en direct et suggestions. 15 min offertes.',
     ogTitle: 'Power Interview AI - Entretiens simulés et aide en direct',
     ogAlt: 'Power Interview AI - Entretiens d’entraînement IA et aide en direct',
     twitterTitle: 'Power Interview AI - Entretiens simulés et aide en direct',
     twitterDescription:
-      'Les nouveaux utilisateurs profitent de 30 minutes d’essai gratuit avec notre modèle Lite, toutes fonctionnalités incluses, sans limite d’usage en pratique et sans interruption. Coach d’entretien IA respectueux de la vie privée pour Zoom, Google Meet et Teams. Transcription en temps réel, suggestions IA, entretiens d’entraînement et exports intelligents.',
+      'Les nouveaux utilisateurs profitent de 15 minutes d’essai gratuit avec notre modèle Lite, toutes fonctionnalités incluses, sans limite d’usage en pratique et sans interruption. Coach d’entretien IA respectueux de la vie privée pour Zoom, Google Meet et Teams. Transcription en temps réel, suggestions IA, entretiens d’entraînement et exports intelligents.',
     keywords: [
       'assistant d’entretien IA',
       'coach d’entretien',
@@ -17,7 +17,7 @@ export const meta: Meta = {
       'prise de notes IA',
       'entretien d’entraînement',
       'essai gratuit',
-      '30 minutes offertes',
+      '15 minutes offertes',
       'modèle Lite',
       'préparer un entretien d’embauche',
       'entretien technique',
@@ -45,7 +45,7 @@ export const meta: Meta = {
   home: {
     title: 'Power Interview AI - Entretiens simulés et aide en direct',
     description:
-      'Deux fonctions, tous métiers : un entretien d’entraînement oral qui note chaque réponse, puis l’aide en direct sur l’appel Zoom, Meet ou Teams. 30 min offertes.',
+      'Deux fonctions, tous métiers : un entretien d’entraînement oral qui note chaque réponse, puis l’aide en direct sur l’appel Zoom, Meet ou Teams. 15 min offertes.',
   },
   howItWorks: {
     title: 'Fonctionnement : entraînement puis live',
@@ -61,12 +61,12 @@ export const meta: Meta = {
     title: 'Entretiens en {count} langues',
     /** `{count}` and `{voices}` are derived from src/config/languages.ts. */
     description:
-      'Entraînez-vous aux entretiens en {count} langues, dont {voices} parlées par le recruteur IA. Vérifiez la vôtre et commencez avec 30 minutes offertes.',
+      'Entraînez-vous aux entretiens en {count} langues, dont {voices} parlées par le recruteur IA. Vérifiez la vôtre et commencez avec 15 minutes offertes.',
   },
   pricing: {
-    title: 'Tarifs : 30 min offertes, puis illimité',
+    title: 'Tarifs : 15 min offertes, puis illimité',
     description:
-      'Tarifs : 30 minutes offertes, puis entretiens illimités pour 25 $ par mois, 60 $ par trimestre ou 180 $ par an. Prépayé en crypto, jamais renouvelé.',
+      'Tarifs : 15 minutes offertes, puis entretiens illimités pour 25 $ par mois, 60 $ par trimestre ou 180 $ par an. Prépayé en crypto, jamais renouvelé.',
   },
   faq: {
     title: 'FAQ : simulation, aide live, tarifs',
@@ -92,7 +92,7 @@ export const meta: Meta = {
       'Convient à tous les métiers, pas seulement au développement logiciel : questions et notation viennent de l’offre d’emploi que vous collez',
       'Prise de notes IA pour Zoom, Google Meet et Microsoft Teams, avec résumés et actions générés par IA',
       '{languages} langues d’entretien pour l’entraînement comme pour l’appel en direct, dont {voices} parlées à voix haute par le recruteur d’entraînement',
-      'Essai gratuit de 30 minutes avec notre modèle Lite et toutes les fonctionnalités, sans limite d’usage en pratique et sans interruption',
+      'Essai gratuit de 15 minutes avec notre modèle Lite et toutes les fonctionnalités, sans limite d’usage en pratique et sans interruption',
       'La confidentialité d’abord : les transcriptions ne sont jamais conservées après la séance',
     ],
   },

@@ -2,7 +2,7 @@ import { Plan } from '@/types';
 
 /**
  * The plans, mirrored from backend/app/cfg/payment.py's SUBSCRIPTION_PLANS and
- * TRIAL_INITIAL_CREDITS: 30 free minutes once, then prepaid passes of $25 for a
+ * TRIAL_INITIAL_CREDITS: 15 free minutes once, then prepaid passes of $25 for a
  * month, $60 for three months ($20 a month) or $180 for a year ($15 a month),
  * each a calendar period and unlimited on the Max model.
  *

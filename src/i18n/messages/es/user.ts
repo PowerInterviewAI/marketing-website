@@ -69,7 +69,7 @@ export const user: User = {
   },
   signUp: {
     title: 'Crea tu cuenta',
-    description: 'Empieza con 30 minutos gratis. Sin tarjeta.',
+    description: 'Empieza con 15 minutos gratis. Sin tarjeta.',
     stepOf: 'Paso {n} de {total}',
     sendCode: 'Continuar',
     sending: 'Enviando...',

@@ -57,7 +57,7 @@ p{margin-top:22px;width:520px;font-size:23px;line-height:1.36;font-weight:500;co
 <main class="copy"><div class="brand"><img src="${dataUri('public/brand/logo.png', 'image/png')}" alt="">Power Interview AI</div>
 <h1>Practice the interview.<br><span>Get backup in the real one.</span></h1>
 <p>An AI interviewer that scores every answer, then live talking points beside your call.</p>
-<div class="facts"><div class="fact main">30 free minutes</div><div class="fact">${languageCount} languages</div><div class="fact">Any role</div></div></main>
+<div class="facts"><div class="fact main">15 free minutes</div><div class="fact">${languageCount} languages</div><div class="fact">Any role</div></div></main>
 <div class="stage">
 <div class="win live"><img src="${dataUri('public/media/docs/app/overview.jpg', 'image/jpeg')}" alt=""></div>
 <div class="win mock"><img src="${dataUri('public/media/docs/mock/report.png', 'image/png')}" alt=""></div>

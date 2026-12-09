@@ -4,12 +4,12 @@ export const meta: Meta = {
   site: {
     title: 'Power Interview AI - Entrevista simulada y ayuda en directo',
     description:
-      'Coach de entrevistas con IA y privacidad primero para Zoom, Meet y Teams: entrevistas de práctica, transcripción en tiempo real y sugerencias. 30 min gratis.',
+      'Coach de entrevistas con IA y privacidad primero para Zoom, Meet y Teams: entrevistas de práctica, transcripción en tiempo real y sugerencias. 15 min gratis.',
     ogTitle: 'Power Interview AI - Entrevista simulada y ayuda en directo',
     ogAlt: 'Power Interview AI - Entrevistas de práctica con IA y ayuda en directo',
     twitterTitle: 'Power Interview AI - Entrevista simulada y ayuda en directo',
     twitterDescription:
-      'Los usuarios nuevos tienen 30 minutos de prueba gratis con nuestro modelo Lite, con todas las funciones, sin límite de uso en la práctica y sin interrupciones. Coach de entrevistas con IA y privacidad ante todo para Zoom, Google Meet y Teams. Transcripción en tiempo real, sugerencias con IA, entrevistas de práctica y exportación inteligente.',
+      'Los usuarios nuevos tienen 15 minutos de prueba gratis con nuestro modelo Lite, con todas las funciones, sin límite de uso en la práctica y sin interrupciones. Coach de entrevistas con IA y privacidad ante todo para Zoom, Google Meet y Teams. Transcripción en tiempo real, sugerencias con IA, entrevistas de práctica y exportación inteligente.',
     keywords: [
       'asistente de entrevistas con IA',
       'coach de entrevistas',
@@ -17,7 +17,7 @@ export const meta: Meta = {
       'notas con IA',
       'entrevista de práctica',
       'prueba gratis',
-      '30 minutos gratis',
+      '15 minutos gratis',
       'modelo Lite',
       'preparar entrevista de trabajo',
       'entrevista técnica',
@@ -45,7 +45,7 @@ export const meta: Meta = {
   home: {
     title: 'Power Interview AI - Entrevista simulada y ayuda en directo',
     description:
-      'Dos funciones, todo empleo: una entrevista de práctica hablada que puntúa cada respuesta y ayuda en directo en tu llamada de Zoom, Meet o Teams. 30 min gratis.',
+      'Dos funciones, todo empleo: una entrevista de práctica hablada que puntúa cada respuesta y ayuda en directo en tu llamada de Zoom, Meet o Teams. 15 min gratis.',
   },
   howItWorks: {
     title: 'Cómo funciona: práctica y ayuda en vivo',
@@ -61,12 +61,12 @@ export const meta: Meta = {
     title: 'Entrevistas en {count} idiomas',
     /** `{count}` and `{voices}` are derived from src/config/languages.ts. */
     description:
-      'Practica entrevistas en {count} idiomas, {voices} de ellos hablados en voz alta por el entrevistador de IA. Busca el tuyo y empieza con 30 minutos gratis.',
+      'Practica entrevistas en {count} idiomas, {voices} de ellos hablados en voz alta por el entrevistador de IA. Busca el tuyo y empieza con 15 minutos gratis.',
   },
   pricing: {
-    title: 'Precios: 30 min gratis, luego ilimitado',
+    title: 'Precios: 15 min gratis, luego ilimitado',
     description:
-      'Precios de Power Interview AI: 30 minutos gratis y luego entrevistas ilimitadas por $25 al mes, $60 al trimestre o $180 al año. Prepago en cripto, sin renovar.',
+      'Precios de Power Interview AI: 15 minutos gratis y luego entrevistas ilimitadas por $25 al mes, $60 al trimestre o $180 al año. Prepago en cripto, sin renovar.',
   },
   faq: {
     title: 'Preguntas frecuentes: práctica, precios',
@@ -92,7 +92,7 @@ export const meta: Meta = {
       'Sirve para cualquier puesto, no solo ingeniería de software: las preguntas y la puntuación salen de la descripción del puesto que pegas',
       'Toma de notas con IA para Zoom, Google Meet y Microsoft Teams, con resúmenes y tareas generados por IA',
       '{languages} idiomas de entrevista en la práctica y en la llamada en directo, {voices} de ellos dichos en voz alta por el entrevistador de práctica',
-      'Prueba gratis de 30 minutos con nuestro modelo Lite y todas las funciones, sin límite de uso en la práctica y sin interrupciones',
+      'Prueba gratis de 15 minutos con nuestro modelo Lite y todas las funciones, sin límite de uso en la práctica y sin interrupciones',
       'Privacidad ante todo: las transcripciones nunca se conservan después de la sesión',
     ],
   },

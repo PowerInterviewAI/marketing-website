@@ -2,15 +2,15 @@ import type { Pricing } from '../en/pricing';
 
 export const pricing: Pricing = {
   eyebrow: 'Preise',
-  title: '30 Minuten gratis, danach unbegrenzt',
+  title: '15 Minuten gratis, danach unbegrenzt',
   description:
-    'Starte mit 30 Gratisminuten mit dem Lite-Modell und allen Funktionen. Wenn du mehr willst, abonniere unbegrenzte Live- und Probeinterviews mit dem Max-Modell - {monthly} im Monat oder {yearly} im Monat bei jährlicher Zahlung.',
+    'Starte mit 15 Gratisminuten mit dem Lite-Modell und allen Funktionen. Wenn du mehr willst, abonniere unbegrenzte Live- und Probeinterviews mit dem Max-Modell - {monthly} im Monat oder {yearly} im Monat bei jährlicher Zahlung.',
   monthNoun: { one: 'Monat', other: 'Monate' },
   coinsBadge: 'Nur Krypto - keine Karte, kein PayPal, keine Bankdaten',
 
   billing: {
     title: 'So funktioniert die Abrechnung',
-    free: 'Die 30 Gratisminuten',
+    free: 'Die 15 Gratisminuten',
     freeText:
       'Live- und Probeinterviews verbrauchen sie minutenweise. Wenn sie aufgebraucht sind, endet die Sitzung, und ein Probeinterview liefert trotzdem seinen Bericht.',
     paid: 'Ein Abonnement',
@@ -34,14 +34,14 @@ export const pricing: Pricing = {
     yearly: 'Jährlich',
   },
   perMonth: '/ Monat',
-  freeLine: '30 Minuten Interviews, einmalig',
+  freeLine: '15 Minuten Interviews, einmalig',
   billedAs: '{price} einmalig für {months} {monthNoun}',
   features: {
     suggestions: 'Live-Vorschläge und Vorschläge auf Abruf',
     mock: 'Probeinterviews mit bewertetem Bericht',
     freeModel: 'Lite-Modell',
     sotaModel: 'Max-Modell, praktisch ohne Ratenlimit',
-    oneHour: '30 Minuten Interviewzeit',
+    oneHour: '15 Minuten Interviewzeit',
     unlimited: 'Unbegrenzte Interviewzeit',
     noRenewal: 'Keine automatische Verlängerung',
   },

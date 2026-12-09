@@ -2,15 +2,15 @@ import type { Pricing } from '../en/pricing';
 
 export const pricing: Pricing = {
   eyebrow: 'Precios',
-  title: '30 minutos gratis y después, sin límites',
+  title: '15 minutos gratis y después, sin límites',
   description:
-    'Empieza con 30 minutos gratis con el modelo Lite y todas las funciones. Cuando quieras más, suscríbete para tener entrevistas en directo y de práctica ilimitadas con el modelo Max: {monthly} al mes, o {yearly} al mes con pago anual.',
+    'Empieza con 15 minutos gratis con el modelo Lite y todas las funciones. Cuando quieras más, suscríbete para tener entrevistas en directo y de práctica ilimitadas con el modelo Max: {monthly} al mes, o {yearly} al mes con pago anual.',
   monthNoun: { one: 'mes', other: 'meses' },
   coinsBadge: 'Solo cripto: sin tarjeta, PayPal ni datos bancarios',
 
   billing: {
     title: 'Cómo funciona la facturación',
-    free: 'Los 30 minutos gratis',
+    free: 'Los 15 minutos gratis',
     freeText:
       'Las sesiones en directo y de práctica los consumen por minutos. Cuando se acaban, la sesión se detiene, y una entrevista de práctica aun así te da su informe.',
     paid: 'Una suscripción',
@@ -29,14 +29,14 @@ export const pricing: Pricing = {
   save: 'Ahorra un {percent}%',
   planNames: { free: 'Gratis', monthly: 'Mensual', quarterly: 'Trimestral', yearly: 'Anual' },
   perMonth: '/ mes',
-  freeLine: '30 minutos de entrevistas, una vez',
+  freeLine: '15 minutos de entrevistas, una vez',
   billedAs: '{price} en un solo pago por {months} {monthNoun}',
   features: {
     suggestions: 'Sugerencias en directo y a petición',
     mock: 'Entrevistas de práctica con informe puntuado',
     freeModel: 'Modelo Lite',
     sotaModel: 'Modelo Max, sin límite de uso en la práctica',
-    oneHour: '30 minutos de tiempo de entrevista',
+    oneHour: '15 minutos de tiempo de entrevista',
     unlimited: 'Tiempo de entrevista ilimitado',
     noRenewal: 'Sin renovación automática',
   },

@@ -70,7 +70,7 @@ export const user: User = {
   },
   signUp: {
     title: 'アカウント作成',
-    description: '最初の 30 分は無料。クレジットカードは不要です。',
+    description: '最初の 15 分は無料。クレジットカードは不要です。',
     stepOf: 'ステップ {n} / {total}',
     sendCode: '続ける',
     sending: '送信中...',

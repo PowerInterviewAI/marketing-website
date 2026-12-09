@@ -8,7 +8,7 @@ export const howItWorks: HowItWorks = {
   steps: [
     {
       title: '설치하고 체험 시작',
-      body: 'Windows 또는 macOS용 데스크톱 앱을 다운로드하고 로그인하세요. 신규 계정은 모든 기능을 Lite 모델로 30분 사용할 수 있습니다.',
+      body: 'Windows 또는 macOS용 데스크톱 앱을 다운로드하고 로그인하세요. 신규 계정은 모든 기능을 Lite 모델로 15분 사용할 수 있습니다.',
     },
     {
       title: '이력서와 채용 공고 추가',

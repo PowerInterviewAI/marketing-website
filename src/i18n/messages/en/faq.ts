@@ -48,7 +48,7 @@ export const faq = {
       question: 'Which AI model powers the suggestions?',
       category: 'product',
       answer:
-        'The model is provided for you - there is nothing to connect or configure. New accounts run on our Lite model for their free 30 minutes, and a subscription moves you to our Max model with no practical rate limit.',
+        'The model is provided for you - there is nothing to connect or configure. New accounts run on our Lite model for their free 15 minutes, and a subscription moves you to our Max model with no practical rate limit.',
     },
     {
       question: 'What platforms are supported?',
@@ -90,13 +90,13 @@ export const faq = {
       question: 'What does a mock interview cost?',
       category: 'billing',
       answer:
-        'Nothing on top of your plan. With a subscription mock interviews are unlimited. On the free trial a mock spends it by the minute, like the live assistant: a 5-question session usually runs about 13 minutes and an 8-question one about 20, so the free 30 minutes cover one full 8-question session. If your free time runs out mid-interview it ends there and you still get your report.',
+        'Nothing on top of your plan. With a subscription mock interviews are unlimited. On the free trial a mock spends it by the minute, like the live assistant: a 5-question session usually runs about 13 minutes and an 8-question one about 20, so the free 15 minutes cover one full 5-question session. If your free time runs out mid-interview it ends there and you still get your report.',
     },
     {
       question: 'How does the subscription work?',
       category: 'billing',
       answer:
-        'Every account starts with 30 free minutes on the Lite model. After that, a subscription gives you unlimited live and mock interviews on the Max model: $25 for a month, $60 for a quarter ($20 a month), or $180 for a year ($15 a month). It is a prepaid pass, not a recurring charge - nothing renews on its own, and buying another pass while one is running adds its time after the current end date.',
+        'Every account starts with 15 free minutes on the Lite model. After that, a subscription gives you unlimited live and mock interviews on the Max model: $25 for a month, $60 for a quarter ($20 a month), or $180 for a year ($15 a month). It is a prepaid pass, not a recurring charge - nothing renews on its own, and buying another pass while one is running adds its time after the current end date.',
     },
     {
       question: 'What payment methods do you accept?',
@@ -108,7 +108,7 @@ export const faq = {
       question: 'Is there a free trial?',
       category: 'billing',
       answer:
-        'Yes! New users get 30 free minutes on our Lite model - with no practical rate limit and no interruptions. It includes every feature: live suggestions, triggered suggestions and mock interview practice. A subscription moves you to the Max model with unlimited interview time.',
+        'Yes! New users get 15 free minutes on our Lite model - with no practical rate limit and no interruptions. It includes every feature: live suggestions, triggered suggestions and mock interview practice. A subscription moves you to the Max model with unlimited interview time.',
     },
     {
       question: 'Can I use my account on more than one computer?',

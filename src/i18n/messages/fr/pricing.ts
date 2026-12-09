@@ -2,15 +2,15 @@ import type { Pricing } from '../en/pricing';
 
 export const pricing: Pricing = {
   eyebrow: 'Tarifs',
-  title: '30 minutes offertes, puis illimité',
+  title: '15 minutes offertes, puis illimité',
   description:
-    'Commencez par 30 minutes offertes avec le modèle Lite, toutes fonctionnalités incluses. Si vous en voulez plus, abonnez-vous pour des entretiens en direct et d’entraînement illimités avec le modèle Max : {monthly} par mois, ou {yearly} par mois en paiement annuel.',
+    'Commencez par 15 minutes offertes avec le modèle Lite, toutes fonctionnalités incluses. Si vous en voulez plus, abonnez-vous pour des entretiens en direct et d’entraînement illimités avec le modèle Max : {monthly} par mois, ou {yearly} par mois en paiement annuel.',
   monthNoun: { one: 'mois', other: 'mois' },
   coinsBadge: 'Crypto uniquement : ni carte, ni PayPal, ni coordonnées bancaires',
 
   billing: {
     title: 'Comment fonctionne la facturation',
-    free: 'Les 30 minutes offertes',
+    free: 'Les 15 minutes offertes',
     freeText:
       'Les séances en direct et d’entraînement les consomment à la minute. Quand elles sont épuisées, la séance s’arrête, et un entretien d’entraînement vous donne tout de même son rapport.',
     paid: 'Un abonnement',
@@ -29,14 +29,14 @@ export const pricing: Pricing = {
   save: 'Économisez {percent} %',
   planNames: { free: 'Gratuit', monthly: 'Mensuel', quarterly: 'Trimestriel', yearly: 'Annuel' },
   perMonth: '/ mois',
-  freeLine: '30 minutes d’entretiens, une fois',
+  freeLine: '15 minutes d’entretiens, une fois',
   billedAs: '{price} payés une fois pour {months} {monthNoun}',
   features: {
     suggestions: 'Suggestions en direct et à la demande',
     mock: 'Entretiens d’entraînement avec rapport noté',
     freeModel: 'Modèle Lite',
     sotaModel: 'Modèle Max, sans limite d’usage en pratique',
-    oneHour: '30 minutes de temps d’entretien',
+    oneHour: '15 minutes de temps d’entretien',
     unlimited: 'Temps d’entretien illimité',
     noRenewal: 'Aucun renouvellement automatique',
   },

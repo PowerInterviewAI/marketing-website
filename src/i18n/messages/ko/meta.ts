@@ -4,12 +4,12 @@ export const meta: Meta = {
   site: {
     title: 'Power Interview AI - AI 모의 면접과 실시간 면접 도우미',
     description:
-      'Zoom, Google Meet, Teams를 위한 개인정보 보호 우선 AI 면접 코치: 모의 면접, 실시간 전사, 답변 제안. 30분 무료.',
+      'Zoom, Google Meet, Teams를 위한 개인정보 보호 우선 AI 면접 코치: 모의 면접, 실시간 전사, 답변 제안. 15분 무료.',
     ogTitle: 'Power Interview AI - AI 모의 면접과 실시간 면접 도우미',
     ogAlt: 'Power Interview AI - AI 모의 면접과 실시간 면접 도우미',
     twitterTitle: 'Power Interview AI - AI 모의 면접과 실시간 면접 도우미',
     twitterDescription:
-      '새 사용자는 Lite 모델로 30분 무료 체험 - 모든 기능 포함, 사실상 사용 제한도 끊김도 없습니다. Zoom, Google Meet, Teams를 위한 개인정보 보호 우선 AI 면접 코치. 실시간 전사, AI 제안, 모의 면접, 스마트 내보내기.',
+      '새 사용자는 Lite 모델로 15분 무료 체험 - 모든 기능 포함, 사실상 사용 제한도 끊김도 없습니다. Zoom, Google Meet, Teams를 위한 개인정보 보호 우선 AI 면접 코치. 실시간 전사, AI 제안, 모의 면접, 스마트 내보내기.',
     keywords: [
       'AI 면접 어시스턴트',
       '면접 코치',
@@ -17,7 +17,7 @@ export const meta: Meta = {
       'AI 회의록',
       '모의 면접',
       '무료 체험',
-      '30분 무료',
+      '15분 무료',
       'Lite 모델',
       '면접 준비',
       '기술 면접',
@@ -45,7 +45,7 @@ export const meta: Meta = {
   home: {
     title: 'Power Interview AI - AI 모의 면접과 실시간 면접 도우미',
     description:
-      '어떤 직무든 두 가지 기능: 모든 답변을 채점하는 음성 AI 모의 면접, 그리고 실제 Zoom, Meet, Teams 통화의 실시간 제안. 30분 무료.',
+      '어떤 직무든 두 가지 기능: 모든 답변을 채점하는 음성 AI 모의 면접, 그리고 실제 Zoom, Meet, Teams 통화의 실시간 제안. 15분 무료.',
   },
   howItWorks: {
     title: '사용 방법: 연습 후 실전에서 실시간 도움',
@@ -61,12 +61,12 @@ export const meta: Meta = {
     title: '{count}개 언어 면접 지원',
     /** `{count}` and `{voices}` are derived from src/config/languages.ts. */
     description:
-      '{count}개 언어로 면접을 연습하세요. 그중 {voices}개 언어는 AI 면접관이 소리 내어 질문합니다. 내 언어를 확인하고 30분 무료로 시작하세요.',
+      '{count}개 언어로 면접을 연습하세요. 그중 {voices}개 언어는 AI 면접관이 소리 내어 질문합니다. 내 언어를 확인하고 15분 무료로 시작하세요.',
   },
   pricing: {
-    title: '요금: 30분 무료, 이후 무제한',
+    title: '요금: 15분 무료, 이후 무제한',
     description:
-      'Power Interview AI 요금: 30분 무료, 그 뒤로는 월 $25, 3개월 $60, 1년 $180에 무제한 면접. 암호화폐 선불, 자동 갱신 없음.',
+      'Power Interview AI 요금: 15분 무료, 그 뒤로는 월 $25, 3개월 $60, 1년 $180에 무제한 면접. 암호화폐 선불, 자동 갱신 없음.',
   },
   faq: {
     title: '자주 묻는 질문: 모의 면접, 실시간 도움, 요금',
@@ -92,7 +92,7 @@ export const meta: Meta = {
       '소프트웨어 엔지니어만이 아니라 모든 직무 지원 - 질문과 채점은 붙여 넣은 채용 공고에서 나옵니다',
       'Zoom, Google Meet, Microsoft Teams용 AI 회의록, AI 요약과 할 일 목록 포함',
       '모의 면접과 실시간 통화에서 {languages}개 면접 언어 지원, 그중 {voices}개는 모의 면접관이 음성으로 질문',
-      'Lite 모델로 모든 기능을 30분 무료 체험 - 사실상 사용 제한도 끊김도 없음',
+      'Lite 모델로 모든 기능을 15분 무료 체험 - 사실상 사용 제한도 끊김도 없음',
       '개인정보 보호 우선: 전사 기록은 세션 후 보관되지 않음',
     ],
   },

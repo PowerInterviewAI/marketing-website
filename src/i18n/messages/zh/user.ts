@@ -67,7 +67,7 @@ export const user: User = {
   },
   signUp: {
     title: '创建账户',
-    description: '免费体验 30 分钟，无需信用卡。',
+    description: '免费体验 15 分钟，无需信用卡。',
     stepOf: '第 {n} 步，共 {total} 步',
     sendCode: '继续',
     sending: '正在发送...',
