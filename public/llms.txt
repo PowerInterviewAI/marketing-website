@@ -2,27 +2,33 @@
 
 > Privacy-first, desktop AI interview coach and meeting note taker for Windows and macOS - spoken mock interviews with a scored report first, then live transcription, AI reply and code suggestions, and smart session exports for Zoom, Google Meet, and Microsoft Teams.
 
-Power Interview AI is a standalone desktop application, not a browser extension or cloud service. Transcripts and screenshots are sent to the AI service when a suggestion is requested; device settings stay on the user's machine. New users get one free hour with the product's free model, no practical rate limit. A subscription - $25 for a month, $60 for a quarter ($20 a month) or $180 for a year ($15 a month), prepaid and never auto-renewed - gives unlimited interview time on a SOTA (state-of-the-art) model. The model is provided by Power Interview AI - there is nothing for the user to connect or configure. The app does two things, as equal features: one for before the interview and one for during it. Before, it runs its own spoken mock interview: an AI interviewer asks questions out loud, listens to the spoken answers, and produces a scored, exportable report; subscribers run it without limit, and on the free hour it spends free time by the minute. During the real, live call, it assists with transcription and suggestions, likewise unlimited for subscribers. Both halves read the same profile - the user's CV and the job description saved to their account. Payment is cryptocurrency-only - no credit card, PayPal, or bank details required. It runs on Windows 10/11 and macOS 13 or later, with separate installers for Apple Silicon and Intel Macs.
+Power Interview AI is a standalone desktop application, not a browser extension or cloud service. Transcripts and screenshots are sent to the AI service when a suggestion is requested; device settings stay on the user's machine. New users get 15 free minutes with every feature on the product's Lite model, no practical rate limit. A subscription - $25 for a month, $60 for a quarter ($20 a month) or $180 for a year ($15 a month), prepaid and never auto-renewed - gives unlimited interview time on the Max model. The model is provided by Power Interview AI - there is nothing for the user to connect or configure. The app does two things, as equal features: one for before the interview and one for during it. Before, it runs its own spoken mock interview: an AI interviewer asks questions out loud, listens to the spoken answers, and produces a scored, exportable report; subscribers run it without limit, and on the free trial it spends free time by the minute. During the real, live call, it assists with transcription and suggestions, likewise unlimited for subscribers. Both halves read the same profile - the user's CV and the job description saved to their account. Payment is cryptocurrency-only - no credit card, PayPal, or bank details required. It runs on Windows 10/11 and macOS 14.4 or later, with separate installers for Apple Silicon and Intel Macs.
 
 The complete English reference - product summary, plans, the full language list, every FAQ answer and every documentation page in one file - is at https://www.powerinterviewai.com/llms-full.txt.
 
 ## Product pages
 
-- [Home](https://www.powerinterviewai.com/): overview, free hour offer, and product demo.
+- [Home](https://www.powerinterviewai.com/): overview, free trial offer, and product demo.
 - [How it works](https://www.powerinterviewai.com/how-it-works): install, set up your CV and the job description, rehearse with a mock interview, then run the live call.
 - [Mock interview](https://www.powerinterviewai.com/mock-interview): the in-app spoken mock interview - setup options, how a session runs, what the scored report contains, and how it is priced.
 - [For developers](https://www.powerinterviewai.com/#features): capture a coding problem and get a suggested approach, code and complexity, for practice and interviews that allow AI tools.
 - [Languages](https://www.powerinterviewai.com/languages): the full list of the 97 languages an interview can run in - English, Spanish, German, French, Portuguese, Italian, Dutch, Polish, Russian, Ukrainian, Czech, Romanian, Greek, Hungarian, Swedish, Danish, Norwegian, Finnish, Turkish, Hindi, Japanese, Korean, Chinese, Vietnamese, Thai, Indonesian, Arabic, Hebrew, Abkhazian, Adyghe, Afrikaans, Akan, Albanian, Amharic, Armenian, Assamese, Azerbaijani, Basque, Belarusian, Bengali, Bodo, Bosnian, Bulgarian, Catalan, Central Kurdish, Cantonese, Chinese (Traditional), Croatian, Divehi, Eastern Mari, Estonian, Galician, Georgian, Gujarati, Hausa, Icelandic, Kabardian, Kabyle, Kalenjin, Kannada, Kashmiri, Kazakh, Kinyarwanda, Konkani, Kyrgyz, Latvian, Lithuanian, Luganda, Luo, Macedonian, Malay, Malayalam, Marathi, Mongolian, Nepali, Northern Kurdish, Pashto, Persian, Punjabi, Serbian, Sindhi, Sinhala, Slovak, Slovenian, Swahili, Tagalog, Taita, Tamil, Telugu, Tswana, Urdu, Uyghur, Uzbek, Venda, Welsh, Yoruba and Zulu. One setting drives transcription, live suggestions, mock questions, scoring and the exported report, and it can be changed mid-interview. The mock interviewer speaks its questions aloud in 44 of them (English, Spanish, German, French, Portuguese, Italian, Dutch, Polish, Russian, Ukrainian, Czech, Romanian, Greek, Hungarian, Swedish, Danish, Norwegian, Finnish, Turkish, Hindi, Japanese, Korean, Chinese, Vietnamese, Indonesian, Bengali, Bulgarian, Catalan, Cantonese, Chinese (Traditional), Croatian, Estonian, Gujarati, Kannada, Latvian, Lithuanian, Malay, Marathi, Slovak, Slovenian, Tagalog, Tamil, Telugu and Urdu) and writes them in the other 53, with the scoring unchanged.
-- [Pricing](https://www.powerinterviewai.com/pricing): the free hour, the monthly, quarterly and annual subscription, and cryptocurrency payment details.
+- [Pricing](https://www.powerinterviewai.com/pricing): the free 15 minutes, the monthly, quarterly and annual subscription, and cryptocurrency payment details.
 - [Any role](https://www.powerinterviewai.com/#benefits): how interview questions adapt to roles such as developer, sales, nursing, teaching and finance.
 - [FAQ](https://www.powerinterviewai.com/faq): platform support, privacy model, billing, and usage questions.
 - [Team](https://www.powerinterviewai.com/team): the developers building Power Interview AI.
 - [Contact](https://www.powerinterviewai.com/#contact): support and community channels (email, GitHub, Telegram, X, Discord).
 
+## Account
+
+- [Account](https://www.powerinterviewai.com/account): sign-in required. Buying or extending a pass, the payment history (including resuming a payment still in progress) and changing the password all happen here, on the website; the desktop app shows the plan and links to these pages. From the app, the browser opens on a confirmation that names the account before it signs in, unless it is already signed in to that same account.
+- [Sign up](https://www.powerinterviewai.com/sign-up): create an account with an email code; one account per inbox, so plus-tags and Gmail dots of a registered address are the same account.
+
 ## Documentation
 
 - [Docs index](https://www.powerinterviewai.com/docs): full documentation listing.
 - [Introduction](https://www.powerinterviewai.com/docs/introduction)
+- [Video Tutorials](https://www.powerinterviewai.com/docs/video-tutorials): ten narrated walkthroughs of the desktop app
 - [Installation](https://www.powerinterviewai.com/docs/installation)
 - [Mock Interview](https://www.powerinterviewai.com/docs/mock-interview)
 - [Live Interview](https://www.powerinterviewai.com/docs/live-interview)
@@ -50,10 +56,10 @@ The product pages are also published in German, Spanish, French, Brazilian Portu
 ## Russian (Русский)
 
 
-- [Главная](https://www.powerinterviewai.com/ru): обзор, бесплатный пробный час и демонстрация продукта.
+- [Главная](https://www.powerinterviewai.com/ru): обзор, 15 бесплатных минут и демонстрация продукта.
 - [Как это работает](https://www.powerinterviewai.com/ru/how-it-works): установка, резюме и описание вакансии, пробное собеседование, затем живой звонок.
 - [Пробное собеседование](https://www.powerinterviewai.com/ru/mock-interview): голосовое пробное собеседование в приложении, оценённый отчёт и тарификация.
 - [Языки](https://www.powerinterviewai.com/ru/languages): все языки собеседований и те, на которых ИИ-интервьюер говорит вслух.
-- [Цены](https://www.powerinterviewai.com/ru/pricing): бесплатный час, месячная, квартальная и годовая подписка и оплата криптовалютой.
+- [Цены](https://www.powerinterviewai.com/ru/pricing): 15 бесплатных минут, месячная, квартальная и годовая подписка и оплата криптовалютой.
 - [Вопросы и ответы](https://www.powerinterviewai.com/ru/faq): платформы, конфиденциальность, оплата и использование.
 - [Команда](https://www.powerinterviewai.com/ru/team): разработчики Power Interview AI.

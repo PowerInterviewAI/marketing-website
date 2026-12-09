@@ -36,13 +36,13 @@ export const faq: Faq = {
       question: 'Qual modelo de IA gera as sugestões?',
       category: 'product',
       answer:
-        'O modelo é fornecido para você: não há nada para conectar ou configurar. Contas novas usam nosso modelo grátis na hora grátis, e uma assinatura leva você ao nosso modelo SOTA, sem limite de uso na prática.',
+        'O modelo é fornecido para você: não há nada para conectar ou configurar. Contas novas usam nosso modelo Lite nos 15 minutos grátis, e uma assinatura leva você ao nosso modelo Max, sem limite de uso na prática.',
     },
     {
       question: 'Quais plataformas são compatíveis?',
       category: 'gettingStarted',
       answer:
-        'O Power Interview AI funciona no Windows 10/11 e no macOS 13 ou posterior, em Macs com Apple Silicon e com Intel.',
+        'O Power Interview AI funciona no Windows 10/11 e no macOS 14.4 ou posterior, em Macs com Apple Silicon e com Intel.',
     },
     {
       question: 'Em quais idiomas posso fazer entrevistas?',
@@ -66,7 +66,7 @@ export const faq: Faq = {
       question: 'Posso usar em entrevistas de programação?',
       category: 'product',
       answer:
-        'Sim. Capture até quatro telas de um problema de código para receber uma abordagem sugerida e código destacado. Use para praticar a explicação de soluções e em entrevistas que permitam ferramentas de IA.',
+        'Sim. Capture até seis telas de um problema de código para receber uma abordagem sugerida e código destacado. Use para praticar a explicação de soluções e em entrevistas que permitam ferramentas de IA.',
     },
     {
       question: 'Posso usar durante uma entrevista real?',
@@ -78,25 +78,25 @@ export const faq: Faq = {
       question: 'Quanto custa uma entrevista simulada?',
       category: 'billing',
       answer:
-        'Nada além do seu plano. Com uma assinatura, as entrevistas simuladas são ilimitadas. Na hora grátis, uma simulação consome o tempo por minuto, como o assistente ao vivo: uma sessão de 5 perguntas costuma levar uns 13 minutos e uma de 8 uns 20, então a hora dá para algumas sessões completas. Se o seu tempo grátis acabar no meio da entrevista, ela termina ali e você ainda recebe o relatório.',
+        'Nada além do seu plano. Com uma assinatura, as entrevistas simuladas são ilimitadas. No teste grátis, uma simulação consome o tempo por minuto, como o assistente ao vivo: uma sessão de 5 perguntas costuma levar uns 13 minutos e uma de 8 uns 20, então os 15 minutos grátis dão para uma sessão completa de 5 perguntas. Se o seu tempo grátis acabar no meio da entrevista, ela termina ali e você ainda recebe o relatório.',
     },
     {
       question: 'Como funciona a assinatura?',
       category: 'billing',
       answer:
-        'Toda conta começa com uma hora grátis no modelo grátis. Depois disso, uma assinatura dá entrevistas ao vivo e simuladas ilimitadas no modelo SOTA: US$ 25 por um mês, US$ 60 por um trimestre (US$ 20 ao mês) ou US$ 180 por um ano (US$ 15 ao mês). É um passe pré-pago, não uma cobrança recorrente: nada renova sozinho, e comprar outro passe enquanto um está ativo soma o tempo dele depois da data de término atual.',
+        'Toda conta começa com 15 minutos grátis no modelo Lite. Depois disso, uma assinatura dá entrevistas ao vivo e simuladas ilimitadas no modelo Max: US$ 25 por um mês, US$ 60 por um trimestre (US$ 20 ao mês) ou US$ 180 por um ano (US$ 15 ao mês). É um passe pré-pago, não uma cobrança recorrente: nada renova sozinho, e comprar outro passe enquanto um está ativo soma o tempo dele depois da data de término atual.',
     },
     {
       question: 'Quais formas de pagamento vocês aceitam?',
       category: 'billing',
       answer:
-        'Aceitamos apenas criptomoedas. Não é preciso cartão de crédito, PayPal nem pagamento bancário tradicional. Isso garante o máximo de privacidade e segurança nas suas transações. Basta comprar criptomoedas e usá-las para pagar um passe mensal, trimestral ou anual dentro do app.',
+        'Aceitamos apenas criptomoedas. Não é preciso cartão de crédito, PayPal nem pagamento bancário tradicional. Isso garante o máximo de privacidade e segurança nas suas transações. Basta comprar criptomoedas e usá-las para pagar um passe mensal, trimestral ou anual na sua conta em nosso site, que o app abre para você.',
     },
     {
       question: 'Tem teste grátis?',
       category: 'billing',
       answer:
-        'Sim! Novos usuários ganham uma hora grátis inteira com nosso modelo grátis, sem limite de uso na prática e sem interrupções. Ela inclui todos os recursos: sugestões ao vivo, sugestões sob demanda e treino com entrevista simulada. Uma assinatura leva você ao modelo SOTA com tempo de entrevista ilimitado.',
+        'Sim! Novos usuários ganham 15 minutos grátis com nosso modelo Lite, sem limite de uso na prática e sem interrupções. Eles incluem todos os recursos: sugestões ao vivo, sugestões sob demanda e treino com entrevista simulada. Uma assinatura leva você ao modelo Max com tempo de entrevista ilimitado.',
     },
     {
       question: 'Posso usar minha conta em mais de um computador?',

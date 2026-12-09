@@ -1,6 +1,11 @@
 import { type NextRequest, NextResponse } from 'next/server';
 
-import { DEFAULT_LOCALE, LOCALES } from '@/i18n/config';
+import { ROUTES, USER_AREA_PREFIX } from '@/config/routes';
+import { DEFAULT_LOCALE, LOCALES, localizePath, stripLocale } from '@/i18n/config';
+import { SIGNED_IN_COOKIE } from '@/lib/api/session';
+
+const isUserAreaPath = (path: string): boolean =>
+  path === USER_AREA_PREFIX || path.startsWith(`${USER_AREA_PREFIX}/`);
 
 /**
  * Locale routing. Every page lives under `src/app/[locale]`, but the default
@@ -21,6 +26,19 @@ export function proxy(request: NextRequest) {
     const url = request.nextUrl.clone();
     url.pathname = pathname.slice(DEFAULT_LOCALE.length + 1) || '/';
     return NextResponse.redirect(url, 308);
+  }
+
+  // The user area needs a session. The session cookie belongs to the API's host and is not
+  // visible here, so this is the site's own signed-in hint: optimistic, and only there so a
+  // signed-out visitor lands on the form instead of watching an empty shell redirect itself.
+  // The API's 401 is the real check.
+  const neutralPath = stripLocale(pathname);
+  if (isUserAreaPath(neutralPath) && !request.cookies.has(SIGNED_IN_COOKIE)) {
+    const locale = LOCALES.find((l) => pathname === `/${l}` || pathname.startsWith(`/${l}/`));
+    const url = request.nextUrl.clone();
+    url.pathname = localizePath(locale ?? DEFAULT_LOCALE, ROUTES.signIn);
+    url.search = `?next=${encodeURIComponent(neutralPath + request.nextUrl.search)}`;
+    return NextResponse.redirect(url, 307);
   }
 
   const hasLocale = LOCALES.some(

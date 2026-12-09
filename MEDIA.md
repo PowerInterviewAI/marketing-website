@@ -11,6 +11,7 @@ public/
   brand/                              Logo, favicons, Open Graph card
   media/
     demos/                            Product demos and their posters
+    tutorials/                        Narrated video tutorials and their posters
     lifestyle/                        Generated ambient practice loop
     roles/                            Role videos: generated person + real UI
     testimonials/                     Fallback avatar for real testimonials
@@ -30,7 +31,19 @@ public/
   `src/config/routes.ts`.
 - Alt text is the visible caption in the docs, so write a real description.
 - Markdown cannot carry image sizes. `src/lib/media.ts` reads PNG, JPEG, WebP and SVG headers.
-  An embedded `.mp4` needs a poster entry in `VIDEO_POSTERS`.
+  An embedded `.mp4` needs a poster entry in `VIDEO_POSTERS` (a tutorial's `.webp` beside it is
+  found by name).
+
+## Video tutorials
+
+`media/tutorials/NN-<slug>.mp4` are the narrated tutorials on `/docs/video-tutorials` (the ten English
+ones, then the live interview again in Spanish and Japanese, `11-live-interview-es` and
+`12-live-interview-ja`, narrated and subtitled in that language), three of
+which are also embedded in the Live Interview and Mock Interview docs. They are screen recordings of
+the real desktop app driven by the real mouse and keyboard against a local backend with sample
+accounts (the recorder at `scripts/videos/client-app/` in the pia-diary repo, not this one), with Deepgram narration and
+burned-in subtitles. Re-encoded for the web at 1280x720, H.264 CRF 30, mono AAC 64k, faststart.
+Each `NN-<slug>.webp` is the frame of the video's opening card, used as its poster.
 
 ## Product demos and screenshots
 
@@ -64,7 +77,7 @@ narration is Kokoro-82M. The copy beside it says so, and it must never be captio
 report and live session windows (labelled Before / During) beside the presenter, with no headline
 because it sits under the hero's `h1`. `TourPlayer` centres its play button on the empty middle of
 the live window, so re-place the button if the cover layout changes. Production files, prompts,
-seeds and the full report live in `../pia-advertise/2026-11-26/assets/ad-90s/`.
+seeds and the full report live in `../pia-advertise/2026-11-26/assets/ad-90s/`. Its last 17 seconds (offer and end card) were rebuilt on 2026-12-09 for the 15-minute trial and state no trial length (`ad-90s/source/ending/`).
 
 ## Open Graph image
 
@@ -99,4 +112,5 @@ Each role has a 16:9 desktop video and a 4:5 phone video.
 `media/testimonials/*.jpg` are fictional 700x900 phone-style selfies generated
 locally in ComfyUI (Qwen Image Edit 2511, Lightning 4-step, text-to-image), with
 light grain added in ffmpeg. They pair with the fictional entries in `src/config/testimonials.ts`,
-are used for a school demo, render with a "Fictional example" badge, and must never reach `main`.
+are used for a school demo and must never reach `main`. They currently render with no
+"Fictional example" badge (the `sample` flag that drove it was removed), so they read as real quotes.

@@ -39,6 +39,9 @@ const AI_AND_SEARCH_CRAWLERS = [
   'CCBot',
 ];
 
+// The account and sign-in pages are kept out of results by their `noindex`, not by a Disallow here:
+// a crawler that obeys robots.txt never fetches a blocked page, so it never sees the noindex, and
+// a URL linked from every footer is then listed bare ("indexed, though blocked by robots.txt").
 export default function robots(): MetadataRoute.Robots {
   return {
     rules: [

@@ -1,6 +1,6 @@
 # Power Interview AI
 
-A modern interview preparation platform built with Next.js (App Router), TypeScript, and Tailwind CSS.
+The marketing site, documentation and web account area (sign-in, plan checkout, payment history, password) for the Power Interview AI desktop app, built with Next.js (App Router), TypeScript, and Tailwind CSS. The site is published in nine languages.
 
 ## 🚀 Features
 
@@ -40,18 +40,23 @@ power-interview-hero/
 
 | Route             | What it is                                                                      |
 | ----------------- | ------------------------------------------------------------------------------- |
-| `/`               | Home. Composes every marketing section in order: hero, how it works, mock interview, then the live-call material |
+| `/`               | Home. The hero and tour video, the Before / During mode cards, a deep dive on each mode, then languages, roles, how it works, pricing, FAQ and install |
 | `/how-it-works`   | Install, set up, rehearse a mock interview, then join the real call              |
 | `/mock-interview` | The in-app spoken mock interview: setup, session loop, scored report, pricing    |
-| `/pricing`        | The free hour vs a subscription, and the monthly, quarterly and annual passes   |
+| `/languages`      | Every interview language, with the voiced ones first                            |
+| `/pricing`        | The free trial vs a subscription, and the monthly, quarterly and annual passes   |
 | `/faq`            | The FAQ, and the only page carrying `FAQPage` structured data                    |
 | `/team`           | The people building it                                                           |
 | `/docs`           | Docs index, with a page per markdown file under `src/content/docs/`              |
 | `/privacy`, `/terms` | Legal                                                                        |
+| `/account`, `/account/billing`, `/account/security` | Signed-in account area: plan, checkout, payment history, password. The desktop app links here |
+| `/sign-in`, `/sign-up`, `/forgot-password`, `/app-sign-in` | Auth pages; `/app-sign-in` trades the desktop app's single-use handoff code for a browser session |
+
+Every page is also served under a locale prefix (`/de`, `/es`, `/fr`, `/pt`, `/ru`, `/ja`, `/ko`, `/zh`); English is unprefixed.
 
 Sections that also have a page of their own (`HowItWorksSection`, `MockInterviewSection`, `PricingSection`, `FAQSection`, `TeamSection`) render in full in both places. Their `standalone` prop only moves the heading from `h2` to `h1` so the route owns its `h1`.
 
-The home page tells the product's story mock-first: `MockInterviewSection` renders above `FeaturesSection`, the features grid leads with the mock card, and step three of `HowItWorksSection` is the rehearsal, step four the live call. Keep that order when adding sections - the rehearsal is what a reader can use the evening they download the app.
+The home page presents the two modes as equals, in the order a candidate meets them: `ModesSection` shows a Before (mock interview) and a During (live assistant) card side by side, followed by `PracticeSection` and `LiveSection`, and step three of `HowItWorksSection` is the rehearsal, step four the live call. Keep that balance when adding sections (see `CLAUDE.md`).
 
 ## 📚 Documentation content
 
@@ -65,7 +70,7 @@ Images live in `public/media/docs/` (see `MEDIA.md`); their intrinsic size is re
 
 ### Prerequisites
 
-- Node.js 18+ and [pnpm](https://pnpm.io/)
+- Node.js 20.9+ (required by Next.js 16) and [pnpm](https://pnpm.io/)
 
 ### Installation
 
@@ -131,7 +136,7 @@ This project uses [shadcn/ui](https://ui.shadcn.com/) for beautiful, accessible 
 
 ### Available Components
 
-In `src/components/ui/`: **Accordion**, **Badge**, **Button**, **Card**, **Glow**, **Kbd**, **Reveal**, **Section**/**SectionHeading**, **Sheet** and **Tabs**. Variants are declared with `cva`, and conditional classes always go through `cn()` from `src/lib/utils.ts`.
+In `src/components/ui/`: **Accordion**, **AmbientVideo**, **Backdrop**, **Badge**, **Button**, **Card**, **Dialog**, **DropdownMenu**, **Glow**, **Input**, **Kbd**, **Reveal**, **Section**/**SectionHeading**, **Sheet** and **Tabs**. Variants are declared with `cva`, and conditional classes always go through `cn()` from `src/lib/utils.ts`.
 
 ### Adding More Components
 
@@ -156,7 +161,7 @@ import { Card, CardContent, CardHeader } from '@/components/ui/card';
 </Button>;
 ```
 
-Never nest a `<Button>` inside a `<Link>` - that renders a `<button>` inside an `<a>`. Use `<Button asChild><Link …/></Button>`.
+Never nest a `<Button>` inside a `<Link>` - that renders a `<button>` inside an `<a>`. Use `<Button asChild><LocalizedLink …/></Button>`.
 
 ## 📦 Deployment
 

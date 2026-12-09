@@ -4,7 +4,7 @@ export const hero: Hero = {
   title: '面接は練習で準備し、本番はサポート付きで。',
   subtitle:
     '回答ごとに採点する AI 面接官と声に出して練習。本番では Zoom、Meet、Teams の横にリアルタイムの文字起こしと回答のポイントを表示します。あらゆる職種に、あなたの言語で。',
-  free: '1 時間無料',
+  free: '15 分無料',
   noCard: 'クレジットカード不要',
 
   trust: {
@@ -16,7 +16,6 @@ export const hero: Hero = {
     roles: 'IT 以外のどんな職種にも',
     privacyLabel: 'プライバシー',
     privacy: '文字起こしは保存されません',
-    badgeAlt: 'PeerPush での Power Interview AI の評価',
   },
 
   download: {
@@ -30,7 +29,7 @@ export const hero: Hero = {
     macArm: 'Apple シリコン搭載 Mac',
     macIntel: 'Intel 搭載 Mac',
     free: '無料でダウンロード',
-    stickyNote: '1 時間無料',
+    stickyNote: '15 分無料',
     mobileNote: 'Power Interview AI は Windows PC と Mac で動作します。',
     shareLink: 'PC にリンクを送る',
     copyLink: 'PC 用リンクをコピー',
@@ -59,32 +58,36 @@ export const hero: Hero = {
   },
 
   demo: {
-    watch: 'デモを見る',
-    title: '製品デモ',
-    close: 'デモを閉じる',
-    clips: {
-      mock: {
-        title: 'スペイン語の模擬面接',
-        description: 'AI 面接官の質問に声で答えると、発言が文字で表示されます。',
-      },
-      report: {
-        title: '採点レポート',
-        description: 'スコア、課題、各回答の改善例を確認できます。',
-      },
-      live: {
-        title: '日本語のライブサポート',
-        description: '会話の横に、あなたの言語で短い要点を表示します。',
-      },
-      coding: {
-        title: 'コーディング解説',
-        description: 'コーディング問題を解法、コード、計算量に整理します。',
-      },
+    watch: 'チュートリアルを見る',
+    title: '動画チュートリアル',
+    close: 'チュートリアルを閉じる',
+    counter: 'チュートリアル {n} / {total}',
+    all: 'すべての動画チュートリアル',
+    play: 'チュートリアルを再生',
+    narration: '英語ナレーション、字幕付き。',
+    narrationIn: {
+      es: 'スペイン語ナレーション、字幕付き。',
+      ja: '日本語ナレーション、字幕付き。',
     },
+    tutorials: [
+      'アカウント',
+      '初期設定とホーム画面',
+      'ライブ面接',
+      '面接の保存',
+      'コーディング練習',
+      '図の説明',
+      '模擬面接とレポート',
+      '言語と設定',
+      'ウィンドウ操作とショートカット',
+      'プラン、ウェブサイト、通知',
+      'ライブ面接（スペイン語）',
+      'ライブ面接（日本語）',
+    ],
   },
 
   install: {
     eyebrow: 'インストール',
-    title: '無料の 1 時間を始める',
+    title: '無料の 15 分を始める',
     description: 'アプリをダウンロードして履歴書を追加し、今夜最初の模擬面接を始めましょう。',
     more: 'その他のインストール方法',
     tabCli: 'コマンドライン',

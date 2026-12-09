@@ -32,7 +32,7 @@ export const chrome: Chrome = {
   },
   footer: {
     ctaTitle: 'Sua próxima entrevista é a que precisa dar certo',
-    ctaBody: 'Comece com uma hora grátis no Windows ou no macOS. Sem cartão de crédito.',
+    ctaBody: 'Comece com 15 minutos grátis no Windows ou no macOS. Sem cartão de crédito.',
     ctaButton: 'Baixar o Power Interview AI',
     tagline: 'Pratique entrevistas em voz alta no seu idioma, com privacidade integrada.',
     product: 'Produto',
@@ -45,6 +45,7 @@ export const chrome: Chrome = {
     pricing: 'Preços',
     download: 'Baixar',
     documentation: 'Documentação',
+    videoTutorials: 'Tutoriais em vídeo',
     team: 'Nossa equipe',
     faq: 'Perguntas frequentes',
     githubLink: 'GitHub',
@@ -67,7 +68,7 @@ export const chrome: Chrome = {
     pricing: {
       aria: 'Carregando preços',
       eyebrow: 'Preços',
-      title: 'Uma hora grátis, depois ilimitado',
+      title: '15 minutos grátis, depois ilimitado',
     },
     team: {
       aria: 'Carregando equipe',

@@ -38,7 +38,7 @@ export const mockInterview: MockInterview = {
     },
     pricing: {
       title: 'Illimité avec un abonnement',
-      body: 'Un abonnement couvre les entretiens d’entraînement et en direct, sans limite. Pendant l’heure offerte, un entraînement la consomme à la minute, et si elle s’épuise, l’entretien s’arrête là et vous recevez quand même votre rapport.',
+      body: 'Un abonnement couvre les entretiens d’entraînement et en direct, sans limite. Pendant l’essai gratuit, un entraînement consomme le temps à la minute, et s’il s’épuise, l’entretien s’arrête là et vous recevez quand même votre rapport.',
     },
     report: {
       title: 'Le rapport vous appartient',

@@ -127,7 +127,7 @@ export const story: Story = {
     steps: [
       {
         title: 'Aufgabe erfassen',
-        body: 'Füge bis zu vier Screenshots von Aufgabe, Vorgaben und Beispielen hinzu.',
+        body: 'Füge bis zu sechs Screenshots von Aufgabe, Vorgaben und Beispielen hinzu.',
       },
       {
         title: 'Ansatz sehen',

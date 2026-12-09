@@ -13,9 +13,10 @@ import { cn } from '@/lib/utils';
  * Language menu that lands on the same page in the chosen language.
  *
  * Each item is a real `<a hreflang>` rather than a button that sets a cookie,
- * so the translation is a URL a reader can copy and a crawler can follow. The
- * hash is read after mount (the server never sees it) so switching language on
- * `/#pricing` stays on Pricing instead of snapping back to the top.
+ * so the translation is a URL a reader can copy and a crawler can follow. Each link is
+ * completed from the address bar when clicked (`withCurrentState`), so switching language on
+ * `/#pricing` stays on Pricing and on `/sign-in?next=...` keeps where the reader was going. The
+ * rendered links carry neither, so crawlers see clean URLs.
  *
  * A native `<details>` rather than a scripted menu: nine languages no longer fit
  * the inline EN | RU toggle this replaced, and `<details>` keeps the links in the
@@ -25,20 +26,26 @@ import { cn } from '@/lib/utils';
  * someone who cannot read the current language scans for the one name they
  * recognise.
  */
+/**
+ * Completes a language link from the address bar as it is at the moment of the click, not at
+ * render: the query (`?next=...` on the auth pages) and the hash (`/#pricing`) carry over, but a
+ * `code=` in the hash never does, since that is the desktop app's single-use sign-in code, which
+ * must not reach another URL or the history. Read at click time because Next's `router.replace`
+ * moves the address bar without an event a render could follow.
+ */
+function withCurrentState(event: React.SyntheticEvent<HTMLAnchorElement>): void {
+  const link = event.currentTarget;
+  const base = link.getAttribute('href')?.split(/[?#]/)[0] ?? '';
+  const hash = /(^|[#&])code=/.test(window.location.hash) ? '' : window.location.hash;
+  link.setAttribute('href', `${base}${window.location.search}${hash}`);
+}
+
 export const LanguageSwitcher: React.FC<{ className?: string }> = ({ className }) => {
   const current = useLocale();
   const pathname = usePathname();
   const { language } = useMessages().chrome;
-  const [hash, setHash] = useState('');
   const [open, setOpen] = useState(false);
   const ref = useRef<HTMLDetailsElement>(null);
-
-  useEffect(() => {
-    const update = () => setHash(window.location.hash);
-    update();
-    window.addEventListener('hashchange', update);
-    return () => window.removeEventListener('hashchange', update);
-  }, [pathname]);
 
   // Listeners only while the menu is open: the header renders one switcher per
   // breakpoint, and both sitting on the document for the life of the page is
@@ -102,7 +109,12 @@ export const LanguageSwitcher: React.FC<{ className?: string }> = ({ className }
           return (
             <li key={locale}>
               <a
-                href={`${localizePath(locale, basePath)}${hash}`}
+                href={localizePath(locale, basePath)}
+                onClick={withCurrentState}
+                onAuxClick={withCurrentState}
+                // Before the context menu (copy link, open in new tab) and keyboard focus reads it.
+                onContextMenu={withCurrentState}
+                onFocus={withCurrentState}
                 hrefLang={LOCALE_META[locale].htmlLang}
                 lang={LOCALE_META[locale].htmlLang}
                 aria-current={active ? 'true' : undefined}

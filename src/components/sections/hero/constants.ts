@@ -7,13 +7,34 @@ export const RELEASES_API_URL =
 export type InstallPlatform = 'windows' | 'macos';
 export type WindowsShell = 'cmd' | 'powershell';
 
-/** Recorded from the real app UI with scripted sample data. Titles live in `hero.demo.clips`. */
-export const DEMO_CLIPS = [
-  { id: 'mock', src: '/media/demos/mock.mp4', poster: '/media/demos/mock.webp' },
-  { id: 'report', src: '/media/demos/report.mp4', poster: '/media/demos/report.webp' },
-  { id: 'live', src: '/media/demos/live.mp4', poster: '/media/demos/live.webp' },
-  { id: 'coding', src: '/media/demos/coding.mp4', poster: '/media/demos/coding.webp' },
-] as const;
+/**
+ * The narrated tutorials the hero's "Watch tutorials" dialog plays, in the order of
+ * /docs/video-tutorials. Titles live in `hero.demo.tutorials`, by index; each poster is the
+ * frame of its opening card (`getVideoPoster` in `src/lib/media.ts`). `lang` is the language the
+ * tutorial is narrated in: the ten are English, and the live interview is also recorded in
+ * Spanish and Japanese, which the dialog opens on in those locales.
+ */
+export const TUTORIALS = (
+  [
+    ['01-your-account', 'en'],
+    ['02-setup-and-home', 'en'],
+    ['03-live-interview', 'en'],
+    ['04-saving-an-interview', 'en'],
+    ['05-coding-round-stealth', 'en'],
+    ['06-diagram-triggered-suggestion', 'en'],
+    ['07-mock-interview', 'en'],
+    ['08-languages-and-settings', 'en'],
+    ['09-window-and-stealth', 'en'],
+    ['10-plans-website-notices', 'en'],
+    ['11-live-interview-es', 'es'],
+    ['12-live-interview-ja', 'ja'],
+  ] as const
+).map(([name, lang]) => ({
+  id: name,
+  lang,
+  src: `/media/tutorials/${name}.mp4`,
+  poster: `/media/tutorials/${name}.webp`,
+}));
 
 /** Generate the install command by platform (and, for Windows, by shell). */
 export const getInstallCommand = (

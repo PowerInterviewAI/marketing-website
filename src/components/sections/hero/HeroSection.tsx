@@ -24,7 +24,7 @@ const sentences = (text: string): string[] =>
  * One promise covering both modes and one primary action in a short row, then
  * the 90-second narrated tour (`#tour`) at full container width, so it is
  * large and on screen on arrival. It stays click-to-play with sound and is
- * kept apart from the silent "Watch demo" clips. Below, the product as a
+ * kept apart from the "Watch tutorials" dialog beside the download button. Below, the product as a
  * full-width diptych: one interview question with the mock interview's scored
  * answer on one side and the live assistant's talking points on the other.
  */

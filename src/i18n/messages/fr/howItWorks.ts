@@ -8,7 +8,7 @@ export const howItWorks: HowItWorks = {
   steps: [
     {
       title: 'Installez et lancez votre essai',
-      body: 'Téléchargez l’application pour Windows ou macOS et connectez-vous. Les nouveaux comptes reçoivent une heure complète avec le modèle gratuit.',
+      body: 'Téléchargez l’application pour Windows ou macOS et connectez-vous. Les nouveaux comptes reçoivent 15 minutes avec le modèle Lite, toutes fonctionnalités incluses.',
     },
     {
       title: 'Ajoutez votre CV et l’offre d’emploi',

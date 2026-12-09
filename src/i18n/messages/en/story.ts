@@ -128,7 +128,7 @@ export const story = {
     steps: [
       {
         title: 'Capture the problem',
-        body: 'Add up to four screenshots of the statement, constraints, and examples.',
+        body: 'Add up to six screenshots of the statement, constraints, and examples.',
       },
       {
         title: 'See the approach',

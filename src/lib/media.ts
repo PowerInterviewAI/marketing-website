@@ -21,6 +21,9 @@ const VIDEO_POSTERS: Record<string, string> = {
 };
 
 export function getVideoPoster(src: string): string | undefined {
+  // Every narrated tutorial ships with a poster beside it, the frame of its opening card.
+  if (src.startsWith('/media/tutorials/') && src.endsWith('.mp4'))
+    return src.replace(/\.mp4$/, '.webp');
   return VIDEO_POSTERS[src];
 }
 

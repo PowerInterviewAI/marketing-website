@@ -24,7 +24,20 @@ export const ROUTES = {
   docs: '/docs',
   privacy: '/privacy',
   terms: '/terms',
+  signIn: '/sign-in',
+  signUp: '/sign-up',
+  forgotPassword: '/forgot-password',
+  appSignIn: '/app-sign-in',
+  user: '/account',
+  userBilling: '/account/billing',
+  userSecurity: '/account/security',
 } as const;
+
+/**
+ * Pages behind a sign-in. Never in the sitemap and `noindex` (not disallowed in robots.ts, which would hide the noindex): they
+ * render the same empty shell to every crawler.
+ */
+export const USER_AREA_PREFIX = ROUTES.user;
 
 /**
  * Ids of the home page's own sections.
@@ -85,6 +98,15 @@ export interface NavLinkDef {
    *  at all, currently just Docs. */
   newTab?: boolean;
 }
+
+/** The account area's pages, in order: the header's user menu and the account nav both read it. */
+export const USER_NAV_LINKS = [
+  { key: 'overview', href: ROUTES.user },
+  { key: 'billing', href: ROUTES.userBilling },
+  { key: 'security', href: ROUTES.userSecurity },
+] as const;
+
+export type UserNavKey = (typeof USER_NAV_LINKS)[number]['key'];
 
 /**
  * The primary navigation.

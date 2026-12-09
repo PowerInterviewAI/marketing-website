@@ -8,7 +8,7 @@ export const howItWorks: HowItWorks = {
   steps: [
     {
       title: 'インストールして試用を開始',
-      body: 'Windows または macOS 用デスクトップアプリをダウンロードしてサインインします。新規アカウントは無料モデルを 1 時間利用できます。',
+      body: 'Windows または macOS 用デスクトップアプリをダウンロードしてサインインします。新規アカウントはすべての機能を Lite モデルで 15 分利用できます。',
     },
     {
       title: '履歴書と求人票を追加',

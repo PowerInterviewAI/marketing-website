@@ -12,6 +12,7 @@ import { pricing } from './pricing';
 import { story } from './story';
 import { team } from './team';
 import { testimonials } from './testimonials';
+import { user } from './user';
 
 export const en = {
   chrome,
@@ -28,4 +29,5 @@ export const en = {
   story,
   team,
   testimonials,
+  user,
 };

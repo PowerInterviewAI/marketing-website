@@ -11,6 +11,7 @@ import path from 'node:path';
 // live-session guide is only useful once a real interview is booked.
 const ORDER = [
   'introduction',
+  'video-tutorials',
   'installation',
   'mock-interview',
   'live-interview',
@@ -48,16 +49,25 @@ export function getDocContent(slug: string): string | null {
 }
 
 /**
- * Last-modified time of a doc's source file, for the sitemap.
+ * When a doc last changed: the date of the last commit that touched its markdown, worked out at
+ * build time in next.config.ts (`DOC_DATES`), or `undefined` when git could not say, in which case
+ * the sitemap and the structured data leave the date out rather than guess.
  *
- * The sitemap used to stamp `new Date()` on every URL, so every route claimed
- * to have changed at the moment of the last deploy - a lastmod that moves for
- * pages that didn't change is a signal crawlers learn to ignore.
+ * Not the file's mtime: a deploy checks the repository out fresh, which stamps every file with the
+ * clone time, so every doc claimed to change on every deploy. Not git at request time either: a
+ * page regenerated on the server has no repository to ask.
  */
-export function getDocLastModified(slug: string): Date {
-  const filePath = path.join(DOCS_DIR, `${slug}.md`);
-  if (!fs.existsSync(filePath)) return new Date();
-  return fs.statSync(filePath).mtime;
+const DOC_DATES: Record<string, string> = (() => {
+  try {
+    return JSON.parse(process.env.DOC_DATES ?? '{}') as Record<string, string>;
+  } catch {
+    return {};
+  }
+})();
+
+export function getDocLastModified(slug: string): Date | undefined {
+  const date = DOC_DATES[slug];
+  return date ? new Date(date) : undefined;
 }
 
 export function getDocTitle(slug: string, raw: string): string {

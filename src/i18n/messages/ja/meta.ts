@@ -2,14 +2,14 @@ import type { Meta } from '../en/meta';
 
 export const meta: Meta = {
   site: {
-    title: 'Power Interview AI - 面接コーチ＆AI 議事録ツール | Zoom、Google Meet、Teams',
+    title: 'Power Interview AI - AI 模擬面接とリアルタイム面接サポート',
     description:
-      'Zoom・Google Meet・Teams 向け、プライバシー重視の AI 面接コーチ：模擬面接、リアルタイム文字起こし、回答の提案。1 時間無料。',
-    ogTitle: 'Power Interview AI - 面接コーチ＆議事録ツール',
-    ogAlt: 'Power Interview AI - AI 面接コーチと会議の議事録ツール',
-    twitterTitle: 'Power Interview AI - 面接コーチ＆AI 議事録',
+      'Zoom・Google Meet・Teams 向け、プライバシー重視の AI 面接コーチ：模擬面接、リアルタイム文字起こし、回答の提案。15 分無料。',
+    ogTitle: 'Power Interview AI - AI 模擬面接とリアルタイム面接サポート',
+    ogAlt: 'Power Interview AI - AI 模擬面接とリアルタイム面接サポート',
+    twitterTitle: 'Power Interview AI - AI 模擬面接とリアルタイム面接サポート',
     twitterDescription:
-      '新規ユーザーは無料モデルで 1 時間まるごと無料 - 実質的に利用制限も中断もありません。Zoom・Google Meet・Teams 向け、プライバシー重視の AI 面接コーチ。リアルタイム文字起こし、AI の提案、模擬面接、スマートエクスポート。',
+      '新規ユーザーは Lite モデルで 15 分無料 - すべての機能付きで、実質的に利用制限も中断もありません。Zoom・Google Meet・Teams 向け、プライバシー重視の AI 面接コーチ。リアルタイム文字起こし、AI の提案、模擬面接、スマートエクスポート。',
     keywords: [
       'AI 面接アシスタント',
       '面接コーチ',
@@ -17,8 +17,8 @@ export const meta: Meta = {
       'AI 議事録',
       '模擬面接',
       '無料トライアル',
-      '1 時間無料',
-      '無料モデル',
+      '15 分無料',
+      'Lite モデル',
       '面接対策',
       '技術面接',
       'コーディング面接',
@@ -43,38 +43,38 @@ export const meta: Meta = {
     ],
   },
   home: {
-    title: 'Power Interview AI - AI 面接コーチ＆議事録ツール',
+    title: 'Power Interview AI - AI 模擬面接とリアルタイム面接サポート',
     description:
-      'どんな職種でも使える 2 つの機能：すべての回答を採点する音声の AI 模擬面接と、本番の Zoom・Meet・Teams 通話でのライブ提案。1 時間無料。',
+      'どんな職種でも使える 2 つの機能：すべての回答を採点する音声の AI 模擬面接と、本番の Zoom・Meet・Teams 通話でのライブ提案。15 分無料。',
   },
   howItWorks: {
-    title: '使い方',
+    title: '使い方：練習してから本番でリアルタイム支援',
     description:
       'デスクトップアプリをインストールし、履歴書と求人票を追加して AI 面接官とリハーサル。そのまま本番の Zoom・Meet・Teams 通話へ。',
   },
   mockInterview: {
-    title: '模擬面接で練習',
+    title: 'AI 模擬面接：採点付きレポート',
     description:
-      '質問を読み上げ、薄い回答に突っ込み、エクスポートできる採点レポートを返す AI 面接官と、声に出して練習できます。',
+      'AI 面接官と声に出して練習：質問を読み上げ、薄い回答には掘り下げて質問し、設問ごとの採点、強みと課題、より良い回答例をまとめたレポートを Word や Markdown で書き出せます。15 分無料。',
   },
   languages: {
-    title: '面接対応言語',
+    title: '{count} 言語の面接に対応',
     /** `{count}` and `{voices}` are derived from src/config/languages.ts. */
     description:
-      '{count} 言語で面接を練習できます。そのうち {voices} 言語は AI 面接官が音声で質問します。あなたの言語を確認して、1 時間無料で始めましょう。',
+      '{count} 言語で面接を練習できます。そのうち {voices} 言語は AI 面接官が音声で質問します。あなたの言語を確認して、15 分無料で始めましょう。',
   },
   pricing: {
-    title: '料金',
+    title: '料金：15 分無料、その後は無制限',
     description:
-      'Power Interview AI の料金：最初の 1 時間は無料、その後は月 $25、3 か月 $60、1 年 $180 で面接し放題。暗号資産での前払いで、自動更新はありません。',
+      'Power Interview AI の料金：最初の 15 分は無料、その後は月 $25、3 か月 $60、1 年 $180 で面接し放題。暗号資産での前払いで、自動更新はありません。',
   },
   faq: {
-    title: 'よくある質問',
+    title: 'よくある質問：模擬面接・ライブ支援・料金',
     description:
       'Power Interview AI のしくみ：対応プラットフォーム、言語、プライバシーとローカルデータ、模擬面接、請求とサブスクリプションについて回答します。',
   },
   team: {
-    title: 'チーム',
+    title: 'チーム紹介',
     description:
       'Power Interview AI のチームを紹介します。Zoom・Google Meet・Teams 向けのプライバシー重視の AI 面接コーチを開発しています。',
   },
@@ -92,7 +92,7 @@ export const meta: Meta = {
       'ソフトウェアエンジニアに限らずどんな職種にも対応 - 質問も採点も貼り付けた求人票から作成',
       'Zoom・Google Meet・Microsoft Teams 向けの AI 議事録。AI による要約とアクションアイテム',
       '模擬面接とライブ通話で {languages} の面接言語に対応、そのうち {voices} 言語は模擬面接官が音声で質問',
-      '無料モデルで 1 時間の無料トライアル - 実質的に利用制限も中断もなし',
+      'Lite モデルで全機能付きの 15 分無料トライアル - 実質的に利用制限も中断もなし',
       'プライバシー第一：文字起こしはセッション終了後に保持されない',
     ],
   },

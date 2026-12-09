@@ -4,7 +4,7 @@ export const hero: Hero = {
   title: '면접은 연습으로 준비하고, 실전은 도움을 받으세요.',
   subtitle:
     '모든 답변을 채점하는 AI 면접관과 소리 내어 연습하고, 실제 통화에서는 Zoom, Meet, Teams 옆에 실시간 자막과 답변 포인트를 띄우세요. 모든 직무, 내 언어로.',
-  free: '1시간 무료',
+  free: '15분 무료',
   noCard: '신용카드 불필요',
 
   trust: {
@@ -16,7 +16,6 @@ export const hero: Hero = {
     roles: 'IT뿐 아니라 모든 직무',
     privacyLabel: '개인정보',
     privacy: '전사 내용은 저장되지 않음',
-    badgeAlt: 'PeerPush의 Power Interview AI 평점',
   },
 
   download: {
@@ -30,7 +29,7 @@ export const hero: Hero = {
     macArm: 'Apple 실리콘 Mac',
     macIntel: 'Intel Mac',
     free: '무료 다운로드',
-    stickyNote: '1시간 무료',
+    stickyNote: '15분 무료',
     mobileNote: 'Power Interview AI는 Windows PC와 Mac에서 실행됩니다.',
     shareLink: 'PC로 링크 보내기',
     copyLink: 'PC용 링크 복사',
@@ -59,32 +58,36 @@ export const hero: Hero = {
   },
 
   demo: {
-    watch: '데모 보기',
-    title: '제품 데모',
-    close: '데모 닫기',
-    clips: {
-      mock: {
-        title: '스페인어 모의 면접',
-        description: 'AI 면접관이 질문하고 소리 내어 답하면 말이 화면에 표시됩니다.',
-      },
-      report: {
-        title: '점수 보고서',
-        description: '점수, 부족한 점, 각 답변의 개선안을 확인하세요.',
-      },
-      live: {
-        title: '일본어 실시간 도움',
-        description: '대화 옆에 내 언어로 짧은 요점을 보여 줍니다.',
-      },
-      coding: {
-        title: '코딩 풀이',
-        description: '코딩 문제를 접근법, 코드, 복잡도로 정리합니다.',
-      },
+    watch: '튜토리얼 보기',
+    title: '동영상 튜토리얼',
+    close: '튜토리얼 닫기',
+    counter: '튜토리얼 {n} / {total}',
+    all: '모든 동영상 튜토리얼',
+    play: '튜토리얼 재생',
+    narration: '영어 내레이션, 자막 포함.',
+    narrationIn: {
+      es: '스페인어 내레이션, 자막 포함.',
+      ja: '일본어 내레이션, 자막 포함.',
     },
+    tutorials: [
+      '내 계정',
+      '초기 설정과 홈 화면',
+      '실시간 면접',
+      '면접 저장하기',
+      '코딩 연습 라운드',
+      '다이어그램 설명하기',
+      '모의 면접과 리포트',
+      '언어와 설정',
+      '창 단축키와 핫키',
+      '요금제, 웹사이트, 알림',
+      '실시간 면접 (스페인어)',
+      '실시간 면접 (일본어)',
+    ],
   },
 
   install: {
     eyebrow: '설치',
-    title: '무료 1시간 시작하기',
+    title: '무료 15분 시작하기',
     description: '앱을 다운로드하고 이력서를 추가한 뒤 오늘 밤 첫 모의 면접을 시작하세요.',
     more: '다른 설치 방법',
     tabCli: '명령줄',

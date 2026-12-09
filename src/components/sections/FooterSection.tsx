@@ -9,7 +9,7 @@ import Image from 'next/image';
 import Container from '@/components/Container';
 import { DownloadCta } from '@/components/DownloadCta';
 import { NavLink } from '@/components/NavLink';
-import { DOWNLOAD_HREF, ROUTES, SECTIONS, homeAnchor } from '@/config/routes';
+import { DOWNLOAD_HREF, ROUTES, SECTIONS, docPath, homeAnchor } from '@/config/routes';
 import { useMessages } from '@/i18n/LocaleProvider';
 import { LocalizedLink } from '@/i18n/LocalizedLink';
 
@@ -38,6 +38,7 @@ const RESOURCE_LINKS = [
  */
 export const FooterSection: React.FC<{ showCta?: boolean }> = ({ showCta = true }) => {
   const t = useMessages().chrome.footer;
+  const userLink = useMessages().userChrome.footerLink;
 
   return (
     <>
@@ -151,9 +152,26 @@ export const FooterSection: React.FC<{ showCta?: boolean }> = ({ showCta = true 
                   </LocalizedLink>
                 </li>
                 <li>
+                  <LocalizedLink
+                    href={docPath('video-tutorials')}
+                    prefetch={false}
+                    className={LINK_CLASS}
+                  >
+                    {t.videoTutorials}
+                  </LocalizedLink>
+                </li>
+                <li>
                   <NavLink
                     label={t.team}
                     href={ROUTES.team}
+                    className={LINK_CLASS}
+                    prefetch={false}
+                  />
+                </li>
+                <li>
+                  <NavLink
+                    label={userLink}
+                    href={ROUTES.user}
                     className={LINK_CLASS}
                     prefetch={false}
                   />

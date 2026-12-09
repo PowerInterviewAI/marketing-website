@@ -6,7 +6,7 @@
 >
 > Getting the most from Power Interview AI requires more than just turning it on. The following practices will help you achieve accurate transcription, relevant AI suggestions, and a seamless interview experience.
 >
-> Shortcuts below are written in their Windows and Linux form. On macOS the base modifier is **Control+Option** (`⌃⌥`) instead of `Ctrl+Shift`, so `Ctrl+Shift+M` is `⌃⌥M`. See the [complete hotkey reference](/docs/live-interview) for both columns side by side.
+> Shortcuts below are written in their Windows form. On macOS the base modifier is **Control+Option** (`⌃⌥`) instead of `Ctrl+Shift`, so `Ctrl+Shift+M` is `⌃⌥M`. See the [complete hotkey reference](/docs/live-interview) for both columns side by side.
 
 ---
 
@@ -58,7 +58,7 @@ Run a short test session a few minutes before the interview starts:
 
 - Speak a few sentences and verify your voice appears in the transcript.
 - Play a short audio clip through your speakers and verify the loopback channel picks it up.
-- If the microphone channel is missing, re-check that your physical microphone is selected in **Audio Options**.
+- If the microphone channel is missing, re-check that your physical microphone is selected in **Audio Options**. The **Test** button beside the microphone in **Configuration** shows a level meter before any session starts.
 
 ![Audio Options - verify the correct microphone is selected](/media/docs/app/audio-options.png)
 
@@ -76,13 +76,15 @@ Pick your language from the **language button** on the control panel as part of 
 
 ### Capture Multiple Angles of the Problem
 
-A single screenshot of a long problem statement often misses important details. Use up to four screenshots to cover:
+A single screenshot of a long problem statement often misses important details. Use up to six screenshots to cover:
 
 - The full problem description
 - Sample inputs and expected outputs
 - Any relevant constraints or examples below the fold
 
 Press `Ctrl+Shift+F9` for each capture, then `Ctrl+Shift+F11` to submit (use `Ctrl+Shift+F10` to clear captures if you make a mistake).
+
+For a follow-up, such as a failing test or a new constraint, capture just the new part and submit: your earlier screenshots from the session go along with it (up to 12 images in all). Press `Ctrl+Shift+F10` before moving to a different problem, so the old one is not mixed in.
 
 ---
 
@@ -126,7 +128,7 @@ The assistant is at its best when it is confirming an answer you were already go
 - **Run one against the same context you will interview with.** A mock session for the job description you just pasted in rehearses that role, not interviewing in general.
 - **Run it at the seniority on the job ad, not the one you hold.** The gap between the two is the thing to practice.
 - **Read the report before the checklist below.** Its gaps section is a list of what to prepare, written from what you actually said.
-- **Keep live suggestions off the first time.** They show what the assistant would have answered, which is worth comparing against your own answer - but only after you have produced one.
+- **Turn live suggestions off the first time.** They are on by default and show what the assistant would have answered, which is worth comparing against your own answer - but only after you have produced one.
 
 ---
 

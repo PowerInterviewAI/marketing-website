@@ -82,7 +82,7 @@ After installation, launch **Power Interview AI**, sign in, and proceed to first
 
 | Requirement      | Minimum Version                                      |
 | ---------------- | ---------------------------------------------------- |
-| Operating System | Windows 10/11 or macOS 13+                           |
+| Operating System | Windows 10/11 or macOS 14.4+                         |
 | Node.js          | 22.15+                                               |
 | pnpm             | 11+ (managed via `packageManager` in `package.json`) |
 
@@ -110,4 +110,4 @@ After launching the app for the first time:
 3. **Set up your profile** (name, CV/resume, interview context).
 4. **Select your microphone** in **Configuration**.
 
-After setup, click **Start** to begin a session.
+After setup, the home screen offers **Start mock interview** and **Start live assistant**.

@@ -32,7 +32,7 @@ export const chrome: Chrome = {
   },
   footer: {
     ctaTitle: '次の面接こそ、決めるべき面接です',
-    ctaBody: 'Windows や macOS で 1 時間無料で始められます。クレジットカードは不要です。',
+    ctaBody: 'Windows や macOS で 15 分無料で始められます。クレジットカードは不要です。',
     ctaButton: 'Power Interview AI をダウンロード',
     tagline: 'あなたの言語で、声に出して面接練習。プライバシーにも配慮しています。',
     product: '製品',
@@ -45,6 +45,7 @@ export const chrome: Chrome = {
     pricing: '料金',
     download: 'ダウンロード',
     documentation: 'ドキュメント',
+    videoTutorials: '動画チュートリアル',
     team: 'チーム紹介',
     faq: 'よくある質問',
     githubLink: 'GitHub',
@@ -67,7 +68,7 @@ export const chrome: Chrome = {
     pricing: {
       aria: '料金を読み込み中',
       eyebrow: '料金',
-      title: '最初の 1 時間は無料、その後は無制限',
+      title: '最初の 15 分は無料、その後は無制限',
     },
     team: {
       aria: 'チームを読み込み中',

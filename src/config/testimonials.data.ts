@@ -135,7 +135,7 @@ export const TESTIMONIALS_DATA: Testimonial[] = [
   },
   {
     quote:
-      "Company allowed AI for the pair-programming round, they wanted to see how I'd use it. Up to four screenshots means the constraints don't get lost.",
+      "Company allowed AI for the pair-programming round, they wanted to see how I'd use it. Up to six screenshots means the constraints don't get lost.",
     name: 'Ryan O.',
     role: 'Full-stack engineer',
     lang: 'en',

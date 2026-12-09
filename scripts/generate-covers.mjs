@@ -110,7 +110,7 @@ p{font-size:min(calc(var(--u)*5.4),3.4cqi);line-height:1.36;font-weight:500;colo
     ${compact ? '' : `<div class="brand"><img src="${LOGO}" alt="">Power Interview AI</div>`}
     <h1>Practice the interview.<br><span>Get backup in the real one.</span></h1>
     ${!subtitle ? '' : '<p>An AI interviewer that scores every answer, then live talking points beside your call.</p>'}
-    <div class="row"><div class="fact main">1 free hour</div><div class="fact">${languageCount} languages</div><div class="fact">Any role</div></div>
+    <div class="row"><div class="fact main">15 free minutes</div><div class="fact">${languageCount} languages</div><div class="fact">Any role</div></div>
     ${compact ? '' : `<div class="row">${LANGUAGES.map((name) => `<span class="lang">${name}</span>`).join('')}<span class="lang">+${languageCount - LANGUAGES.length} more</span></div>`}
   </main>
   <div class="stage">

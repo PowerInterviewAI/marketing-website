@@ -13,6 +13,7 @@ import { pricing } from './pricing';
 import { story } from './story';
 import { team } from './team';
 import { testimonials } from './testimonials';
+import { user } from './user';
 
 export const zh: Messages = {
   chrome,
@@ -29,4 +30,5 @@ export const zh: Messages = {
   story,
   team,
   testimonials,
+  user,
 };

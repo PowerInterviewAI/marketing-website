@@ -14,7 +14,7 @@ export async function generateMetadata(props: LocaleParams): Promise<Metadata> {
   const t = getMessages(locale).meta.languages;
 
   return buildMetadata({
-    title: t.title,
+    title: format(t.title, { count: LANGUAGE_COUNT }),
     description: format(t.description, { count: LANGUAGE_COUNT, voices: VOICE_LANGUAGE_COUNT }),
     path: ROUTES.languages,
     locale,

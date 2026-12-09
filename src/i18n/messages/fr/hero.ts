@@ -4,7 +4,7 @@ export const hero: Hero = {
   title: 'Entraînez-vous. Puis soyez épaulé le jour J.',
   subtitle:
     'Répétez à voix haute avec un recruteur IA qui note chaque réponse, puis gardez transcription et points clés en direct à côté de Zoom, Meet ou Teams. Pour tout métier, dans votre langue.',
-  free: '1 heure offerte',
+  free: '15 minutes offertes',
   noCard: 'Sans carte bancaire',
 
   trust: {
@@ -16,7 +16,6 @@ export const hero: Hero = {
     roles: 'Tous les métiers, pas seulement la tech',
     privacyLabel: 'Confidentialité',
     privacy: 'Transcriptions jamais conservées',
-    badgeAlt: 'Note de Power Interview AI sur PeerPush',
   },
 
   download: {
@@ -30,7 +29,7 @@ export const hero: Hero = {
     macArm: 'Mac Apple Silicon',
     macIntel: 'Mac Intel',
     free: 'Télécharger gratuitement',
-    stickyNote: '1 heure offerte',
+    stickyNote: '15 min offertes',
     mobileNote: 'Power Interview AI fonctionne sur votre PC Windows ou votre Mac.',
     shareLink: 'Envoyer le lien à mon PC',
     copyLink: 'Copier le lien pour mon PC',
@@ -59,34 +58,36 @@ export const hero: Hero = {
   },
 
   demo: {
-    watch: 'Voir la démo',
-    title: 'Démos du produit',
-    close: 'Fermer la démo',
-    clips: {
-      mock: {
-        title: 'Entretien simulé en espagnol',
-        description:
-          'Le recruteur IA pose la question, vous répondez à voix haute et vos mots s’affichent.',
-      },
-      report: {
-        title: 'Rapport noté',
-        description:
-          'Consultez votre note, vos lacunes et une meilleure version de chaque réponse.',
-      },
-      live: {
-        title: 'Aide en direct en japonais',
-        description: 'De courts points clés dans votre langue à côté de la conversation.',
-      },
-      coding: {
-        title: 'Parcours de code',
-        description: 'Transformez un problème de code en approche, solution et complexité.',
-      },
+    watch: 'Voir les tutoriels',
+    title: 'Tutoriels vidéo',
+    close: 'Fermer les tutoriels',
+    counter: 'Tutoriel {n} sur {total}',
+    all: 'Tous les tutoriels vidéo',
+    play: 'Lire le tutoriel',
+    narration: 'Narration en anglais, avec sous-titres.',
+    narrationIn: {
+      es: 'Narration en espagnol, avec sous-titres.',
+      ja: 'Narration en japonais, avec sous-titres.',
     },
+    tutorials: [
+      'Votre compte',
+      'Configuration et écran d’accueil',
+      'L’entretien en direct',
+      'Enregistrer un entretien',
+      'Un exercice de code',
+      'Décrire un schéma',
+      'Entretien simulé et rapport',
+      'Langues et paramètres',
+      'Raccourcis de fenêtre et clavier',
+      'Offres, site web et notifications',
+      'L’entretien en direct, en espagnol',
+      'L’entretien en direct, en japonais',
+    ],
   },
 
   install: {
     eyebrow: 'Installation',
-    title: 'Commencez votre heure offerte',
+    title: 'Commencez vos 15 minutes offertes',
     description:
       'Téléchargez l’application, ajoutez votre CV et passez votre premier entretien simulé dès ce soir.',
     more: 'Autres méthodes d’installation',

@@ -6,6 +6,8 @@ It uses the same profile and job context your live sessions do, so the questions
 
 This is the half of the app to reach for first: you can run a session tonight, whereas the [live assistant](/docs/live-interview) only earns its keep once a real interview is booked.
 
+![Video tutorial: a mock interview from setup to the scored report](/media/tutorials/07-mock-interview.mp4)
+
 ---
 
 ## Before You Start
@@ -16,7 +18,7 @@ This is the half of the app to reach for first: you can run a session tonight, w
 | Profile / CV   | **Account**                             | Questions and scoring are both grounded in it.                                    |
 | Job context    | **Account**                             | Stands in for the role, which the setup dialog no longer asks for.                |
 | Microphone     | **Configuration**                       | Your answers are transcribed from it.                                             |
-| Plan           | The free hour, or a subscription        | See [What a Session Costs](#what-a-session-costs).                                     |
+| Plan           | The free trial, or a subscription       | See [What a Session Costs](#what-a-session-costs).                                     |
 
 If your name or profile is missing, the app says so and sends you to **Account** rather than starting a session you would have to abandon.
 
@@ -26,12 +28,12 @@ If your name or profile is missing, the app says so and sends you to **Account**
 
 ## Starting a Session
 
-Choose **Mock interview** on the home screen. The setup dialog asks for three things:
+Choose **Start mock interview** on the home screen. The setup dialog asks for three things:
 
 | Setting        | Options                          | Notes                                                                                  |
 | -------------- | -------------------------------- | -------------------------------------------------------------------------------------- |
-| **Seniority**  | Junior, Mid, Senior, Staff       | Sets how deep the questions go and how much the answers are expected to carry.          |
-| **Difficulty** | Easy, Standard, Hard             | Independent of seniority - a hard junior interview is a real thing.                     |
+| **Seniority**  | Junior, Mid-level, Senior, Staff+ | Sets how deep the questions go and how much the answers are expected to carry.          |
+| **Difficulty** | Warm-up, Standard, Hard          | Independent of seniority - a hard junior interview is a real thing.                     |
 | **Questions**  | 3, 5, 8 or 12                    | Each length shows roughly how long it runs; the dialog says how far your balance goes. |
 
 The interview language is the same setting the live assistant uses, edited in the same place - change it here and the live assistant follows, and the other way round.
@@ -60,13 +62,13 @@ Questions come in four kinds - **behavioural**, **technical**, **situational** a
 | Control                | What it does                                                                                  |
 | ---------------------- | ---------------------------------------------------------------------------------------------- |
 | **Done answering**     | Submits the answer and moves the interview on. Available while it is listening.                 |
-| **Live suggestions** (bulb) | Shows what the live assistant would have answered, beside the question. **Off by default** - the point of a mock session is that you do the thinking. Turn it on for a run where comparing the two is the exercise. |
+| **Live suggestions** (bulb) | Shows what the live assistant would have answered, beside the question. **On by default**, and also set in Configuration and the first-run setup. Turn it off for a run where composing your own answer unaided is the point. |
 | **End interview**      | Stops the session. Whatever was answered is still scored; the rest is dropped.                  |
 | **I'm ready**          | Appears only for a question the interviewer wrote instead of speaking (see [Languages](#languages)). Your answer is recorded from when you press it, so you can read the question first. |
 
 A question met with silence is recorded as skipped and scored as one, the way it would be in a real interview. There is no skip button and no repeat button, for the same reason.
 
-Stealth mode is not available during a mock interview - it exists to hide the assistant from a screen share on a live call, and there is no call here. Navigating away from the session ends it, so the app asks first.
+Stealth mode is not available during a mock interview - it exists to hide the assistant from a screen share on a live call, and there is no call here. Navigation is locked while the session runs: use **End interview** to leave.
 
 ---
 
@@ -90,7 +92,7 @@ From the report you can **practice again** with the same setup, or finish and re
 
 With a subscription ($25 a month, $60 a quarter, or $180 a year), mock interviews are **unlimited** - run as many and as long as you like.
 
-On the free hour, a mock interview spends it by the minute like a live one, from the first question to the report:
+On the free trial, a mock interview spends it by the minute like a live one, from the first question to the report:
 
 | Length       | Usually runs |
 | ------------ | ------------ |
@@ -99,9 +101,9 @@ On the free hour, a mock interview spends it by the minute like a live one, from
 | 8 questions  | 20 minutes   |
 | 12 questions | 30 minutes   |
 
-These are estimates: long answers and follow-ups make a session longer. The setup dialog shows the estimate and how many minutes your free time covers. The free hour is enough for a couple of full sessions.
+These are estimates: long answers and follow-ups make a session longer. The setup dialog shows the estimate and how many minutes your free time covers. The free 15 minutes cover one full 5-question session.
 
-On the free hour you need at least a minute left to start. The app warns you when about five minutes and one minute are left, and if it runs out mid-interview the session ends there, keeps the answer you were giving, and still produces your report.
+On the free trial you need at least a minute left to start. The app warns you when about five minutes and one minute are left, and if it runs out mid-interview the session ends there, keeps the answer you were giving, and still produces your report.
 
 ---
 
@@ -119,13 +121,13 @@ A language marked **text only** in the setup dialog has no voice available. The 
 - **Treat a follow-up as the signal it is.** It means the answer left something open. Notice what you keep being asked twice.
 - **Run the same setup twice.** The questions are generated fresh each time, so a second run at the same seniority and difficulty is new material, not a re-read.
 - **Read the stronger answer, then say it back.** The gap between yours and it is the practice.
-- **Keep live suggestions off for the first run.** Turn them on for a later one, when the exercise is comparing your answer with the assistant's rather than producing your own.
+- **Turn live suggestions off for a run.** They are on by default; switch them off from the session bar when the exercise is producing your own answer rather than comparing it with the assistant's.
 
 ---
 
 ## Practising Without a Session
 
-If you would rather rehearse without spending your free hour, a general-purpose voice assistant will hold a passable interview. It has no access to your CV, no scoring and no report, but it is free and it makes you talk.
+If you would rather rehearse without spending your free time, a general-purpose voice assistant will hold a passable interview. It has no access to your CV, no scoring and no report, but it is free and it makes you talk.
 
 1. **Enter ChatGPT voice mode**
 

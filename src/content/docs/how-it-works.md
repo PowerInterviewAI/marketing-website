@@ -81,8 +81,9 @@ Where the interview language has no voice available, synthesis is skipped entire
 Persistent local data includes:
 
 - Login/session tokens
-- Profile information (name, CV, context)
-- User preferences (theme, selected devices, UI behavior)
+- User preferences (theme, app language, selected devices, UI behavior)
+
+Your profile information (name, CV, context) is not kept locally: it is saved to your account and pulled when you sign in.
 
 Session transcript/suggestion content is retained in memory for the active app session and exported only when requested.
 
@@ -90,17 +91,17 @@ Session transcript/suggestion content is retained in memory for the active app s
 
 ## Session Lifecycle
 
-1. User clicks **Start**
+1. User clicks **Start live assistant** on the home screen
 2. App validates required configuration
 3. Audio capture and transcription begin
 4. Transcript and suggestions stream live into the UI
-5. User clicks **Stop** (or uses hotkey)
-6. Session stops and UI returns to idle state
+5. User clicks **Stop** (or presses the stop hotkey)
+6. Session stops; **Stop** offers to save the interview and returns to the home screen, while the hotkey stops without a prompt
 
 ---
 
 ## Plans
 
-Every account starts with one free hour on the free model. A subscription - $25 for a month, $60 for a quarter ($20 a month), or $180 for a year ($15 a month) - gives you unlimited live and mock interviews on the SOTA model. Passes are prepaid in coins and never renew on their own; buying another while one is running adds its time after the current end date.
+Every account starts with 15 free minutes on the Lite model, with every feature. A subscription - $25 for a month, $60 for a quarter ($20 a month), or $180 for a year ($15 a month) - gives you unlimited live and mock interviews on the Max model. Passes are prepaid in coins and never renew on their own; buying another while one is running adds its time after the current end date.
 
-On the free hour, live and mock sessions spend it by the minute, from the first word to the end of the session. Any session needs at least a minute of free time to start, the app warns at five minutes and at one minute left, and a session stops when the free hour runs out - a mock interview still delivers its report. Subscribers are never metered.
+On the free trial, live and mock sessions spend it by the minute, from the first word to the end of the session. Any session needs at least a minute of free time to start, the app warns at five minutes and at one minute left, and a session stops when the free time runs out - a mock interview still delivers its report. Subscribers are never metered.

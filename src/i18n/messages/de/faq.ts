@@ -36,13 +36,13 @@ export const faq: Faq = {
       question: 'Welches KI-Modell steckt hinter den Vorschlägen?',
       category: 'product',
       answer:
-        'Das Modell wird für dich bereitgestellt - nichts zu verbinden oder einzurichten. Neue Konten nutzen in ihrer Gratisstunde unser Gratis-Modell, und ein Abonnement bringt dich zu unserem SOTA-Modell, praktisch ohne Ratenlimit.',
+        'Das Modell wird für dich bereitgestellt - nichts zu verbinden oder einzurichten. Neue Konten nutzen in ihren 15 Gratisminuten unser Lite-Modell, und ein Abonnement bringt dich zu unserem Max-Modell, praktisch ohne Ratenlimit.',
     },
     {
       question: 'Welche Plattformen werden unterstützt?',
       category: 'gettingStarted',
       answer:
-        'Power Interview AI läuft unter Windows 10/11 und macOS 13 oder neuer, auf Macs mit Apple Silicon und mit Intel.',
+        'Power Interview AI läuft unter Windows 10/11 und macOS 14.4 oder neuer, auf Macs mit Apple Silicon und mit Intel.',
     },
     {
       question: 'In welchen Sprachen kann ich Interviews führen?',
@@ -66,7 +66,7 @@ export const faq: Faq = {
       question: 'Kann ich das für Programmierinterviews nutzen?',
       category: 'product',
       answer:
-        'Ja. Erfasse bis zu vier Screenshots einer Coding-Aufgabe und erhalte einen Lösungsansatz mit hervorgehobenem Code. Nutze es, um das Erklären von Lösungen zu üben, und in Interviews, die KI-Tools erlauben.',
+        'Ja. Erfasse bis zu sechs Screenshots einer Coding-Aufgabe und erhalte einen Lösungsansatz mit hervorgehobenem Code. Nutze es, um das Erklären von Lösungen zu üben, und in Interviews, die KI-Tools erlauben.',
     },
     {
       question: 'Kann ich es in einem echten Interview nutzen?',
@@ -78,25 +78,25 @@ export const faq: Faq = {
       question: 'Was kostet ein Probeinterview?',
       category: 'billing',
       answer:
-        'Nichts zusätzlich zu deinem Tarif. Mit einem Abonnement sind Probeinterviews unbegrenzt. In der Gratisstunde verbraucht ein Probeinterview die Zeit minutenweise, wie der Live-Assistent: Eine Sitzung mit 5 Fragen dauert meist etwa 13 Minuten, eine mit 8 Fragen etwa 20, die Stunde reicht also für ein paar vollständige Sitzungen. Läuft deine Gratiszeit mitten im Interview ab, endet es dort, und du bekommst trotzdem deinen Bericht.',
+        'Nichts zusätzlich zu deinem Tarif. Mit einem Abonnement sind Probeinterviews unbegrenzt. In der Gratiszeit verbraucht ein Probeinterview sie minutenweise, wie der Live-Assistent: Eine Sitzung mit 5 Fragen dauert meist etwa 13 Minuten, eine mit 8 Fragen etwa 20, die 15 Gratisminuten reichen also für eine vollständige Sitzung mit 5 Fragen. Läuft deine Gratiszeit mitten im Interview ab, endet es dort, und du bekommst trotzdem deinen Bericht.',
     },
     {
       question: 'Wie funktioniert das Abonnement?',
       category: 'billing',
       answer:
-        'Jedes Konto startet mit einer Gratisstunde mit dem Gratis-Modell. Danach bekommst du mit einem Abonnement unbegrenzte Live- und Probeinterviews mit dem SOTA-Modell: $25 für einen Monat, $60 für ein Quartal ($20 im Monat) oder $180 für ein Jahr ($15 im Monat). Es ist ein vorausbezahlter Pass, keine wiederkehrende Abbuchung - nichts verlängert sich von selbst, und wenn du einen weiteren Pass kaufst, während einer läuft, wird seine Laufzeit an das aktuelle Enddatum angehängt.',
+        'Jedes Konto startet mit 15 Gratisminuten mit dem Lite-Modell. Danach bekommst du mit einem Abonnement unbegrenzte Live- und Probeinterviews mit dem Max-Modell: $25 für einen Monat, $60 für ein Quartal ($20 im Monat) oder $180 für ein Jahr ($15 im Monat). Es ist ein vorausbezahlter Pass, keine wiederkehrende Abbuchung - nichts verlängert sich von selbst, und wenn du einen weiteren Pass kaufst, während einer läuft, wird seine Laufzeit an das aktuelle Enddatum angehängt.',
     },
     {
       question: 'Welche Zahlungsmethoden akzeptiert ihr?',
       category: 'billing',
       answer:
-        'Wir akzeptieren ausschließlich Kryptowährungen. Keine Kreditkarte, kein PayPal und keine klassische Banküberweisung nötig. Das sorgt für maximale Privatsphäre und Sicherheit deiner Transaktionen. Kauf einfach Coins und bezahle damit in der App einen Monats-, Quartals- oder Jahrespass.',
+        'Wir akzeptieren ausschließlich Kryptowährungen. Keine Kreditkarte, kein PayPal und keine klassische Banküberweisung nötig. Das sorgt für maximale Privatsphäre und Sicherheit deiner Transaktionen. Kauf einfach Coins und bezahle damit einen Monats-, Quartals- oder Jahrespass in deinem Konto auf unserer Website, das die App für dich öffnet.',
     },
     {
       question: 'Gibt es eine kostenlose Testphase?',
       category: 'billing',
       answer:
-        'Ja! Neue Nutzer:innen bekommen eine volle Gratisstunde mit unserem Gratis-Modell - praktisch ohne Ratenlimit und ohne Unterbrechungen. Sie enthält alle Funktionen: Live-Vorschläge, Vorschläge auf Abruf und Probeinterviews. Ein Abonnement bringt dich zum SOTA-Modell mit unbegrenzter Interviewzeit.',
+        'Ja! Neue Nutzer:innen bekommen 15 Gratisminuten mit unserem Lite-Modell - praktisch ohne Ratenlimit und ohne Unterbrechungen. Sie enthalten alle Funktionen: Live-Vorschläge, Vorschläge auf Abruf und Probeinterviews. Ein Abonnement bringt dich zum Max-Modell mit unbegrenzter Interviewzeit.',
     },
     {
       question: 'Kann ich mein Konto auf mehreren Computern nutzen?',

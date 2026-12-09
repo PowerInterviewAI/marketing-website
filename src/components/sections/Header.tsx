@@ -14,6 +14,7 @@ import { NavLink } from '@/components/NavLink';
 import { ThemeToggle } from '@/components/ThemeToggle';
 import { Button } from '@/components/ui/button';
 import { Sheet, SheetClose, SheetContent, SheetTrigger } from '@/components/ui/sheet';
+import { UserMenu, UserMenuLinks } from '@/components/user/UserMenu';
 import { NAV_LINKS, ROUTES, homeAnchor } from '@/config/routes';
 import { useScrolled } from '@/hooks/useScrolled';
 import { useMessages } from '@/i18n/LocaleProvider';
@@ -139,6 +140,7 @@ export const Header: React.FC = () => {
           <div className="hidden items-center gap-1 lg:flex">
             <LanguageSwitcher className="mr-1" />
             <ThemeToggle />
+            <UserMenu className="ml-1" />
             <DownloadCta size="sm" className="ml-2" placement="header">
               {header.download}
             </DownloadCta>
@@ -171,6 +173,7 @@ export const Header: React.FC = () => {
                 </nav>
 
                 <div className="mt-auto flex flex-col gap-2 border-t border-border pt-6">
+                  <UserMenuLinks onNavigate={closeMenu} />
                   <Button variant="outline" asChild>
                     <a href={GITHUB_URL} target="_blank" rel="noopener noreferrer">
                       <SiGithub className="size-4" />

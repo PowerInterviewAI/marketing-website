@@ -4,7 +4,7 @@ export const hero: Hero = {
   title: '先练好面试，真正面试时有人帮。',
   subtitle:
     '与会为每个回答打分的 AI 面试官开口练习；真正通话时，在 Zoom、Meet 或 Teams 旁显示实时转写和回答要点。适用于各类岗位，用你的语言。',
-  free: '1 小时免费',
+  free: '15 分钟免费',
   noCard: '无需信用卡',
 
   trust: {
@@ -16,7 +16,6 @@ export const hero: Hero = {
     roles: '任何岗位，不只是技术岗',
     privacyLabel: '隐私',
     privacy: '转录内容从不保存',
-    badgeAlt: 'Power Interview AI 在 PeerPush 上的评分',
   },
 
   download: {
@@ -30,7 +29,7 @@ export const hero: Hero = {
     macArm: 'Apple 芯片 Mac',
     macIntel: 'Intel Mac',
     free: '免费下载',
-    stickyNote: '1 小时免费',
+    stickyNote: '15 分钟免费',
     mobileNote: 'Power Interview AI 可在 Windows 电脑和 Mac 上运行。',
     shareLink: '发送链接到我的电脑',
     copyLink: '复制电脑下载链接',
@@ -59,32 +58,36 @@ export const hero: Hero = {
   },
 
   demo: {
-    watch: '观看演示',
-    title: '产品演示',
-    close: '关闭演示',
-    clips: {
-      mock: {
-        title: '西班牙语模拟面试',
-        description: 'AI 面试官提问，你开口回答，文字随语音显示。',
-      },
-      report: {
-        title: '评分报告',
-        description: '查看评分、不足之处和每个回答的改进版本。',
-      },
-      live: {
-        title: '日语实时帮助',
-        description: '在对话旁用你的语言显示简短要点。',
-      },
-      coding: {
-        title: '编程讲解',
-        description: '将编程题整理为思路、代码和复杂度。',
-      },
+    watch: '观看教程',
+    title: '视频教程',
+    close: '关闭教程',
+    counter: '教程 {n} / {total}',
+    all: '全部视频教程',
+    play: '播放教程',
+    narration: '英文旁白，带字幕。',
+    narrationIn: {
+      es: '西班牙语旁白，带字幕。',
+      ja: '日语旁白，带字幕。',
     },
+    tutorials: [
+      '你的账户',
+      '初始设置与主屏幕',
+      '实时面试',
+      '保存面试',
+      '编程练习',
+      '讲解架构图',
+      '模拟面试与报告',
+      '语言与设置',
+      '窗口操作与快捷键',
+      '套餐、网站与通知',
+      '实时面试（西班牙语）',
+      '实时面试（日语）',
+    ],
   },
 
   install: {
     eyebrow: '安装',
-    title: '开始你的免费 1 小时',
+    title: '开始你的免费 15 分钟',
     description: '下载应用，添加简历，今晚就开始第一场模拟面试。',
     more: '更多安装方式',
     tabCli: '命令行',

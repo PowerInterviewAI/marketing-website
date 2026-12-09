@@ -73,7 +73,7 @@ Every page exports `metadata` or `generateMetadata` via the shared `buildMetadat
 
 ## Model naming
 
-Power Interview AI's own included/default models are referred to generically in all marketing copy as **"free model"** (free-trial tier) and **"SOTA model"** (paid tier), not by a specific underlying model name — those change over time and the copy shouldn't need to chase them.
+Power Interview AI's own included/default models are referred to by tier name in all marketing copy as **"Lite model"** (the free 15 minutes) and **"Max model"** (subscribers), not by a specific underlying model name. Lite and Max stay in Latin script in every locale, and free-trial copy says every feature is included — those change over time and the copy shouldn't need to chase them.
 
 Bring-your-own-key is not a product feature and must not appear in the copy. The model is always the provided one, so there are no LLM-vendor names (OpenAI, Anthropic, Groq, Google) presented as something the user connects, and no BYOK row in the pricing or comparison tables.
 

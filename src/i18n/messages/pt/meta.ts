@@ -2,15 +2,14 @@ import type { Meta } from '../en/meta';
 
 export const meta: Meta = {
   site: {
-    title:
-      'Power Interview AI - Coach de entrevistas e anotações com IA | Zoom, Google Meet, Teams',
+    title: 'Power Interview AI - Entrevista simulada e ajuda ao vivo',
     description:
-      'Coach de entrevistas com IA e privacidade em primeiro lugar para Zoom, Meet e Teams: entrevistas simuladas, transcrição ao vivo e sugestões. 1 hora grátis.',
-    ogTitle: 'Power Interview AI - Coach de entrevistas e anotações',
-    ogAlt: 'Power Interview AI - coach de entrevistas com IA e anotações de reuniões',
-    twitterTitle: 'Power Interview AI - Coach de entrevistas e anotações com IA',
+      'Coach de entrevistas com IA e privacidade em primeiro lugar para Zoom, Meet e Teams: entrevistas simuladas, transcrição ao vivo e sugestões. 15 min grátis.',
+    ogTitle: 'Power Interview AI - Entrevista simulada e ajuda ao vivo',
+    ogAlt: 'Power Interview AI - Entrevista simulada com IA e ajuda ao vivo',
+    twitterTitle: 'Power Interview AI - Entrevista simulada e ajuda ao vivo',
     twitterDescription:
-      'Novos usuários ganham uma hora grátis com nosso modelo grátis, sem limite de uso na prática e sem interrupções. Coach de entrevistas com IA e privacidade em primeiro lugar para Zoom, Google Meet e Teams. Transcrição em tempo real, sugestões com IA, entrevistas simuladas e exportação inteligente.',
+      'Novos usuários ganham 15 minutos grátis com nosso modelo Lite, com todos os recursos, sem limite de uso na prática e sem interrupções. Coach de entrevistas com IA e privacidade em primeiro lugar para Zoom, Google Meet e Teams. Transcrição em tempo real, sugestões com IA, entrevistas simuladas e exportação inteligente.',
     keywords: [
       'assistente de entrevista com IA',
       'coach de entrevistas',
@@ -18,8 +17,8 @@ export const meta: Meta = {
       'anotações com IA',
       'entrevista simulada',
       'teste grátis',
-      '1 hora grátis',
-      'modelo grátis',
+      '15 minutos grátis',
+      'modelo Lite',
       'preparação para entrevista de emprego',
       'entrevista técnica',
       'entrevista de programação',
@@ -44,38 +43,38 @@ export const meta: Meta = {
     ],
   },
   home: {
-    title: 'Power Interview AI - Coach de entrevistas com IA e anotações',
+    title: 'Power Interview AI - Entrevista simulada e ajuda ao vivo',
     description:
-      'Dois recursos, qualquer vaga: uma entrevista simulada falada que avalia cada resposta e sugestões ao vivo na chamada real no Zoom, Meet ou Teams. 1 hora grátis.',
+      'Dois recursos, qualquer vaga: uma entrevista simulada falada que avalia cada resposta e sugestões ao vivo na chamada real no Zoom, Meet ou Teams. 15 min grátis.',
   },
   howItWorks: {
-    title: 'Como funciona',
+    title: 'Como funciona: treino e ajuda ao vivo',
     description:
       'Instale o app, adicione seu currículo e a descrição da vaga, ensaie com o entrevistador de IA e entre na chamada real no Zoom, Meet ou Teams.',
   },
   mockInterview: {
-    title: 'Treino de entrevista simulada',
+    title: 'Entrevista simulada com IA e nota',
     description:
       'Treine em voz alta com um entrevistador de IA que faz as perguntas, insiste nas respostas rasas e devolve um relatório com nota que você pode exportar.',
   },
   languages: {
-    title: 'Idiomas de entrevista',
+    title: 'Entrevistas em {count} idiomas',
     /** `{count}` and `{voices}` are derived from src/config/languages.ts. */
     description:
-      'Pratique entrevistas em {count} idiomas, {voices} deles falados em voz alta pelo entrevistador de IA. Confira o seu e comece com uma hora grátis.',
+      'Pratique entrevistas em {count} idiomas, {voices} deles falados em voz alta pelo entrevistador de IA. Confira o seu e comece com 15 minutos grátis.',
   },
   pricing: {
-    title: 'Preços',
+    title: 'Preços: 15 min grátis, depois ilimitado',
     description:
-      'Preços do Power Interview AI: uma hora grátis e depois entrevistas ilimitadas por US$ 25 ao mês, US$ 60 ao trimestre ou US$ 180 ao ano. Pré-pago em cripto.',
+      'Preços do Power Interview AI: 15 minutos grátis e depois entrevistas ilimitadas por US$ 25 ao mês, US$ 60 ao trimestre ou US$ 180 ao ano. Pré-pago em cripto.',
   },
   faq: {
-    title: 'Perguntas frequentes',
+    title: 'Perguntas frequentes: treino e preços',
     description:
       'Respostas sobre o Power Interview AI: plataformas, idiomas, privacidade e dados locais, entrevistas simuladas, cobrança e assinaturas.',
   },
   team: {
-    title: 'Equipe',
+    title: 'Conheça a equipe',
     description:
       'Conheça a equipe por trás do Power Interview AI, os desenvolvedores de um coach de entrevistas com IA e privacidade em primeiro lugar para Zoom, Meet e Teams.',
   },
@@ -93,7 +92,7 @@ export const meta: Meta = {
       'Serve para qualquer cargo, não só engenharia de software: perguntas e avaliação vêm da descrição da vaga que você cola',
       'Anotações com IA para Zoom, Google Meet e Microsoft Teams, com resumos e itens de ação gerados por IA',
       '{languages} idiomas de entrevista no treino e na chamada ao vivo, {voices} deles falados em voz alta pelo entrevistador simulado',
-      'Teste grátis de 1 hora com nosso modelo grátis, sem limite de uso na prática e sem interrupções',
+      'Teste grátis de 15 minutos com nosso modelo Lite e todos os recursos, sem limite de uso na prática e sem interrupções',
       'Privacidade em primeiro lugar: transcrições nunca são guardadas depois da sessão',
     ],
   },

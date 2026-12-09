@@ -15,7 +15,7 @@ export const mockInterview = {
     },
     {
       title: 'You answer out loud',
-      body: 'Your microphone is transcribed as you speak, and you move on when you are ready. Suggestions from the live assistant stay off unless you turn them on: the point of the hour is that you do the thinking.',
+      body: 'Your microphone is transcribed as you speak, and you move on when you are ready. Suggestions from the live assistant stay off unless you turn them on: the point of practising is that you do the thinking.',
     },
     {
       title: 'You get a scorecard',
@@ -37,7 +37,7 @@ export const mockInterview = {
     },
     pricing: {
       title: 'Unlimited with a subscription',
-      body: 'A subscription covers mock and live interviews alike, with no limit on either. On the free hour a mock spends it by the minute, and if it runs out the interview ends there and you still get your report.',
+      body: 'A subscription covers mock and live interviews alike, with no limit on either. On the free trial a mock spends it by the minute, and if it runs out the interview ends there and you still get your report.',
     },
     report: {
       title: 'The report leaves with you',

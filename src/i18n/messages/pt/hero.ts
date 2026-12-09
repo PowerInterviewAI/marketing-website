@@ -4,7 +4,7 @@ export const hero: Hero = {
   title: 'Pratique a entrevista. Tenha apoio na de verdade.',
   subtitle:
     'Ensaie em voz alta com um entrevistador de IA que dá nota a cada resposta e, na chamada real, tenha transcrição e pontos-chave ao vivo ao lado do Zoom, Meet ou Teams. Qualquer trabalho, no seu idioma.',
-  free: '1 hora grátis',
+  free: '15 minutos grátis',
   noCard: 'Sem cartão de crédito',
 
   trust: {
@@ -16,7 +16,6 @@ export const hero: Hero = {
     roles: 'Qualquer cargo, não só tecnologia',
     privacyLabel: 'Privacidade',
     privacy: 'Transcrições nunca são guardadas',
-    badgeAlt: 'Avaliação do Power Interview AI no PeerPush',
   },
 
   download: {
@@ -30,7 +29,7 @@ export const hero: Hero = {
     macArm: 'Mac com Apple Silicon',
     macIntel: 'Mac com Intel',
     free: 'Baixar grátis',
-    stickyNote: '1 hora grátis',
+    stickyNote: '15 min grátis',
     mobileNote: 'O Power Interview AI funciona no seu PC com Windows ou no seu Mac.',
     shareLink: 'Enviar link para meu PC',
     copyLink: 'Copiar link para meu PC',
@@ -59,33 +58,36 @@ export const hero: Hero = {
   },
 
   demo: {
-    watch: 'Ver demo',
-    title: 'Demos do produto',
-    close: 'Fechar demo',
-    clips: {
-      mock: {
-        title: 'Entrevista simulada em espanhol',
-        description:
-          'O entrevistador de IA pergunta, você responde em voz alta e suas palavras aparecem.',
-      },
-      report: {
-        title: 'Relatório com nota',
-        description: 'Veja sua nota, lacunas e uma versão melhor de cada resposta.',
-      },
-      live: {
-        title: 'Ajuda ao vivo em japonês',
-        description: 'Pontos de fala curtos no seu idioma ao lado da conversa.',
-      },
-      coding: {
-        title: 'Passo a passo de código',
-        description: 'Transforme um problema de código em abordagem, solução e complexidade.',
-      },
+    watch: 'Ver tutoriais',
+    title: 'Tutoriais em vídeo',
+    close: 'Fechar tutoriais',
+    counter: 'Tutorial {n} de {total}',
+    all: 'Todos os tutoriais em vídeo',
+    play: 'Reproduzir tutorial',
+    narration: 'Narrado em inglês, com legendas.',
+    narrationIn: {
+      es: 'Narrado em espanhol, com legendas.',
+      ja: 'Narrado em japonês, com legendas.',
     },
+    tutorials: [
+      'Sua conta',
+      'Configuração e tela inicial',
+      'A entrevista ao vivo',
+      'Salvar uma entrevista',
+      'Uma rodada de prática de código',
+      'Descrever um diagrama',
+      'Entrevista simulada e relatório',
+      'Idiomas e configurações',
+      'Atalhos de janela e teclado',
+      'Planos, site e avisos',
+      'A entrevista ao vivo, em espanhol',
+      'A entrevista ao vivo, em japonês',
+    ],
   },
 
   install: {
     eyebrow: 'Instalação',
-    title: 'Comece sua hora grátis',
+    title: 'Comece seus 15 minutos grátis',
     description:
       'Baixe o app, adicione seu currículo e faça sua primeira entrevista simulada hoje à noite.',
     more: 'Outras formas de instalar',

@@ -48,13 +48,13 @@ export const faq = {
       question: 'Which AI model powers the suggestions?',
       category: 'product',
       answer:
-        'The model is provided for you - there is nothing to connect or configure. New accounts run on our free model for their free hour, and a subscription moves you to our SOTA model with no practical rate limit.',
+        'The model is provided for you - there is nothing to connect or configure. New accounts run on our Lite model for their free 15 minutes, and a subscription moves you to our Max model with no practical rate limit.',
     },
     {
       question: 'What platforms are supported?',
       category: 'gettingStarted',
       answer:
-        'Power Interview AI runs on Windows 10/11 and macOS 13 or later, on both Apple Silicon and Intel Macs.',
+        'Power Interview AI runs on Windows 10/11 and macOS 14.4 or later, on both Apple Silicon and Intel Macs.',
     },
     {
       question: 'What languages can I interview in?',
@@ -78,7 +78,7 @@ export const faq = {
       question: 'Can I use this for coding interviews?',
       category: 'product',
       answer:
-        'Yes. Capture up to four screenshots of a coding problem to get a suggested approach and syntax-highlighted code. Use it to practice explaining solutions, and in interviews that allow AI tools.',
+        'Yes. Capture up to six screenshots of a coding problem to get a suggested approach and syntax-highlighted code. Use it to practice explaining solutions, and in interviews that allow AI tools.',
     },
     {
       question: 'Can I use it during a real interview?',
@@ -90,25 +90,25 @@ export const faq = {
       question: 'What does a mock interview cost?',
       category: 'billing',
       answer:
-        'Nothing on top of your plan. With a subscription mock interviews are unlimited. On the free hour a mock spends it by the minute, like the live assistant: a 5-question session usually runs about 13 minutes and an 8-question one about 20, so the hour covers a couple of full sessions. If your free time runs out mid-interview it ends there and you still get your report.',
+        'Nothing on top of your plan. With a subscription mock interviews are unlimited. On the free trial a mock spends it by the minute, like the live assistant: a 5-question session usually runs about 13 minutes and an 8-question one about 20, so the free 15 minutes cover one full 5-question session. If your free time runs out mid-interview it ends there and you still get your report.',
     },
     {
       question: 'How does the subscription work?',
       category: 'billing',
       answer:
-        'Every account starts with one free hour on the free model. After that, a subscription gives you unlimited live and mock interviews on the SOTA model: $25 for a month, $60 for a quarter ($20 a month), or $180 for a year ($15 a month). It is a prepaid pass, not a recurring charge - nothing renews on its own, and buying another pass while one is running adds its time after the current end date.',
+        'Every account starts with 15 free minutes on the Lite model. After that, a subscription gives you unlimited live and mock interviews on the Max model: $25 for a month, $60 for a quarter ($20 a month), or $180 for a year ($15 a month). It is a prepaid pass, not a recurring charge - nothing renews on its own, and buying another pass while one is running adds its time after the current end date.',
     },
     {
       question: 'What payment methods do you accept?',
       category: 'billing',
       answer:
-        'We accept cryptocurrency only. No credit card, PayPal, or traditional bank payments are required. This ensures maximum privacy and security for your transactions. Simply purchase coins and use them to pay for a monthly, quarterly or annual pass within the application.',
+        'We accept cryptocurrency only. No credit card, PayPal, or traditional bank payments are required. This ensures maximum privacy and security for your transactions. Simply purchase coins and use them to pay for a monthly, quarterly or annual pass in your account on our website, which the app opens for you.',
     },
     {
       question: 'Is there a free trial?',
       category: 'billing',
       answer:
-        'Yes! New users get a full free hour powered by our free model - with no practical rate limit and no interruptions. It includes every feature: live suggestions, triggered suggestions and mock interview practice. A subscription moves you to the SOTA model with unlimited interview time.',
+        'Yes! New users get 15 free minutes on our Lite model - with no practical rate limit and no interruptions. It includes every feature: live suggestions, triggered suggestions and mock interview practice. A subscription moves you to the Max model with unlimited interview time.',
     },
     {
       question: 'Can I use my account on more than one computer?',

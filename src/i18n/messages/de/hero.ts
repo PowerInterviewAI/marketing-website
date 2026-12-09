@@ -4,7 +4,7 @@ export const hero: Hero = {
   title: 'Erst üben. Dann mit Rückendeckung ins echte Gespräch.',
   subtitle:
     'Übe laut mit einem KI-Interviewer, der jede Antwort bewertet, und hab im echten Call Live-Transkription und Stichpunkte neben Zoom, Meet oder Teams. Für jeden Job, in deiner Sprache.',
-  free: '1 Stunde gratis',
+  free: '15 Minuten gratis',
   noCard: 'Keine Kreditkarte',
 
   trust: {
@@ -16,7 +16,6 @@ export const hero: Hero = {
     roles: 'Jede Rolle, nicht nur Tech',
     privacyLabel: 'Datenschutz',
     privacy: 'Transkripte werden nie gespeichert',
-    badgeAlt: 'Bewertung von Power Interview AI auf PeerPush',
   },
 
   download: {
@@ -30,7 +29,7 @@ export const hero: Hero = {
     macArm: 'Mac mit Apple Silicon',
     macIntel: 'Intel-Mac',
     free: 'Gratis laden',
-    stickyNote: '1 Stunde gratis',
+    stickyNote: '15 Min. gratis',
     mobileNote: 'Power Interview AI läuft auf deinem Windows-PC oder Mac.',
     shareLink: 'Link an meinen PC senden',
     copyLink: 'Link für meinen PC kopieren',
@@ -59,33 +58,36 @@ export const hero: Hero = {
   },
 
   demo: {
-    watch: 'Demo ansehen',
-    title: 'Produktdemos',
-    close: 'Demo schließen',
-    clips: {
-      mock: {
-        title: 'Probeinterview auf Spanisch',
-        description:
-          'Der KI-Interviewer fragt, du antwortest laut, und deine Worte erscheinen beim Sprechen.',
-      },
-      report: {
-        title: 'Bewerteter Bericht',
-        description: 'Sieh Bewertung, Lücken und eine stärkere Version jeder Antwort.',
-      },
-      live: {
-        title: 'Live-Hilfe auf Japanisch',
-        description: 'Kurze Gesprächspunkte in deiner Sprache neben dem Gespräch.',
-      },
-      coding: {
-        title: 'Coding-Durchgang',
-        description: 'Mach aus einer Coding-Aufgabe Ansatz, Code und Komplexität.',
-      },
+    watch: 'Tutorials ansehen',
+    title: 'Video-Tutorials',
+    close: 'Tutorials schließen',
+    counter: 'Tutorial {n} von {total}',
+    all: 'Alle Video-Tutorials',
+    play: 'Tutorial abspielen',
+    narration: 'Auf Englisch gesprochen, mit Untertiteln.',
+    narrationIn: {
+      es: 'Auf Spanisch gesprochen, mit Untertiteln.',
+      ja: 'Auf Japanisch gesprochen, mit Untertiteln.',
     },
+    tutorials: [
+      'Dein Konto',
+      'Einrichtung und Startseite',
+      'Das Live-Interview',
+      'Ein Interview speichern',
+      'Eine Coding-Übungsrunde',
+      'Ein Diagramm erklären',
+      'Probeinterview und Bericht',
+      'Sprachen und Einstellungen',
+      'Fenster-Shortcuts und Hotkeys',
+      'Pläne, Website und Hinweise',
+      'Das Live-Interview auf Spanisch',
+      'Das Live-Interview auf Japanisch',
+    ],
   },
 
   install: {
     eyebrow: 'Installation',
-    title: 'Starte deine Gratisstunde',
+    title: 'Starte deine 15 Gratisminuten',
     description:
       'Lade die App herunter, füge deinen Lebenslauf hinzu und führe noch heute dein erstes Probeinterview.',
     more: 'Weitere Installationswege',

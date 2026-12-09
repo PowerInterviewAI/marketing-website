@@ -1,0 +1,263 @@
+'use client';
+
+import React, { useState } from 'react';
+
+import { ROUTES } from '@/config/routes';
+import { useAuthRedirect } from '@/hooks/user/useAuthRedirect';
+import { useLocale } from '@/i18n/LocaleProvider';
+import { LocalizedLink } from '@/i18n/LocalizedLink';
+import { useUserMessages } from '@/i18n/UserMessagesProvider';
+import { LOCALE_META } from '@/i18n/config';
+import { format } from '@/i18n/format';
+import { ApiError, api } from '@/lib/api/client';
+import { MAX_USERNAME_LENGTH, MIN_PASSWORD_LENGTH, passwordTooLong } from '@/lib/api/types';
+
+import { UserFacingError, errorMessage } from '../errors';
+import { Field, FormAlert, PasswordField, SubmitButton } from '../form';
+import { formatNodes } from '../formatNodes';
+import { AuthCard } from './AuthCard';
+import { CodeStep } from './CodeStep';
+
+type Step = 'email' | 'code' | 'details';
+const STEPS: Step[] = ['email', 'code', 'details'];
+
+const LINK = 'font-medium text-primary underline-offset-4 hover:underline';
+
+/**
+ * Email, then the emailed code, then name and password - the app's own order. The backend
+ * creates the account without a session, so the last step signs in straight after.
+ */
+export const SignUpForm: React.FC = () => {
+  const t = useUserMessages();
+  const locale = useLocale();
+  const { finish, carry, toSignIn } = useAuthRedirect();
+  const [step, setStep] = useState<Step>('email');
+  const [email, setEmail] = useState('');
+  const [code, setCode] = useState('');
+
+  const sendCode = () => api.sendVerificationCode(email.trim());
+
+  return (
+    <AuthCard
+      title={t.signUp.title}
+      description={step === 'email' ? t.signUp.description : undefined}
+      step={{
+        label: format(t.signUp.stepOf, { n: STEPS.indexOf(step) + 1, total: STEPS.length }),
+        current: STEPS.indexOf(step) + 1,
+        total: STEPS.length,
+      }}
+      footer={
+        <>
+          {t.signUp.haveAccount}
+          {LOCALE_META[locale].space}
+          <LocalizedLink href={`${ROUTES.signIn}${carry}`} prefetch={false} className={LINK}>
+            {t.signUp.signIn}
+          </LocalizedLink>
+        </>
+      }
+    >
+      {step === 'email' && (
+        <EmailStep
+          email={email}
+          onEmail={setEmail}
+          onSent={() => setStep('code')}
+          send={sendCode}
+        />
+      )}
+      {step === 'code' && (
+        <CodeStep
+          notice={format(t.signUp.codeNotice, { email: email.trim() })}
+          verifyLabel={t.signUp.verify}
+          verifyingLabel={t.signUp.verifying}
+          changeEmailLabel={t.signUp.changeEmail}
+          onChangeEmail={() => setStep('email')}
+          onResend={sendCode}
+          onVerify={async (value) => {
+            try {
+              await api.verifyEmailCode(email.trim(), value);
+            } catch (err) {
+              throw err instanceof ApiError && err.isUnauthorized
+                ? new UserFacingError(t.signUp.invalidCode)
+                : err;
+            }
+            setCode(value);
+            setStep('details');
+          }}
+        />
+      )}
+      {step === 'details' && (
+        <DetailsStep
+          email={email.trim()}
+          code={code}
+          onDone={finish}
+          onCreated={() => toSignIn('created')}
+          onCodeExpired={() => setStep('code')}
+        />
+      )}
+    </AuthCard>
+  );
+};
+
+const EmailStep: React.FC<{
+  email: string;
+  onEmail: (value: string) => void;
+  onSent: () => void;
+  send: () => Promise<void>;
+}> = ({ email, onEmail, onSent, send }) => {
+  const t = useUserMessages();
+  const [pending, setPending] = useState(false);
+  const [error, setError] = useState<string | null>(null);
+
+  const submit = async (event: React.FormEvent) => {
+    event.preventDefault();
+    setPending(true);
+    setError(null);
+    try {
+      await send();
+      onSent();
+    } catch (err) {
+      setError(errorMessage(t, err));
+      setPending(false);
+    }
+  };
+
+  return (
+    <form onSubmit={submit} className="flex flex-col gap-4">
+      <Field
+        label={t.fields.email}
+        name="email"
+        type="email"
+        inputMode="email"
+        autoComplete="email"
+        autoFocus
+        required
+        maxLength={254}
+        value={email}
+        onChange={(e) => onEmail(e.target.value)}
+      />
+      <FormAlert>{error}</FormAlert>
+      <SubmitButton pending={pending} pendingLabel={t.signUp.sending}>
+        {t.signUp.sendCode}
+      </SubmitButton>
+    </form>
+  );
+};
+
+const DetailsStep: React.FC<{
+  email: string;
+  code: string;
+  onDone: () => void;
+  onCreated: () => void;
+  /** The verified code ran out while the form was being filled in: back to where a new one is sent. */
+  onCodeExpired: () => void;
+}> = ({ email, code, onDone, onCreated, onCodeExpired }) => {
+  const t = useUserMessages();
+  const [name, setName] = useState('');
+  const [password, setPassword] = useState('');
+  const [confirm, setConfirm] = useState('');
+  const [mismatch, setMismatch] = useState(false);
+  const [pending, setPending] = useState(false);
+  const [error, setError] = useState<string | null>(null);
+
+  const submit = async (event: React.FormEvent) => {
+    event.preventDefault();
+    setError(null);
+    // `required` accepts a name of spaces, which the backend then refuses in English.
+    if (!name.trim()) {
+      setError(t.overview.nameRequired);
+      return;
+    }
+    // `maxLength` stops typing past the limit, not a value set any other way.
+    if (name.trim().length > MAX_USERNAME_LENGTH) {
+      setError(format(t.overview.nameTooLong, { max: MAX_USERNAME_LENGTH }));
+      return;
+    }
+    if (passwordTooLong(password)) {
+      setError(t.errors.passwordTooLong);
+      return;
+    }
+    if (password !== confirm) {
+      setMismatch(true);
+      return;
+    }
+    setPending(true);
+    setError(null);
+    try {
+      await api.signup(name.trim(), email, password, code);
+    } catch (err) {
+      if (err instanceof ApiError && err.code === 'INVALID_VERIFICATION_CODE')
+        return onCodeExpired();
+      setError(errorMessage(t, err));
+      setPending(false);
+      return;
+    }
+    // The account exists whatever happens next, so a failed sign-in must not leave the form up:
+    // submitting it again would try to create the account a second time.
+    try {
+      await api.login(email, password);
+      onDone();
+    } catch {
+      onCreated();
+    }
+  };
+
+  return (
+    <form onSubmit={submit} className="flex flex-col gap-4">
+      {/* Lets a password manager file the new password under the right account. */}
+      <input type="email" name="email" autoComplete="username" value={email} readOnly hidden />
+      <Field
+        label={t.fields.name}
+        name="name"
+        autoComplete="name"
+        autoFocus
+        required
+        maxLength={MAX_USERNAME_LENGTH}
+        value={name}
+        onChange={(e) => setName(e.target.value)}
+      />
+      <PasswordField
+        label={t.fields.password}
+        name="new-password"
+        autoComplete="new-password"
+        required
+        minLength={MIN_PASSWORD_LENGTH}
+        hint={format(t.fields.passwordHint, { min: MIN_PASSWORD_LENGTH })}
+        value={password}
+        onChange={(e) => {
+          setPassword(e.target.value);
+          setMismatch(false);
+        }}
+      />
+      <PasswordField
+        label={t.fields.confirmPassword}
+        name="confirm-password"
+        autoComplete="new-password"
+        required
+        value={confirm}
+        error={mismatch ? t.errors.passwordsDoNotMatch : null}
+        onChange={(e) => {
+          setConfirm(e.target.value);
+          setMismatch(false);
+        }}
+      />
+      <FormAlert>{error}</FormAlert>
+      <SubmitButton pending={pending} pendingLabel={t.signUp.creating}>
+        {t.signUp.create}
+      </SubmitButton>
+      <p className="text-center text-xs leading-relaxed text-muted-foreground">
+        {formatNodes(t.signUp.consent, {
+          terms: (
+            <LocalizedLink href={ROUTES.terms} prefetch={false} target="_blank" className={LINK}>
+              {t.signUp.terms}
+            </LocalizedLink>
+          ),
+          privacy: (
+            <LocalizedLink href={ROUTES.privacy} prefetch={false} target="_blank" className={LINK}>
+              {t.signUp.privacy}
+            </LocalizedLink>
+          ),
+        })}
+      </p>
+    </form>
+  );
+};

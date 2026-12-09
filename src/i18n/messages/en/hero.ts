@@ -1,9 +1,9 @@
-/** The hero block, its demo carousel, trust strip and the install panel below it. */
+/** The hero block, its tutorials dialog, trust strip and the install panel below it. */
 export const hero = {
   title: 'Practice the interview. Get backup in the real one.',
   subtitle:
     'Rehearse out loud with an AI interviewer that scores every answer, then keep live transcription and talking points beside your Zoom, Meet or Teams call. Any job, in your language.',
-  free: '1 free hour',
+  free: '15 free minutes',
   noCard: 'No credit card',
 
   trust: {
@@ -15,7 +15,6 @@ export const hero = {
     roles: 'Any role, not just tech',
     privacyLabel: 'Privacy',
     privacy: 'Transcripts never persisted',
-    badgeAlt: 'Power Interview AI rating on PeerPush',
   },
 
   download: {
@@ -29,7 +28,7 @@ export const hero = {
     macArm: 'Apple Silicon Mac',
     macIntel: 'Intel Mac',
     free: 'Download free',
-    stickyNote: '1 hour free',
+    stickyNote: '15 min free',
     mobileNote: 'Power Interview AI runs on your Windows PC or Mac.',
     shareLink: 'Send link to my PC',
     copyLink: 'Copy link for my PC',
@@ -57,34 +56,39 @@ export const hero = {
     allLanguages: 'All {count} languages',
   },
 
+  // The narrated tutorials, in the order of /docs/video-tutorials and `TUTORIALS` in
+  // `sections/hero/constants.ts`. The narration is English in every locale.
   demo: {
-    watch: 'Watch demo',
-    title: 'Product demos',
-    close: 'Close demo',
-    clips: {
-      mock: {
-        title: 'Mock interview in Spanish',
-        description:
-          'The AI interviewer asks, you answer aloud, and your words appear as you speak.',
-      },
-      report: {
-        title: 'Scored report',
-        description: 'See your score, gaps, and a stronger version of each answer.',
-      },
-      live: {
-        title: 'Live help in Japanese',
-        description: 'Short talking points in your language beside the conversation.',
-      },
-      coding: {
-        title: 'Coding walkthrough',
-        description: 'Turn a coding problem into an approach, code, and complexity.',
-      },
+    watch: 'Watch tutorials',
+    title: 'Video tutorials',
+    close: 'Close tutorials',
+    counter: 'Tutorial {n} of {total}',
+    all: 'All video tutorials',
+    play: 'Play tutorial',
+    narration: 'Narrated in English, with subtitles.',
+    narrationIn: {
+      es: 'Narrated in Spanish, with subtitles.',
+      ja: 'Narrated in Japanese, with subtitles.',
     },
+    tutorials: [
+      'Your account',
+      'Setup and the home screen',
+      'The live interview',
+      'Saving an interview',
+      'A coding practice round',
+      'Describing a diagram',
+      'Mock interview and report',
+      'Languages and settings',
+      'Window shortcuts and hotkeys',
+      'Plans, website and notices',
+      'The live interview, in Spanish',
+      'The live interview, in Japanese',
+    ],
   },
 
   install: {
     eyebrow: 'Install',
-    title: 'Start your free hour',
+    title: 'Start your free 15 minutes',
     description: 'Download the app, add your CV, and run your first mock interview tonight.',
     more: 'More ways to install',
     tabCli: 'Command line',

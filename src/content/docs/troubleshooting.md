@@ -10,7 +10,7 @@ Fixes for common Power Interview AI problems: the app not launching, sign-in err
 
 **Possible causes and fixes:**
 
-- **Missing runtime**: Ensure you are on a supported OS version (Windows 10/11 or macOS 13+).
+- **Missing runtime**: Ensure you are on a supported OS version (Windows 10/11 or macOS 14.4+).
 - **Antivirus blocking**: Some antivirus programs quarantine desktop app binaries. Add the Power Interview AI installation folder to your antivirus exclusion list and try launching again.
 - **Corrupted install**: Uninstall the app, delete any leftover files from `%AppData%\Power Interview AI`, and reinstall.
 
@@ -75,7 +75,7 @@ The app checks connectivity to backend services on startup and periodically duri
 
 1. Check your internet connection.
 2. Visit [powerinterviewai.com](https://www.powerinterviewai.com/) in a browser to confirm the service is not under maintenance.
-3. Check if a firewall or VPN is blocking outbound WebSocket connections (ports 443 or 8080 are typically used).
+3. Check if a firewall or VPN is blocking outbound WebSocket connections (the app connects over HTTPS, port 443).
 4. Disable your VPN temporarily and retry.
 
 ---
@@ -84,7 +84,7 @@ The app checks connectivity to backend services on startup and periodically duri
 
 ### No transcription appearing at all
 
-1. Confirm the session is **started** (the Start button should show as active / Stop should be visible).
+1. Confirm the session is **running**: the control bar shows **Stop** and a green **Listening** indicator.
 2. Open **Audio Options** from the control panel (microphone icon) and verify your physical microphone is selected.
 
    ![Audio Options - verify the correct microphone is selected](/media/docs/app/audio-options.png)
@@ -154,7 +154,7 @@ If the device you picked could not be opened - unplugged, held by another applic
 
 ### Suggestions are cut off mid-sentence
 
-- This can happen when the session is stopped during streaming. Restart the session and request a new suggestion.
+- This can happen when the session is stopped during streaming. Restart the session; the next interviewer question gets a new suggestion.
 - Poor network conditions can interrupt streaming. Check your connection.
 
 ---
@@ -178,7 +178,7 @@ If the device you picked could not be opened - unplugged, held by another applic
 
 ## Hotkeys
 
-Shortcuts on this page are written in their Windows and Linux form. On macOS the base modifier is **Control+Option** (`⌃⌥`) instead of `Ctrl+Shift`, so `Ctrl+Shift+Q` is `⌃⌥Q`, and so on. See the [complete hotkey reference](/docs/live-interview) for both columns side by side.
+Shortcuts on this page are written in their Windows form. On macOS the base modifier is **Control+Option** (`⌃⌥`) instead of `Ctrl+Shift`, so `Ctrl+Shift+Q` is `⌃⌥Q`, and so on. See the [complete hotkey reference](/docs/live-interview) for both columns side by side.
 
 ### Hotkeys are not working
 
@@ -204,7 +204,7 @@ Use the window positioning shortcuts to bring it back:
 - `Ctrl+Shift+5` - Center of the screen
 - `Ctrl+Shift+1` - Bottom-left corner
 
-If the window is still not visible, right-click the Power Interview AI icon in the taskbar and select **Move**, then use arrow keys to drag it into view.
+If the window is still not visible, or it was minimized in stealth mode (which has no taskbar button), launch Power Interview AI again: it does not start a second copy, it brings the existing window back.
 
 ---
 
@@ -212,11 +212,11 @@ If the window is still not visible, right-click the Power Interview AI icon in t
 
 ### I want to clear session data (transcripts and suggestions)
 
-Click the **Clear** button (trash icon) in the control panel toolbar. This removes all transcripts, reply suggestions, and code suggestions from the current session. Your profile, credentials, and configuration are not affected.
+Transcripts and suggestions are kept only in memory, never written to disk unless you save them. Press **Stop** and choose **Discard and go home** in the save prompt, or start a new session, and they are cleared. Your profile, credentials, and configuration are not affected.
 
 ### I want to sign out and remove my account data
 
-Click the menu icon (☰) in the titlebar and select **Sign out**. Local data such as session tokens and device settings are managed by Electron Store in your user profile folder (`%AppData%\Power Interview AI`). You can delete this folder manually after signing out to remove all locally stored data. Your interview configuration (full name, profile/CV, context) is stored with your account rather than in that folder, so it will be restored the next time you sign in.
+Open the account menu (your initial at the bottom of the navigation rail, or ☰ in the titlebar) and select **Sign out**. Local data such as session tokens and device settings are managed by Electron Store in your user profile folder (`%AppData%\Power Interview AI`). You can delete this folder manually after signing out to remove all locally stored data. Your interview configuration (full name, profile/CV, context) is stored with your account rather than in that folder, so it will be restored the next time you sign in.
 
 ### The app is logging me out automatically
 
@@ -236,6 +236,6 @@ If none of the above resolves your issue:
 When reporting a bug, include:
 
 - Your operating system and version
-- Power Interview AI version (shown in the app title bar or About screen)
+- Power Interview AI version (shown at the top of the in-app **Documentation** page)
 - A description of what you expected vs. what happened
 - Steps to reproduce the issue

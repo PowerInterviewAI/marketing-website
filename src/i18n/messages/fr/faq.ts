@@ -36,13 +36,13 @@ export const faq: Faq = {
       question: 'Quel modèle d’IA génère les suggestions ?',
       category: 'product',
       answer:
-        'Le modèle est fourni pour vous : rien à connecter ni à configurer. Les nouveaux comptes utilisent notre modèle gratuit pendant leur heure offerte, et un abonnement vous fait passer à notre modèle SOTA, sans limite d’usage en pratique.',
+        'Le modèle est fourni pour vous : rien à connecter ni à configurer. Les nouveaux comptes utilisent notre modèle Lite pendant leurs 15 minutes offertes, et un abonnement vous fait passer à notre modèle Max, sans limite d’usage en pratique.',
     },
     {
       question: 'Quelles plateformes sont prises en charge ?',
       category: 'gettingStarted',
       answer:
-        'Power Interview AI fonctionne sous Windows 10/11 et macOS 13 ou version ultérieure, sur les Mac Apple Silicon comme Intel.',
+        'Power Interview AI fonctionne sous Windows 10/11 et macOS 14.4 ou version ultérieure, sur les Mac Apple Silicon comme Intel.',
     },
     {
       question: 'Dans quelles langues puis-je passer un entretien ?',
@@ -66,7 +66,7 @@ export const faq: Faq = {
       question: 'Puis-je l’utiliser pour des entretiens de code ?',
       category: 'product',
       answer:
-        'Oui. Capturez jusqu’à quatre écrans d’un problème de code pour obtenir une approche suggérée et du code coloré. Utilisez-le pour vous entraîner à expliquer vos solutions et lors d’entretiens autorisant les outils d’IA.',
+        'Oui. Capturez jusqu’à six écrans d’un problème de code pour obtenir une approche suggérée et du code coloré. Utilisez-le pour vous entraîner à expliquer vos solutions et lors d’entretiens autorisant les outils d’IA.',
     },
     {
       question: 'Puis-je l’utiliser pendant un véritable entretien ?',
@@ -78,25 +78,25 @@ export const faq: Faq = {
       question: 'Combien coûte un entretien d’entraînement ?',
       category: 'billing',
       answer:
-        'Rien en plus de votre formule. Avec un abonnement, les entretiens d’entraînement sont illimités. Pendant l’heure offerte, un entraînement la consomme à la minute, comme l’assistant en direct : une séance de 5 questions dure en général environ 13 minutes et une de 8 environ 20, l’heure suffit donc pour deux séances complètes. Si votre temps gratuit s’épuise en plein entretien, il s’arrête là et vous recevez quand même votre rapport.',
+        'Rien en plus de votre formule. Avec un abonnement, les entretiens d’entraînement sont illimités. Pendant l’essai gratuit, un entraînement consomme le temps à la minute, comme l’assistant en direct : une séance de 5 questions dure en général environ 13 minutes et une de 8 environ 20, les 15 minutes offertes suffisent donc pour une séance complète de 5 questions. Si votre temps gratuit s’épuise en plein entretien, il s’arrête là et vous recevez quand même votre rapport.',
     },
     {
       question: 'Comment fonctionne l’abonnement ?',
       category: 'billing',
       answer:
-        'Chaque compte commence avec une heure offerte avec le modèle gratuit. Ensuite, un abonnement vous donne des entretiens en direct et d’entraînement illimités avec le modèle SOTA : 25 $ pour un mois, 60 $ pour un trimestre (20 $ par mois) ou 180 $ pour un an (15 $ par mois). C’est un pass prépayé, pas un prélèvement récurrent : rien ne se renouvelle tout seul, et l’achat d’un autre pass pendant qu’un premier est actif ajoute sa durée après la date de fin actuelle.',
+        'Chaque compte commence avec 15 minutes offertes avec le modèle Lite. Ensuite, un abonnement vous donne des entretiens en direct et d’entraînement illimités avec le modèle Max : 25 $ pour un mois, 60 $ pour un trimestre (20 $ par mois) ou 180 $ pour un an (15 $ par mois). C’est un pass prépayé, pas un prélèvement récurrent : rien ne se renouvelle tout seul, et l’achat d’un autre pass pendant qu’un premier est actif ajoute sa durée après la date de fin actuelle.',
     },
     {
       question: 'Quels moyens de paiement acceptez-vous ?',
       category: 'billing',
       answer:
-        'Nous acceptons uniquement les cryptomonnaies. Aucune carte bancaire, aucun PayPal ni aucun virement classique n’est nécessaire. Cela garantit une confidentialité et une sécurité maximales pour vos transactions. Achetez simplement des cryptomonnaies et utilisez-les pour payer un pass mensuel, trimestriel ou annuel dans l’application.',
+        'Nous acceptons uniquement les cryptomonnaies. Aucune carte bancaire, aucun PayPal ni aucun virement classique n’est nécessaire. Cela garantit une confidentialité et une sécurité maximales pour vos transactions. Achetez simplement des cryptomonnaies et utilisez-les pour payer un pass mensuel, trimestriel ou annuel dans votre compte sur notre site, que l’application ouvre pour vous.',
     },
     {
       question: 'Existe-t-il un essai gratuit ?',
       category: 'billing',
       answer:
-        'Oui ! Les nouveaux utilisateurs disposent d’une heure complète offerte avec notre modèle gratuit, sans limite d’usage en pratique et sans interruption. Elle inclut toutes les fonctionnalités : suggestions en direct, suggestions à la demande et entretiens d’entraînement. Un abonnement vous fait passer au modèle SOTA avec un temps d’entretien illimité.',
+        'Oui ! Les nouveaux utilisateurs disposent de 15 minutes offertes avec notre modèle Lite, sans limite d’usage en pratique et sans interruption. Elles incluent toutes les fonctionnalités : suggestions en direct, suggestions à la demande et entretiens d’entraînement. Un abonnement vous fait passer au modèle Max avec un temps d’entretien illimité.',
     },
     {
       question: 'Puis-je utiliser mon compte sur plusieurs ordinateurs ?',
