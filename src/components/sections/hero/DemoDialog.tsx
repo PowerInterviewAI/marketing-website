@@ -1,6 +1,6 @@
 'use client';
 
-import React, { useCallback, useState } from 'react';
+import React, { useRef, useState } from 'react';
 
 import * as DialogPrimitive from '@radix-ui/react-dialog';
 import { ArrowRight, Play, X } from 'lucide-react';
@@ -16,13 +16,60 @@ import { cn } from '@/lib/utils';
 import { TUTORIALS } from './constants';
 
 /**
- * The narrated video tutorials, recorded on the real app with a sample account. Nothing
- * downloads until the visitor opens the player. Each one plays with its sound on: the dialog
- * opens on a click, and play() runs as each video mounts, close enough to that click or to a pick
- * in the list to count as the gesture browsers ask before playing with sound. (The `autoplay`
- * attribute does not count it in a strict policy, and an effect runs before the dialog's content
- * has mounted.) A browser that still refuses leaves the poster and the controls. One finishing moves on to the next, and the
- * last one stops there.
+ * One tutorial: its poster and a play button, and nothing else until the visitor presses it. The
+ * `<video>` has no source until then, so opening the dialog or picking another tutorial downloads
+ * only a poster and never starts sound on its own. Playback starts inside the click, which is
+ * the gesture browsers ask for before playing with sound. Keyed by source, so a pick resets it.
+ */
+const TutorialPlayer: React.FC<{ src: string; poster: string; title: string; play: string }> = ({
+  src,
+  poster,
+  title,
+  play,
+}) => {
+  const ref = useRef<HTMLVideoElement>(null);
+  const [started, setStarted] = useState(false);
+
+  const start = () => {
+    const video = ref.current;
+    if (!video) return;
+    setStarted(true);
+    video.src = src;
+    void video.play().catch(() => undefined);
+    track('tutorial_play', { placement: 'hero', clip: src });
+  };
+
+  return (
+    <div className="relative aspect-video bg-black">
+      <video
+        ref={ref}
+        poster={poster}
+        title={title}
+        className="size-full"
+        preload="none"
+        playsInline
+        controls={started}
+      />
+      {!started && (
+        <button
+          type="button"
+          onClick={start}
+          aria-label={`${play}: ${title}`}
+          className="group absolute inset-0 flex items-center justify-center focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-ring"
+        >
+          <span className="flex size-16 items-center justify-center rounded-full bg-primary text-primary-foreground shadow-elevation-3 ring-4 ring-white/15 transition-transform group-hover:scale-105">
+            <Play className="size-7 translate-x-0.5 fill-current" aria-hidden="true" />
+          </span>
+        </button>
+      )}
+    </div>
+  );
+};
+
+/**
+ * The narrated video tutorials, recorded on the real app with a sample account, with a numbered
+ * picker and a link to the tutorials page. Nothing plays until the visitor presses play: not on
+ * opening, not on picking another, and not when one ends.
  */
 export const DemoDialog: React.FC<{ className?: string }> = ({ className }) => {
   const t = useMessages().hero.demo;
@@ -30,11 +77,6 @@ export const DemoDialog: React.FC<{ className?: string }> = ({ className }) => {
   const [index, setIndex] = useState(0);
   const tutorial = TUTORIALS[index];
   const title = t.tutorials[index];
-  // Stable, so it runs once per mounted video (each source is its own element, by `key`) and a
-  // re-render never restarts one the visitor paused.
-  const playOnMount = useCallback((video: HTMLVideoElement | null) => {
-    video?.play().catch(() => undefined);
-  }, []);
 
   const changeOpen = (next: boolean) => {
     setOpen(next);
@@ -80,22 +122,13 @@ export const DemoDialog: React.FC<{ className?: string }> = ({ className }) => {
             </DialogPrimitive.Close>
           </div>
 
-          <div className="aspect-video bg-black">
-            <video
-              ref={playOnMount}
-              key={tutorial.src}
-              src={tutorial.src}
-              poster={tutorial.poster}
-              title={title}
-              className="size-full"
-              preload="metadata"
-              playsInline
-              controls
-              onEnded={() => {
-                if (index + 1 < TUTORIALS.length) setIndex(index + 1);
-              }}
-            />
-          </div>
+          <TutorialPlayer
+            key={tutorial.src}
+            src={tutorial.src}
+            poster={tutorial.poster}
+            title={title}
+            play={t.play}
+          />
 
           <ol aria-label={t.title} className="grid grid-cols-2 gap-2 p-3 lg:grid-cols-5">
             {TUTORIALS.map((item, itemIndex) => (

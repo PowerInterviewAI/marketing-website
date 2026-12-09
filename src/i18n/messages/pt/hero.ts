@@ -63,6 +63,7 @@ export const hero: Hero = {
     close: 'Fechar tutoriais',
     counter: 'Tutorial {n} de {total}',
     all: 'Todos os tutoriais em vídeo',
+    play: 'Reproduzir tutorial',
     narration: 'Narrado em inglês, com legendas.',
     tutorials: [
       'Sua conta',

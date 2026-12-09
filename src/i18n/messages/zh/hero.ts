@@ -63,6 +63,7 @@ export const hero: Hero = {
     close: '关闭教程',
     counter: '教程 {n} / {total}',
     all: '全部视频教程',
+    play: '播放教程',
     narration: '英文旁白，带字幕。',
     tutorials: [
       '你的账户',

@@ -63,6 +63,7 @@ export const hero: Hero = {
     close: 'Закрыть уроки',
     counter: 'Урок {n} из {total}',
     all: 'Все видеоуроки',
+    play: 'Смотреть урок',
     narration: 'Озвучка на английском, с субтитрами.',
     tutorials: [
       'Ваш аккаунт',

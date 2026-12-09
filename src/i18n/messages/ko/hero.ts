@@ -63,6 +63,7 @@ export const hero: Hero = {
     close: '튜토리얼 닫기',
     counter: '튜토리얼 {n} / {total}',
     all: '모든 동영상 튜토리얼',
+    play: '튜토리얼 재생',
     narration: '영어 내레이션, 자막 포함.',
     tutorials: [
       '내 계정',
