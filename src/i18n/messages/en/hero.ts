@@ -17,6 +17,13 @@ export const hero = {
     privacy: 'Transcripts never persisted',
   },
 
+  // The hero's primary action (account first) and the quiet download link beneath it.
+  account: {
+    create: 'Create free account',
+    open: 'Open your account',
+    thenDownload: 'Then get the desktop app for Windows or macOS',
+  },
+
   download: {
     forWindows: 'Download for Windows',
     forMac: 'Download for macOS',

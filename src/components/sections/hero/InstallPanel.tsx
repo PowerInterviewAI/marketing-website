@@ -50,9 +50,10 @@ const DownloadRow: React.FC<DownloadRowProps> = ({ href, label, note }) => (
  * The three install routes, below the fold.
  *
  * This used to sit above the fold inside the hero as a 3x3 nest of tab groups.
- * Nobody chooses between a shell one-liner, an installer and a source build
+ * Nobody chooses between an installer, a shell one-liner and a source build
  * before they've decided to install, so the hero now carries a single download
- * button and the detail lives here.
+ * link and the detail lives here. The installer tab comes first and is open by
+ * default: it is what most readers want; the command line is for those who ask.
  */
 export const InstallPanel: React.FC<{ id?: string }> = ({ id = SECTIONS.install }) => {
   const t = useMessages().hero.install;
@@ -94,7 +95,7 @@ export const InstallPanel: React.FC<{ id?: string }> = ({ id = SECTIONS.install 
           {t.more}
         </summary>
         <div className="mt-4">
-          <Tabs defaultValue="cli">
+          <Tabs defaultValue="binary">
             {/*
             The labels wrap (and hyphenate) inside their third of the row
             rather than staying on one line: in German, French and Russian
@@ -102,16 +103,56 @@ export const InstallPanel: React.FC<{ id?: string }> = ({ id = SECTIONS.install 
             nowrap trigger pushed the whole page wider than the screen.
           */}
             <TabsList className="h-auto w-full items-stretch">
-              <TabsTrigger value="cli" className={INSTALL_TAB}>
-                {t.tabCli}
-              </TabsTrigger>
               <TabsTrigger value="binary" className={INSTALL_TAB}>
                 {t.tabInstaller}
+              </TabsTrigger>
+              <TabsTrigger value="cli" className={INSTALL_TAB}>
+                {t.tabCli}
               </TabsTrigger>
               <TabsTrigger value="source" className={INSTALL_TAB}>
                 {t.tabSource}
               </TabsTrigger>
             </TabsList>
+
+            <TabsContent value="binary">
+              <div className="flex flex-col gap-2">
+                <DownloadRow
+                  href={
+                    version
+                      ? `${DOWNLOAD_BASE_URL}/PowerInterviewAI-Setup-${version}.exe`
+                      : RELEASES_LATEST_URL
+                  }
+                  label={t.windowsInstaller}
+                  note={version ? `PowerInterviewAI-Setup-${version}.exe` : t.latestRelease}
+                />
+                <DownloadRow
+                  href={
+                    version
+                      ? `${DOWNLOAD_BASE_URL}/Power.Interview.AI-${version}-arm64.dmg`
+                      : RELEASES_LATEST_URL
+                  }
+                  label={t.macArm}
+                  note={version ? `Power.Interview.AI-${version}-arm64.dmg` : t.latestRelease}
+                />
+                <DownloadRow
+                  href={
+                    version
+                      ? `${DOWNLOAD_BASE_URL}/Power.Interview.AI-${version}-x64.dmg`
+                      : RELEASES_LATEST_URL
+                  }
+                  label={t.macIntel}
+                  note={version ? `Power.Interview.AI-${version}-x64.dmg` : t.latestRelease}
+                />
+                <a
+                  href={RELEASES_URL}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="mt-1 text-center text-xs text-muted-foreground underline-offset-4 hover:text-foreground hover:underline"
+                >
+                  {t.viewReleases}
+                </a>
+              </div>
+            </TabsContent>
 
             <TabsContent value="cli">
               <div className="rounded-lg border border-border bg-card p-4">
@@ -167,46 +208,6 @@ export const InstallPanel: React.FC<{ id?: string }> = ({ id = SECTIONS.install 
                 {platform === 'windows' && !version && (
                   <p className="mt-2 text-xs text-muted-foreground">{t.versionAgnostic}</p>
                 )}
-              </div>
-            </TabsContent>
-
-            <TabsContent value="binary">
-              <div className="flex flex-col gap-2">
-                <DownloadRow
-                  href={
-                    version
-                      ? `${DOWNLOAD_BASE_URL}/PowerInterviewAI-Setup-${version}.exe`
-                      : RELEASES_LATEST_URL
-                  }
-                  label={t.windowsInstaller}
-                  note={version ? `PowerInterviewAI-Setup-${version}.exe` : t.latestRelease}
-                />
-                <DownloadRow
-                  href={
-                    version
-                      ? `${DOWNLOAD_BASE_URL}/Power.Interview.AI-${version}-arm64.dmg`
-                      : RELEASES_LATEST_URL
-                  }
-                  label={t.macArm}
-                  note={version ? `Power.Interview.AI-${version}-arm64.dmg` : t.latestRelease}
-                />
-                <DownloadRow
-                  href={
-                    version
-                      ? `${DOWNLOAD_BASE_URL}/Power.Interview.AI-${version}-x64.dmg`
-                      : RELEASES_LATEST_URL
-                  }
-                  label={t.macIntel}
-                  note={version ? `Power.Interview.AI-${version}-x64.dmg` : t.latestRelease}
-                />
-                <a
-                  href={RELEASES_URL}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="mt-1 text-center text-xs text-muted-foreground underline-offset-4 hover:text-foreground hover:underline"
-                >
-                  {t.viewReleases}
-                </a>
               </div>
             </TabsContent>
 

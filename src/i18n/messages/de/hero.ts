@@ -18,6 +18,12 @@ export const hero: Hero = {
     privacy: 'Transkripte werden nie gespeichert',
   },
 
+  account: {
+    create: 'Kostenloses Konto erstellen',
+    open: 'Zu deinem Konto',
+    thenDownload: 'Danach die Desktop-App für Windows oder macOS holen',
+  },
+
   download: {
     forWindows: 'Für Windows herunterladen',
     forMac: 'Für macOS herunterladen',

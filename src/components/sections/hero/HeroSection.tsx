@@ -1,8 +1,9 @@
 import React from 'react';
 
-import { Check } from 'lucide-react';
+import { Check, Download } from 'lucide-react';
 
 import Container from '@/components/Container';
+import { DownloadCta } from '@/components/DownloadCta';
 import { Backdrop } from '@/components/ui/backdrop';
 import { LANGUAGE_COUNT } from '@/config/languages';
 import { SECTIONS } from '@/config/routes';
@@ -10,8 +11,8 @@ import type { Locale } from '@/i18n/config';
 import { pluralize } from '@/i18n/format';
 import { getMessages } from '@/i18n/messages';
 
+import { AccountCta } from './AccountCta';
 import { DemoDialog } from './DemoDialog';
-import { DownloadButton } from './DownloadButton';
 import { HeroPreview } from './HeroPreview';
 import { ProofBar } from './ProofBar';
 import { TourPlayer } from './TourPlayer';
@@ -21,10 +22,11 @@ const sentences = (text: string): string[] =>
   (text.match(/[^.!?。！？]+(?:[.!?。！？]+|$)/g) ?? [text]).map((s) => s.trim()).filter(Boolean);
 
 /**
- * One promise covering both modes and one primary action in a short row, then
+ * One promise covering both modes and one primary action in a short row - create the free
+ * account; the download is offered gently beneath it, as the step that follows - then
  * the 90-second narrated tour (`#tour`) at full container width, so it is
  * large and on screen on arrival. It stays click-to-play with sound and is
- * kept apart from the "Watch tutorials" dialog beside the download button. Below, the product as a
+ * kept apart from the "Watch tutorials" dialog beside the account button. Below, the product as a
  * full-width diptych: one interview question with the mock interview's scored
  * answer on one side and the live assistant's talking points on the other.
  */
@@ -66,7 +68,7 @@ export const HeroSection: React.FC<{ locale: Locale }> = ({ locale }) => {
 
           <div className="flex min-w-0 flex-col items-start gap-4 lg:col-span-4 lg:pb-1">
             <div className="flex w-full flex-col items-start gap-3 sm:flex-row sm:flex-wrap">
-              <DownloadButton align="start" placement="hero" className="w-full sm:w-auto" />
+              <AccountCta className="w-full sm:w-auto" />
               <DemoDialog />
             </div>
 
@@ -78,6 +80,16 @@ export const HeroSection: React.FC<{ locale: Locale }> = ({ locale }) => {
                 </li>
               ))}
             </ul>
+
+            <DownloadCta
+              variant="link"
+              size="sm"
+              placement="hero"
+              className="h-auto px-0 text-muted-foreground hover:text-foreground"
+            >
+              <Download />
+              {t.account.thenDownload}
+            </DownloadCta>
           </div>
         </div>
 

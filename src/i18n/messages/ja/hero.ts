@@ -18,6 +18,12 @@ export const hero: Hero = {
     privacy: '文字起こしは保存されません',
   },
 
+  account: {
+    create: '無料アカウントを作成',
+    open: 'アカウントを開く',
+    thenDownload: '次に Windows / macOS 用デスクトップアプリを入手',
+  },
+
   download: {
     forWindows: 'Windows 版をダウンロード',
     forMac: 'macOS 版をダウンロード',

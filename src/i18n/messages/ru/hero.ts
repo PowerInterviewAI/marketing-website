@@ -18,6 +18,12 @@ export const hero: Hero = {
     privacy: 'Расшифровки нигде не сохраняются',
   },
 
+  account: {
+    create: 'Создать бесплатный аккаунт',
+    open: 'Открыть аккаунт',
+    thenDownload: 'Затем скачайте приложение для Windows или macOS',
+  },
+
   download: {
     forWindows: 'Скачать для Windows',
     forMac: 'Скачать для macOS',

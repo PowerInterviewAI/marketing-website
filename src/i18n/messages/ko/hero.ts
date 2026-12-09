@@ -18,6 +18,12 @@ export const hero: Hero = {
     privacy: '전사 내용은 저장되지 않음',
   },
 
+  account: {
+    create: '무료 계정 만들기',
+    open: '내 계정 열기',
+    thenDownload: '그다음 Windows 또는 macOS용 데스크톱 앱 받기',
+  },
+
   download: {
     forWindows: 'Windows용 다운로드',
     forMac: 'macOS용 다운로드',

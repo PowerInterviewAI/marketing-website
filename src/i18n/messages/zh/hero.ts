@@ -18,6 +18,12 @@ export const hero: Hero = {
     privacy: '转录内容从不保存',
   },
 
+  account: {
+    create: '免费创建账户',
+    open: '打开你的账户',
+    thenDownload: '然后获取 Windows 或 macOS 桌面应用',
+  },
+
   download: {
     forWindows: '下载 Windows 版',
     forMac: '下载 macOS 版',
