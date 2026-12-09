@@ -47,6 +47,7 @@ export const user: User = {
     disposableEmail:
       'Les adresses e-mail temporaires ou jetables ne sont pas acceptées. Utilisez une adresse permanente.',
     currentPasswordWrong: 'Votre mot de passe actuel est incorrect.',
+    invalidEmail: 'Saisissez une adresse e-mail valide.',
   },
   authLayout: {
     backHome: "Retour à l'accueil",
@@ -162,6 +163,7 @@ export const user: User = {
     saving: 'Enregistrement...',
     nameSaved: 'Nom mis à jour.',
     nameRequired: 'Saisissez votre nom.',
+    nameTooLong: 'Votre nom doit compter {max} caractères maximum.',
     nameHint: '{max} caractères maximum. Votre e-mail de connexion ne change pas.',
   },
   plans: {

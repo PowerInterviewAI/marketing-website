@@ -52,6 +52,7 @@ export const user = {
     disposableEmail:
       'Temporary or disposable email addresses are not accepted. Please use a permanent email address.',
     currentPasswordWrong: 'Your current password is incorrect.',
+    invalidEmail: 'Enter a valid email address.',
   },
   authLayout: {
     backHome: 'Back to home',
@@ -163,6 +164,7 @@ export const user = {
     saving: 'Saving...',
     nameSaved: 'Name updated.',
     nameRequired: 'Enter your name.',
+    nameTooLong: 'Use a name of at most {max} characters.',
     nameHint: 'Up to {max} characters. Your sign-in email stays the same.',
   },
   plans: {

@@ -48,6 +48,7 @@ export const user: User = {
     disposableEmail:
       '一時的なメールアドレスや使い捨てのメールアドレスは使用できません。普段お使いのメールアドレスを使用してください。',
     currentPasswordWrong: '現在のパスワードが正しくありません。',
+    invalidEmail: '有効なメールアドレスを入力してください。',
   },
   authLayout: {
     backHome: 'ホームに戻る',
@@ -160,6 +161,7 @@ export const user: User = {
     saving: '保存中...',
     nameSaved: '名前を更新しました。',
     nameRequired: '名前を入力してください。',
+    nameTooLong: '名前は {max} 文字以内で入力してください。',
     nameHint: '{max} 文字以内。ログイン用のメールアドレスは変わりません。',
   },
   plans: {

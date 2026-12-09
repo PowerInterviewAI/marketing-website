@@ -47,6 +47,7 @@ export const user: User = {
     disposableEmail:
       'Temporäre oder Wegwerf-E-Mail-Adressen werden nicht akzeptiert. Bitte verwende eine dauerhafte E-Mail-Adresse.',
     currentPasswordWrong: 'Dein aktuelles Passwort ist falsch.',
+    invalidEmail: 'Bitte gib eine gültige E-Mail-Adresse ein.',
   },
   authLayout: {
     backHome: 'Zur Startseite',
@@ -160,6 +161,7 @@ export const user: User = {
     saving: 'Wird gespeichert...',
     nameSaved: 'Name aktualisiert.',
     nameRequired: 'Bitte gib deinen Namen ein.',
+    nameTooLong: 'Dein Name darf höchstens {max} Zeichen lang sein.',
     nameHint: 'Bis zu {max} Zeichen. Deine Anmelde-E-Mail bleibt gleich.',
   },
   plans: {

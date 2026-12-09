@@ -46,6 +46,7 @@ export const user: User = {
     invalidCode: '验证码错误或已过期。请重新获取。',
     disposableEmail: '不接受临时或一次性邮箱地址。请使用常用的邮箱地址。',
     currentPasswordWrong: '当前密码不正确。',
+    invalidEmail: '请输入有效的邮箱地址。',
   },
   authLayout: {
     backHome: '返回首页',
@@ -155,6 +156,7 @@ export const user: User = {
     saving: '正在保存...',
     nameSaved: '名称已更新。',
     nameRequired: '请输入你的名字。',
+    nameTooLong: '名字最多 {max} 个字符。',
     nameHint: '最多 {max} 个字符。登录邮箱保持不变。',
   },
   plans: {

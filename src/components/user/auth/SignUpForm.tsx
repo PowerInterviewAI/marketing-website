@@ -167,6 +167,11 @@ const DetailsStep: React.FC<{
       setError(t.overview.nameRequired);
       return;
     }
+    // `maxLength` stops typing past the limit, not a value set any other way.
+    if (name.trim().length > MAX_USERNAME_LENGTH) {
+      setError(format(t.overview.nameTooLong, { max: MAX_USERNAME_LENGTH }));
+      return;
+    }
     if (passwordTooLong(password)) {
       setError(t.errors.passwordTooLong);
       return;

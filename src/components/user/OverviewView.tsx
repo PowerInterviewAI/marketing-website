@@ -135,6 +135,10 @@ const NameRow: React.FC<{ name: string; onRenamed: (me: Me) => void }> = ({ name
       setError(t.overview.nameRequired);
       return;
     }
+    if (next.length > MAX_USERNAME_LENGTH) {
+      setError(format(t.overview.nameTooLong, { max: MAX_USERNAME_LENGTH }));
+      return;
+    }
     if (next === name) {
       close();
       return;

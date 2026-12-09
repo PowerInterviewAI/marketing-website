@@ -47,6 +47,7 @@ export const user: User = {
     disposableEmail:
       'Временные и одноразовые адреса не принимаются. Используйте постоянный адрес почты.',
     currentPasswordWrong: 'Текущий пароль указан неверно.',
+    invalidEmail: 'Введите корректный email.',
   },
   authLayout: {
     backHome: 'На главную',
@@ -165,6 +166,7 @@ export const user: User = {
     saving: 'Сохранение...',
     nameSaved: 'Имя обновлено.',
     nameRequired: 'Введите имя.',
+    nameTooLong: 'Имя может содержать не больше {max} символов.',
     nameHint: 'До {max} символов. Email для входа не изменится.',
   },
   plans: {

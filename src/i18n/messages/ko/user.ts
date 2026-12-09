@@ -47,6 +47,7 @@ export const user: User = {
     disposableEmail:
       '임시 또는 일회용 이메일 주소는 사용할 수 없습니다. 계속 사용하는 이메일 주소를 입력하세요.',
     currentPasswordWrong: '현재 비밀번호가 올바르지 않습니다.',
+    invalidEmail: '올바른 이메일 주소를 입력하세요.',
   },
   authLayout: {
     backHome: '홈으로',
@@ -159,6 +160,7 @@ export const user: User = {
     saving: '저장 중...',
     nameSaved: '이름이 변경되었습니다.',
     nameRequired: '이름을 입력하세요.',
+    nameTooLong: '이름은 최대 {max}자까지 입력할 수 있습니다.',
     nameHint: '최대 {max}자. 로그인 이메일은 그대로입니다.',
   },
   plans: {

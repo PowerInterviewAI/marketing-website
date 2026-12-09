@@ -47,6 +47,7 @@ export const user: User = {
     disposableEmail:
       'No se aceptan direcciones de correo temporales o desechables. Usa una dirección permanente.',
     currentPasswordWrong: 'Tu contraseña actual es incorrecta.',
+    invalidEmail: 'Escribe un correo electrónico válido.',
   },
   authLayout: {
     backHome: 'Volver al inicio',
@@ -161,6 +162,7 @@ export const user: User = {
     saving: 'Guardando...',
     nameSaved: 'Nombre actualizado.',
     nameRequired: 'Escribe tu nombre.',
+    nameTooLong: 'Usa un nombre de {max} caracteres como máximo.',
     nameHint: 'Hasta {max} caracteres. Tu correo de acceso no cambia.',
   },
   plans: {
