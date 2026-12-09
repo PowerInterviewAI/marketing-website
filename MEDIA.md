@@ -36,7 +36,9 @@ public/
 
 ## Video tutorials
 
-`media/tutorials/NN-<slug>.mp4` are the ten narrated tutorials on `/docs/video-tutorials`, three of
+`media/tutorials/NN-<slug>.mp4` are the narrated tutorials on `/docs/video-tutorials` (the ten English
+ones, then the live interview again in Spanish and Japanese, `11-live-interview-es` and
+`12-live-interview-ja`, narrated and subtitled in that language), three of
 which are also embedded in the Live Interview and Mock Interview docs. They are screen recordings of
 the real desktop app driven by the real mouse and keyboard against a local backend with sample
 accounts (the recorder at `scripts/videos/client-app/` in the pia-diary repo, not this one), with Deepgram narration and

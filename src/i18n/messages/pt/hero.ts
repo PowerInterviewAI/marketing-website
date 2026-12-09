@@ -65,6 +65,10 @@ export const hero: Hero = {
     all: 'Todos os tutoriais em vídeo',
     play: 'Reproduzir tutorial',
     narration: 'Narrado em inglês, com legendas.',
+    narrationIn: {
+      es: 'Narrado em espanhol, com legendas.',
+      ja: 'Narrado em japonês, com legendas.',
+    },
     tutorials: [
       'Sua conta',
       'Configuração e tela inicial',
@@ -76,6 +80,8 @@ export const hero: Hero = {
       'Idiomas e configurações',
       'Atalhos de janela e teclado',
       'Planos, site e avisos',
+      'A entrevista ao vivo, em espanhol',
+      'A entrevista ao vivo, em japonês',
     ],
   },
 

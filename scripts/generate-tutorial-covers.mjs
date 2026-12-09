@@ -1,5 +1,6 @@
 // Renders the cover (poster) of each narrated tutorial into public/media/tutorials/NN-<slug>.webp.
-//   node scripts/generate-tutorial-covers.mjs
+//   node scripts/generate-tutorial-covers.mjs            every cover
+//   node scripts/generate-tutorial-covers.mjs 11 12      only these
 //
 // One layout: the brand, "Video tutorial N of 10", the title, a one-line summary and the length on
 // the left; on the right a real frame of that tutorial, cropped above its burned-in subtitle. The
@@ -18,6 +19,8 @@ const DIR = join(ROOT, 'public/media/tutorials');
  * at: the second of the video the cover's frame is taken from.
  * full: the whole screen is the subject (Word, LeetCode, the diagram); otherwise the frame is cropped
  * to the app window, which sits centred on the recording's backdrop.
+ * tag: in place of "Video tutorial N of 10", for a tutorial outside the English series (the live
+ * interview recorded in another language), whose cover is written in that language.
  */
 const TUTORIALS = [
   {
@@ -83,7 +86,24 @@ const TUTORIALS = [
     sub: 'Passes, checkout, password and alerts',
     at: 45,
   },
+  {
+    slug: '11-live-interview-es',
+    tag: 'Tutorial en español',
+    title: 'La entrevista en directo',
+    sub: 'Cada control, en una sesión real',
+    at: 95,
+  },
+  {
+    slug: '12-live-interview-ja',
+    tag: '日本語チュートリアル',
+    title: 'ライブ面接',
+    sub: 'すべての操作を実際のセッションで',
+    at: 100,
+  },
 ];
+// The English series the "N of 10" tag counts.
+const SERIES = TUTORIALS.filter((t) => !t.tag).length;
+const ONLY = process.argv.slice(2).map(Number);
 
 const WIDTH = 1280;
 const HEIGHT = 720;
@@ -103,11 +123,11 @@ const duration = (file) => {
 
 const escape = (s) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;');
 
-const html = ({ number, total, title, sub, length, frame, logo }) => `<!doctype html>
+const html = ({ number, tag, title, sub, length, frame, logo }) => `<!doctype html>
 <html><head><meta charset="utf-8"><style>
   * { box-sizing: border-box; margin: 0; }
   body { width: ${WIDTH}px; height: ${HEIGHT}px; overflow: hidden; background: #07070a;
-    font-family: Inter, 'Segoe UI', sans-serif; color: #fff; -webkit-font-smoothing: antialiased; position: relative; }
+    font-family: Inter, 'Segoe UI', 'Yu Gothic UI', 'Hiragino Sans', sans-serif; color: #fff; -webkit-font-smoothing: antialiased; position: relative; }
   .glow { position: absolute; border-radius: 50%; pointer-events: none; }
   .g1 { width: 900px; height: 900px; left: -320px; top: -420px; background: radial-gradient(closest-side, rgba(255,130,40,.28), transparent); }
   .g2 { width: 1000px; height: 1000px; right: -380px; bottom: -560px; background: radial-gradient(closest-side, rgba(255,160,60,.16), transparent); }
@@ -137,7 +157,7 @@ const html = ({ number, total, title, sub, length, frame, logo }) => `<!doctype 
   <div class="num">${String(number).padStart(2, '0')}</div>
   <div class="left">
     <div class="brand"><img src="${logo}" alt="">Power Interview AI</div>
-    <div class="tag">VIDEO TUTORIAL ${number} OF ${total}</div>
+    <div class="tag">${escape(tag.toUpperCase())}</div>
     <h1>${escape(title)}</h1>
     <p>${escape(sub)}</p>
     <div class="len"><i></i>${length}</div>
@@ -150,6 +170,7 @@ const logo = dataUri('public/brand/logo.png', 'image/png');
 const renderer = await openRenderer();
 try {
   for (const [i, t] of TUTORIALS.entries()) {
+    if (ONLY.length && !ONLY.includes(i + 1)) continue;
     const video = join(DIR, `${t.slug}.mp4`);
     const still = join(work, `${t.slug}-frame.png`);
     // Always above the burned-in subtitle: the screen's upper 80%, or the centred app window.
@@ -174,7 +195,7 @@ try {
     await renderer.render({
       html: html({
         number: i + 1,
-        total: TUTORIALS.length,
+        tag: t.tag ?? `Video tutorial ${i + 1} of ${SERIES}`,
         title: t.title,
         sub: t.sub,
         length: duration(video),

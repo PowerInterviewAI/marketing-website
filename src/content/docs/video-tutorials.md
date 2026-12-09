@@ -1,6 +1,6 @@
 # Video Tutorials
 
-Ten narrated walkthroughs of the desktop app, recorded on the real app with a sample account. Each one starts from the home screen and shows every step and hotkey as it is spoken, with subtitles. Watch them in order for the full tour, or jump to the part you need.
+Ten narrated walkthroughs of the desktop app, plus the live interview in Spanish and Japanese, recorded on the real app with a sample account. Each one starts from the home screen and shows every step and hotkey as it is spoken, with subtitles. Watch them in order for the full tour, or jump to the part you need.
 
 ---
 
@@ -63,6 +63,22 @@ Every window shortcut, then stealth mode one hotkey at a time: opacity levels, s
 Your plan and the passes, checkout and payment history on the website, your password, and the notices the app shows on its own: a session replaced by another computer, and free time running out. (3 minutes)
 
 ![Tutorial 10: plans, the account website and the app's notices](/media/tutorials/10-plans-website-notices.mp4)
+
+## In other languages
+
+The live interview is also recorded with the app, the call, the narration and the subtitles all in Spanish or all in Japanese, so you can watch it in the language you interview in. The interview language and the app's own language are separate settings; tutorial 8 shows both.
+
+### 11. La entrevista en directo, en español
+
+The live interview in Spanish: the same session and every control as tutorial 3, narrated in Spanish with Spanish subtitles. (4 minutes)
+
+![Tutorial 11: the live interview in Spanish, narrated in Spanish](/media/tutorials/11-live-interview-es.mp4)
+
+### 12. ライブ面接を日本語で
+
+The live interview in Japanese: the same session and every control as tutorial 3, narrated in Japanese with Japanese subtitles. (4 minutes)
+
+![Tutorial 12: the live interview in Japanese, narrated in Japanese](/media/tutorials/12-live-interview-ja.mp4)
 
 ---
 

@@ -7,7 +7,7 @@ import { ArrowRight, Play, X } from 'lucide-react';
 
 import { Button } from '@/components/ui/button';
 import { docPath } from '@/config/routes';
-import { useMessages } from '@/i18n/LocaleProvider';
+import { useLocale, useMessages } from '@/i18n/LocaleProvider';
 import { LocalizedLink } from '@/i18n/LocalizedLink';
 import { format } from '@/i18n/format';
 import { track } from '@/lib/analytics';
@@ -69,19 +69,27 @@ const TutorialPlayer: React.FC<{ src: string; poster: string; title: string; pla
 /**
  * The narrated video tutorials, recorded on the real app with a sample account, with a numbered
  * picker and a link to the tutorials page. Nothing plays until the visitor presses play: not on
- * opening, not on picking another, and not when one ends.
+ * opening, not on picking another, and not when one ends. It opens on the first tutorial, or on
+ * the one narrated in the page's language when there is one (the live interview in Spanish and
+ * Japanese), since that is the one a reader of that page can follow by ear.
  */
 export const DemoDialog: React.FC<{ className?: string }> = ({ className }) => {
   const t = useMessages().hero.demo;
+  const locale = useLocale();
+  const first = Math.max(
+    0,
+    TUTORIALS.findIndex((item) => item.lang === locale)
+  );
   const [open, setOpen] = useState(false);
   const [index, setIndex] = useState(0);
   const tutorial = TUTORIALS[index];
   const title = t.tutorials[index];
+  const narration = tutorial.lang === 'en' ? t.narration : t.narrationIn[tutorial.lang];
 
   const changeOpen = (next: boolean) => {
     setOpen(next);
     if (next) {
-      setIndex(0);
+      setIndex(first);
       track('demo_open', { placement: 'hero' });
     }
   };
@@ -111,7 +119,7 @@ export const DemoDialog: React.FC<{ className?: string }> = ({ className }) => {
               <DialogPrimitive.Description className="mt-0.5 text-sm text-muted-foreground">
                 {format(t.counter, { n: index + 1, total: TUTORIALS.length })}
                 {' · '}
-                {t.narration}
+                {narration}
               </DialogPrimitive.Description>
             </div>
             <DialogPrimitive.Close
@@ -130,7 +138,10 @@ export const DemoDialog: React.FC<{ className?: string }> = ({ className }) => {
             play={t.play}
           />
 
-          <ol aria-label={t.title} className="grid grid-cols-2 gap-2 p-3 lg:grid-cols-5">
+          <ol
+            aria-label={t.title}
+            className="grid grid-cols-2 gap-2 p-3 sm:grid-cols-3 lg:grid-cols-6"
+          >
             {TUTORIALS.map((item, itemIndex) => (
               <li key={item.id} className="min-w-0">
                 <button

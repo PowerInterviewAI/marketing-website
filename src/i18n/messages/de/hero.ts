@@ -65,6 +65,10 @@ export const hero: Hero = {
     all: 'Alle Video-Tutorials',
     play: 'Tutorial abspielen',
     narration: 'Auf Englisch gesprochen, mit Untertiteln.',
+    narrationIn: {
+      es: 'Auf Spanisch gesprochen, mit Untertiteln.',
+      ja: 'Auf Japanisch gesprochen, mit Untertiteln.',
+    },
     tutorials: [
       'Dein Konto',
       'Einrichtung und Startseite',
@@ -76,6 +80,8 @@ export const hero: Hero = {
       'Sprachen und Einstellungen',
       'Fenster-Shortcuts und Hotkeys',
       'Pläne, Website und Hinweise',
+      'Das Live-Interview auf Spanisch',
+      'Das Live-Interview auf Japanisch',
     ],
   },
 
