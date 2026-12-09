@@ -84,6 +84,8 @@ A single screenshot of a long problem statement often misses important details. 
 
 Press `Ctrl+Shift+F9` for each capture, then `Ctrl+Shift+F11` to submit (use `Ctrl+Shift+F10` to clear captures if you make a mistake).
 
+For a follow-up, such as a failing test or a new constraint, capture just the new part and submit: your earlier screenshots from the session go along with it (up to 12 images in all). Press `Ctrl+Shift+F10` before moving to a different problem, so the old one is not mixed in.
+
 ---
 
 ## Stealth Mode & Window Placement
