@@ -11,6 +11,7 @@ import path from 'node:path';
 // live-session guide is only useful once a real interview is booked.
 const ORDER = [
   'introduction',
+  'video-tutorials',
   'installation',
   'mock-interview',
   'live-interview',

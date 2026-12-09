@@ -79,7 +79,7 @@ Reply suggestions are generated based on the current transcript, your profile (n
 
 Suggestions are triggered automatically as the AI determines a response is useful, or you can request one manually through the UI. The suggestion streams into the reply panel word by word in real time.
 
-![Reply suggestions streaming during a sample session in Japanese](/media/demos/live.mp4)
+![Video tutorial: a live interview session and every control on the bar](/media/tutorials/03-live-interview.mp4)
 
 ### Scrolling Suggestions
 
@@ -105,7 +105,9 @@ For coding practice and technical interviews that allow AI tools, Power Intervie
 4. The AI processes the images and streams a suggested solution with syntax-highlighted code into the code suggestion panel.
 5. To clear the captured screenshots (e.g., mistakes, or moving on to a new problem), press `Ctrl+Shift+F10`. This also clears the earlier screenshots that would otherwise be sent along.
 
-![Code suggestion streaming from a captured practice problem](/media/demos/coding.mp4)
+![Video tutorial: a coding practice round in stealth mode with triggered suggestions](/media/tutorials/05-coding-round-stealth.mp4)
+
+![Video tutorial: a triggered suggestion that describes an architecture diagram](/media/tutorials/06-diagram-triggered-suggestion.mp4)
 
 ### Scrolling Code Suggestions
 

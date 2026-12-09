@@ -6,6 +6,8 @@ It uses the same profile and job context your live sessions do, so the questions
 
 This is the half of the app to reach for first: you can run a session tonight, whereas the [live assistant](/docs/live-interview) only earns its keep once a real interview is booked.
 
+![Video tutorial: a mock interview from setup to the scored report](/media/tutorials/07-mock-interview.mp4)
+
 ---
 
 ## Before You Start

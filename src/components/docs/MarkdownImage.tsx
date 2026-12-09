@@ -68,6 +68,9 @@ export function MarkdownImage({ src, alt, width, height, poster }: MarkdownImage
     width && height ? { aspectRatio: `${width} / ${height}` } : { aspectRatio: '16 / 9' };
 
   if (src.endsWith('.mp4')) {
+    // The demo clips are silent; a tutorial is narrated, and it only plays when the reader presses
+    // play, so it starts with its sound on.
+    const narrated = src.startsWith('/media/tutorials/');
     return (
       <figure className="my-6">
         <video
@@ -76,7 +79,7 @@ export function MarkdownImage({ src, alt, width, height, poster }: MarkdownImage
           title={alt}
           aria-label={alt}
           controls
-          muted
+          muted={!narrated}
           playsInline
           preload="metadata"
           width={width}

@@ -45,6 +45,7 @@ export const chrome: Chrome = {
     pricing: '요금',
     download: '다운로드',
     documentation: '문서',
+    videoTutorials: '동영상 튜토리얼',
     team: '팀 소개',
     faq: '자주 묻는 질문',
     githubLink: 'GitHub',

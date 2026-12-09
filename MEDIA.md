@@ -11,6 +11,7 @@ public/
   brand/                              Logo, favicons, Open Graph card
   media/
     demos/                            Product demos and their posters
+    tutorials/                        Narrated video tutorials and their posters
     lifestyle/                        Generated ambient practice loop
     roles/                            Role videos: generated person + real UI
     testimonials/                     Fallback avatar for real testimonials
@@ -30,7 +31,17 @@ public/
   `src/config/routes.ts`.
 - Alt text is the visible caption in the docs, so write a real description.
 - Markdown cannot carry image sizes. `src/lib/media.ts` reads PNG, JPEG, WebP and SVG headers.
-  An embedded `.mp4` needs a poster entry in `VIDEO_POSTERS`.
+  An embedded `.mp4` needs a poster entry in `VIDEO_POSTERS` (a tutorial's `.webp` beside it is
+  found by name).
+
+## Video tutorials
+
+`media/tutorials/NN-<slug>.mp4` are the ten narrated tutorials on `/docs/video-tutorials`, three of
+which are also embedded in the Live Interview and Mock Interview docs. They are screen recordings of
+the real desktop app driven by the real mouse and keyboard against a local backend with sample
+accounts (the pia-diary recorder, `scripts/videos/client-app/`), with Deepgram narration and
+burned-in subtitles. Re-encoded for the web at 1280x720, H.264 CRF 30, mono AAC 64k, faststart.
+Each `NN-<slug>.webp` is the frame of the video's opening card, used as its poster.
 
 ## Product demos and screenshots
 
