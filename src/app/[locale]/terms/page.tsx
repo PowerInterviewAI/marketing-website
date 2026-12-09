@@ -278,7 +278,7 @@ export default function TermsOfServicePage() {
               </p>
               <div className="rounded-lg border border-border bg-surface-1 p-4">
                 <p className="text-muted-foreground">
-                  <strong>Email:</strong> team@vectorleappulse.xyz
+                  <strong>Email:</strong> support@powerinterviewai.com
                 </p>
                 <p className="text-muted-foreground">
                   <strong>Website:</strong> https://www.powerinterviewai.com/

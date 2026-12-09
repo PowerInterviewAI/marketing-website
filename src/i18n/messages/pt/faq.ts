@@ -108,7 +108,7 @@ export const faq: Faq = {
       question: 'Posso pedir reembolso?',
       category: 'billing',
       answer:
-        'Os reembolsos são tratados pela nossa equipe de suporte. Escreva para team@vectorleappulse.xyz em até 14 dias após a compra, com o número do seu pedido. Se o reembolso for aprovado, encerramos o tempo de assinatura correspondente e devolvemos o dinheiro para você.',
+        'Os reembolsos são tratados pela nossa equipe de suporte. Escreva para support@powerinterviewai.com em até 14 dias após a compra, com o número do seu pedido. Se o reembolso for aprovado, encerramos o tempo de assinatura correspondente e devolvemos o dinheiro para você.',
     },
   ],
 };

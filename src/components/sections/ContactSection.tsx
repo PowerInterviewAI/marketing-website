@@ -47,9 +47,9 @@ const getChannels = (copy: Contact): Channel[] => [
   {
     icon: SiProtonmail,
     name: copy.email.name,
-    handle: 'team@vectorleappulse.xyz',
+    handle: 'support@powerinterviewai.com',
     blurb: copy.email.blurb,
-    href: 'mailto:team@vectorleappulse.xyz',
+    href: 'mailto:support@powerinterviewai.com',
   },
   {
     icon: SiGithub,

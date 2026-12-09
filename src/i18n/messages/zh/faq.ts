@@ -108,7 +108,7 @@ export const faq: Faq = {
       question: '可以退款吗？',
       category: 'billing',
       answer:
-        '退款由我们的支持团队处理。请在购买后 14 天内，附上订单号发送邮件至 team@vectorleappulse.xyz。如果退款获批，我们会终止该笔付款对应的订阅时长，并将款项退还给你。',
+        '退款由我们的支持团队处理。请在购买后 14 天内，附上订单号发送邮件至 support@powerinterviewai.com。如果退款获批，我们会终止该笔付款对应的订阅时长，并将款项退还给你。',
     },
   ],
 };

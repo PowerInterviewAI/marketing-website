@@ -12,7 +12,7 @@
  */
 export const SITE_URL = 'https://www.powerinterviewai.com';
 export const SITE_NAME = 'Power Interview AI';
-export const SUPPORT_EMAIL = 'team@vectorleappulse.xyz';
+export const SUPPORT_EMAIL = 'support@powerinterviewai.com';
 
 /** Every public profile the Contact section links to. */
 export const SOCIAL_PROFILES = [

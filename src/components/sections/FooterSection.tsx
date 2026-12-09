@@ -20,7 +20,7 @@ const SOCIALS = [
   { icon: SiTelegram, label: 'Telegram', href: 'https://t.me/power_interview_ai' },
   { icon: SiX, label: 'X', href: 'https://x.com/power_interview' },
   { icon: SiDiscord, label: 'Discord', href: 'https://discord.gg/TJJp5azK7Z' },
-  { icon: SiProtonmail, label: 'Email', href: 'mailto:team@vectorleappulse.xyz' },
+  { icon: SiProtonmail, label: 'Email', href: 'mailto:support@powerinterviewai.com' },
 ] as const;
 
 const RESOURCE_LINKS = [
