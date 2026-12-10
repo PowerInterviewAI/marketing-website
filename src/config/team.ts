@@ -31,8 +31,8 @@ export interface TeamRosterEntry {
     avatarUrl: string;
     followers: number;
     repos: number;
-    bio: string;
-    location: string;
+    bio: string | null;
+    location: string | null;
   };
 }
 
@@ -65,6 +65,21 @@ export const TEAM_ROSTER: TeamRosterEntry[] = [
       repos: 159,
       bio: 'Full-stack AI/Blockchain/Web Engineer',
       location: 'Universe',
+    },
+  },
+  {
+    username: 'math-11',
+    email: null,
+    telegram: null,
+    linkedin: null,
+    x: null,
+    fallback: {
+      name: 'Math',
+      avatarUrl: 'https://avatars.githubusercontent.com/u/355929353?v=4',
+      followers: 0,
+      repos: 1,
+      bio: null,
+      location: null,
     },
   },
 ];

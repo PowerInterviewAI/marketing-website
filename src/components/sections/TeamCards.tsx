@@ -29,7 +29,7 @@ export const TeamCards = async ({ locale }: { locale: Locale }) => {
   const team = await getTeam();
 
   return (
-    <div className="mx-auto mt-14 grid max-w-3xl gap-6 md:grid-cols-2">
+    <div className="mx-auto mt-14 grid max-w-5xl gap-6 md:grid-cols-2 lg:grid-cols-3">
       {team.map((member, index) => (
         <Reveal key={member.username} delay={index * 80}>
           <div className="surface-card flex h-full flex-col gap-4 rounded-2xl p-6">
