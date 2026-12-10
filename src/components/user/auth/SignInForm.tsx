@@ -9,6 +9,7 @@ import { LocalizedLink } from '@/i18n/LocalizedLink';
 import { useUserMessages } from '@/i18n/UserMessagesProvider';
 import { LOCALE_META } from '@/i18n/config';
 import { api } from '@/lib/api/client';
+import { isMalformedEmail } from '@/lib/email';
 
 import { errorMessage } from '../errors';
 import { Field, FormAlert, PasswordField, SubmitButton } from '../form';
@@ -26,6 +27,11 @@ export const SignInForm: React.FC = () => {
 
   const submit = async (event: React.FormEvent) => {
     event.preventDefault();
+    // Said here rather than by a 422 from a rate-limited endpoint.
+    if (isMalformedEmail(email.trim())) {
+      setError(t.errors.invalidEmail);
+      return;
+    }
     setPending(true);
     setError(null);
     try {

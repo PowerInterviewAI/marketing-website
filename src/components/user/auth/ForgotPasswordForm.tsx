@@ -9,6 +9,7 @@ import { useUserMessages } from '@/i18n/UserMessagesProvider';
 import { format } from '@/i18n/format';
 import { ApiError, api } from '@/lib/api/client';
 import { MIN_PASSWORD_LENGTH, passwordTooLong } from '@/lib/api/types';
+import { isMalformedEmail } from '@/lib/email';
 
 import { UserFacingError, errorMessage } from '../errors';
 import { Field, FormAlert, PasswordField, SubmitButton } from '../form';
@@ -30,7 +31,13 @@ export const ForgotPasswordForm: React.FC = () => {
   const [email, setEmail] = useState('');
   const [code, setCode] = useState('');
 
-  const send = () => api.forgotPassword(email.trim());
+  // Checked here, before the request: a malformed address can only come back as a 422, and the
+  // endpoint is rate limited per caller.
+  const send = async () => {
+    const address = email.trim();
+    if (isMalformedEmail(address)) throw new UserFacingError(t.errors.invalidEmail);
+    await api.forgotPassword(address);
+  };
 
   return (
     <AuthCard
