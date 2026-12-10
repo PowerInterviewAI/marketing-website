@@ -41,6 +41,13 @@ const nextConfig: NextConfig = {
   // `next dev` otherwise writes an AGENTS.md whenever an AI agent starts it. CLAUDE.md already
   // carries this repo's instructions, so the generated file is only untracked noise.
   agentRules: false,
+  // src/lib/media.ts reads image headers from `public/` with a computed path, so the tracer
+  // cannot tell which files it opens and copies all of `public/` into the docs page's server
+  // function, videos included. No server code ever reads a video (they are served as static
+  // files), so leaving them out keeps about 74 MB of duplicate video out of every deployment.
+  outputFileTracingExcludes: {
+    '/**': ['./public/**/*.mp4'],
+  },
   // Sourced from src/config/routes.ts so the redirect table, the sitemap and
   // the nav can't drift apart - they each used to carry their own copy, and
   // had. See that file for why those four routes became anchors, and why
