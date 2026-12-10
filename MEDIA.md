@@ -14,7 +14,7 @@ public/
     tutorials/                        Narrated video tutorials and their posters
     lifestyle/                        Generated ambient practice loop
     roles/                            Role videos: generated person + real UI
-    testimonials/                     Fallback avatar for real testimonials
+    testimonials/                     Testimonial avatars
     docs/
       app/                            App screenshots
       mock/                           Mock interview screenshots
@@ -106,8 +106,6 @@ Each role video overlays a recording of the real mock interview UI with sample d
 Each role has a 16:9 desktop video and a 4:5 phone video.
 
 ## Testimonials
-
-`media/testimonials/avatar-placeholder.png` is only a no-photo fallback.
 
 `media/testimonials/*.jpg` are fictional 700x900 phone-style selfies generated
 locally in ComfyUI (Qwen Image Edit 2511, Lightning 4-step, text-to-image), with
