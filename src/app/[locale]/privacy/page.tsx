@@ -24,7 +24,7 @@ export default function PrivacyPolicyPage() {
             <h1 className="font-display text-3xl font-semibold tracking-tight sm:text-4xl">
               Privacy Policy
             </h1>
-            <p className="mt-2 text-sm text-muted-foreground">Last Updated: February 12, 2026</p>
+            <p className="mt-2 text-sm text-muted-foreground">Last Updated: December 10, 2026</p>
           </div>
 
           <div className="mt-10 flex flex-col">
@@ -43,10 +43,15 @@ export default function PrivacyPolicyPage() {
               <h3 className="mb-2 text-xl font-semibold">2.1 Information You Provide</h3>
               <ul className="mb-4 list-disc space-y-2 pl-6 text-muted-foreground">
                 <li>Account information (email, username, password)</li>
-                <li>Profile data (name, professional background)</li>
-                <li>Interview transcripts and recordings (when you use our services)</li>
+                <li>Interview profile you save (name, CV, job description and context)</li>
                 <li>Communication data (support requests, feedback)</li>
               </ul>
+              <p className="mb-4 text-muted-foreground">
+                Interview audio, transcripts and screenshots are sent to our AI providers only to
+                produce a response. Audio and transcripts are not stored on our servers; screenshots
+                are held temporarily while a session uses them and deleted automatically within six
+                hours.
+              </p>
 
               <h3 className="mb-2 text-xl font-semibold">
                 2.2 Automatically Collected Information
@@ -123,6 +128,13 @@ export default function PrivacyPolicyPage() {
                 <li>Withdraw consent at any time</li>
                 <li>Opt-out of marketing communications</li>
               </ul>
+              <p className="mb-4 text-muted-foreground">
+                You can correct your name and interview profile at any time in the app or on your
+                account page. There is no self-service account deletion: to have your account and
+                data deleted, or to request a copy of your data, email {SUPPORT_EMAIL} from the
+                address on the account. We respond within 30 days. Payment records may be kept where
+                the law requires it.
+              </p>
             </section>
 
             <section className="mb-8">
@@ -130,8 +142,9 @@ export default function PrivacyPolicyPage() {
               <p className="mb-4 text-muted-foreground">
                 We retain your personal information only as long as necessary to fulfill the
                 purposes outlined in this Privacy Policy, unless a longer retention period is
-                required by law. Interview recordings and transcripts are automatically deleted
-                after 90 days unless you choose to save them.
+                required by law. Account information is kept until the account is deleted on
+                request. Payment records are kept as required for accounting. Security and email
+                logs are deleted automatically after a fixed period.
               </p>
             </section>
 

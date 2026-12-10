@@ -26,7 +26,7 @@ export default function TermsOfServicePage() {
             <h1 className="font-display text-3xl font-semibold tracking-tight sm:text-4xl">
               Terms of Service
             </h1>
-            <p className="mt-2 text-sm text-muted-foreground">Last Updated: November 22, 2026</p>
+            <p className="mt-2 text-sm text-muted-foreground">Last Updated: December 10, 2026</p>
           </div>
 
           <div className="mt-10 flex flex-col">
@@ -70,6 +70,10 @@ export default function TermsOfServicePage() {
               <p className="mb-4 text-muted-foreground">
                 We reserve the right to suspend or terminate your account at any time for violations
                 of these Terms or for any other reason at our discretion.
+              </p>
+              <p className="mb-4 text-muted-foreground">
+                You can ask us to close and delete your account by contacting support. Accounts
+                cannot be deleted from within the Service.
               </p>
             </section>
 
