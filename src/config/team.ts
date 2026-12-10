@@ -56,7 +56,7 @@ export const TEAM_ROSTER: TeamRosterEntry[] = [
     username: 'anton-karlovskiy',
     email: 'antonkarlovskiy@outlook.com',
     telegram: 'https://t.me/anton_karlovskiy',
-    linkedin: 'https://www.linkedin.com/in/anton-karlovskiy',
+    linkedin: null,
     x: 'https://x.com/antonkarlovskiy',
     fallback: {
       name: 'Anton K.',
