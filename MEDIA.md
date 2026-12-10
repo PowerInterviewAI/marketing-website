@@ -36,7 +36,7 @@ public/
 
 ## Video tutorials
 
-`media/tutorials/NN-<slug>.mp4` are the narrated tutorials on `/docs/video-tutorials` (the ten English
+`media/tutorials/NN-<slug>.mp4` are the twelve narrated tutorials on `/docs/video-tutorials` (the ten English
 ones, then the live interview again in Spanish and Japanese, `11-live-interview-es` and
 `12-live-interview-ja`, narrated and subtitled in that language), three of
 which are also embedded in the Live Interview and Mock Interview docs. They are screen recordings of

@@ -28,7 +28,7 @@ The complete English reference - product summary, plans, the full language list,
 
 - [Docs index](https://www.powerinterviewai.com/docs): full documentation listing.
 - [Introduction](https://www.powerinterviewai.com/docs/introduction)
-- [Video Tutorials](https://www.powerinterviewai.com/docs/video-tutorials): ten narrated walkthroughs of the desktop app
+- [Video Tutorials](https://www.powerinterviewai.com/docs/video-tutorials): twelve narrated walkthroughs of the desktop app (ten in English, plus the live interview in Spanish and Japanese)
 - [Installation](https://www.powerinterviewai.com/docs/installation)
 - [Mock Interview](https://www.powerinterviewai.com/docs/mock-interview)
 - [Live Interview](https://www.powerinterviewai.com/docs/live-interview)

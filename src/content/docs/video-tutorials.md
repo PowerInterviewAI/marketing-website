@@ -1,6 +1,6 @@
 # Video Tutorials
 
-Ten narrated walkthroughs of the desktop app, plus the live interview in Spanish and Japanese, recorded on the real app with a sample account. Each one starts from the home screen and shows every step and hotkey as it is spoken, with subtitles. Watch them in order for the full tour, or jump to the part you need.
+Twelve narrated walkthroughs of the desktop app: ten in English that cover the whole app, plus the live interview in Spanish and Japanese, all recorded on the real app with a sample account. Each one starts from the home screen and shows every step and hotkey as it is spoken, with subtitles. Watch them in order for the full tour, or jump to the part you need.
 
 ---
 
