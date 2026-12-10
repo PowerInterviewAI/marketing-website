@@ -43,13 +43,14 @@ export default function PrivacyPolicyPage() {
               <h3 className="mb-2 text-xl font-semibold">2.1 Information You Provide</h3>
               <ul className="mb-4 list-disc space-y-2 pl-6 text-muted-foreground">
                 <li>Account information (email, username, password)</li>
-                <li>Profile data (name, professional background)</li>
-                <li>Interview profile you save (CV, job description and context)</li>
+                <li>Interview profile you save (name, CV, job description and context)</li>
                 <li>Communication data (support requests, feedback)</li>
               </ul>
               <p className="mb-4 text-muted-foreground">
                 Interview audio, transcripts and screenshots are sent to our AI providers only to
-                produce a response and are not stored on our servers.
+                produce a response. Audio and transcripts are not stored on our servers; screenshots
+                are held temporarily while a session uses them and deleted automatically within six
+                hours.
               </p>
 
               <h3 className="mb-2 text-xl font-semibold">
