@@ -11,6 +11,7 @@ import { LOCALE_META } from '@/i18n/config';
 import { format } from '@/i18n/format';
 import { ApiError, api } from '@/lib/api/client';
 import { MAX_USERNAME_LENGTH, MIN_PASSWORD_LENGTH, passwordTooLong } from '@/lib/api/types';
+import { isMalformedEmail } from '@/lib/email';
 
 import { UserFacingError, errorMessage } from '../errors';
 import { Field, FormAlert, PasswordField, SubmitButton } from '../form';
@@ -35,7 +36,12 @@ export const SignUpForm: React.FC = () => {
   const [email, setEmail] = useState('');
   const [code, setCode] = useState('');
 
-  const sendCode = () => api.sendVerificationCode(email.trim());
+  // Checked here, before the request: a malformed address can only come back as a 422, and the
+  // endpoint is rate limited per caller.
+  const sendCode = async () => {
+    if (isMalformedEmail(email)) throw new UserFacingError(t.errors.invalidEmail);
+    await api.sendVerificationCode(email.trim());
+  };
 
   return (
     <AuthCard
