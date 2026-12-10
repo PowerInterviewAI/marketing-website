@@ -39,8 +39,9 @@ export const SignUpForm: React.FC = () => {
   // Checked here, before the request: a malformed address can only come back as a 422, and the
   // endpoint is rate limited per caller.
   const sendCode = async () => {
-    if (isMalformedEmail(email)) throw new UserFacingError(t.errors.invalidEmail);
-    await api.sendVerificationCode(email.trim());
+    const address = email.trim();
+    if (isMalformedEmail(address)) throw new UserFacingError(t.errors.invalidEmail);
+    await api.sendVerificationCode(address);
   };
 
   return (

@@ -28,7 +28,7 @@ export const SignInForm: React.FC = () => {
   const submit = async (event: React.FormEvent) => {
     event.preventDefault();
     // Said here rather than by a 422 from a rate-limited endpoint.
-    if (isMalformedEmail(email)) {
+    if (isMalformedEmail(email.trim())) {
       setError(t.errors.invalidEmail);
       return;
     }
